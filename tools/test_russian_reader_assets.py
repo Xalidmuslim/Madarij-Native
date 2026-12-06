@@ -77,7 +77,7 @@ class RussianReaderPackagingTest(unittest.TestCase):
             self.assertIn("То, как пять Имён", book1["chapters"][6]["paragraphs"][0]["ru"])
             self.assertNotEqual(original["chapters"][10]["paragraphs"][0]["ru"],
                                 book1["chapters"][10]["paragraphs"][0]["ru"])
-            self.assertIn("Эта степень слышания достигается через слух",
+            self.assertIn("Эта степень слышания достигается только через слух",
                           book1["chapters"][10]["paragraphs"][0]["ru"])
             self.assertNotEqual(original["chapters"][15]["paragraphs"][0]["ru"],
                                 book1["chapters"][15]["paragraphs"][0]["ru"])
