@@ -19,7 +19,8 @@ class QuranQuotation117Test(unittest.TestCase):
         paragraphs = {p["id"]: p for c in compiled["chapters"] for p in c["paragraphs"]}
         self.assertIn(NEW_RU, paragraphs[PID]["ru"])
         self.assertEqual(paragraphs[PID]["ar"], original[PID]["ar"].replace(OLD_AR, NEW_AR, 1))
-        self.assertEqual(report["batches"][3]["arabic_quote_replacements"], 1)
+        edits = json.loads((MANIFEST_DIR / report["batches"][3]["file"]).read_bytes())["arabic_quote_replacements"]
+        self.assertEqual(sum(e["paragraphId"] == PID for e in edits), 1)
         self.assertIn("восстановлено по печатной странице 117", paragraphs[PID+"-editor-note-02"]["ru"])
         self.assertEqual(SOURCE.read_bytes(), src)
 
