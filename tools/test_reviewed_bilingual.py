@@ -17,21 +17,27 @@ class BilingualLiteraryCorpusTest(unittest.TestCase):
         compiled, report = reviewed_corpus()
         self.assertEqual(len(compiled["chapters"]), 90)
         self.assertEqual(sum(len(ch["paragraphs"]) for ch in compiled["chapters"]), 740)
-        self.assertEqual([x["replacements"] for x in report["batches"]], [67,60,66,65,66,76,70,64,112,103,102,91,120,110,91,95,78,67])
+        self.assertEqual([x["replacements"] for x in report["batches"]], [67,63,66,65,66,76,70,64,112,103,102,91,120,110,91,95,78,67])
         self.assertEqual([x["edited_paragraphs"] for x in report["batches"]], [44,34,32,37,39,40,31,26,42,39,38,27,33,31,34,38,31,26])
         self.assertEqual([x["reviewed_paragraphs"] for x in report["batches"]], [78,38,40,42,50,41,32,27,44,40,42,32,38,34,44,46,36,36])
+        arabic_by_paragraph = {}
+        for file in MANIFEST_DIR.glob("batch[0-9][0-9]_pages*.json"):
+            for edit in json.loads(file.read_bytes()).get("arabic_quote_replacements", ()):
+                arabic_by_paragraph.setdefault(edit["paragraphId"], []).append(edit)
+        self.assertEqual(set(arabic_by_paragraph), {
+            "madarij-v1-p040-draft", "madarij-v1-p045-draft", "madarij-v1-p117-draft",
+        })
         altered = []
         for i, (before, after) in enumerate(zip(original["chapters"], compiled["chapters"])):
             self.assertEqual(before["id"], after["id"])
             self.assertEqual(before["expected_paragraph_ids"], after["expected_paragraph_ids"])
             for a, b in zip(before["paragraphs"], after["paragraphs"]):
                 self.assertEqual(a["id"], b["id"])
-                from tools.test_volume1_pages117_117_recheck import PID, OLD_AR, NEW_AR
-                if a["id"] == PID:
-                    self.assertEqual(a["ar"].count(OLD_AR), 1)
-                    self.assertEqual(a["ar"].replace(OLD_AR, NEW_AR, 1), b["ar"])
-                else:
-                    self.assertEqual(a["ar"], b["ar"])
+                expected_ar = a["ar"]
+                for edit in arabic_by_paragraph.get(a["id"], ()):
+                    self.assertEqual(expected_ar.count(edit["find"]), 1)
+                    expected_ar = expected_ar.replace(edit["find"], edit["replace"], 1)
+                self.assertEqual(expected_ar, b["ar"], a["id"])
                 for key in set(a) - {"ru", "ar"}:
                     self.assertEqual(a[key], b[key], f"{a['id']}:{key}")
                 if a["ru"] != b["ru"]:
