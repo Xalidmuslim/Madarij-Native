@@ -17,8 +17,8 @@ class BilingualLiteraryCorpusTest(unittest.TestCase):
         compiled, report = reviewed_corpus()
         self.assertEqual(len(compiled["chapters"]), 90)
         self.assertEqual(sum(len(ch["paragraphs"]) for ch in compiled["chapters"]), 740)
-        self.assertEqual([x["replacements"] for x in report["batches"]], [74,65,71,88,81,76,70,64,112,103,105,91,120,110,91,95,78,67])
-        self.assertEqual([x["edited_paragraphs"] for x in report["batches"]], [47,34,33,37,39,40,31,26,42,39,40,27,33,31,34,38,31,26])
+        self.assertEqual([x["replacements"] for x in report["batches"]], [74,65,71,88,96,76,70,64,112,103,105,91,120,110,91,95,78,67])
+        self.assertEqual([x["edited_paragraphs"] for x in report["batches"]], [47,34,33,37,45,40,31,26,42,39,40,27,33,31,34,38,31,26])
         self.assertEqual([x["reviewed_paragraphs"] for x in report["batches"]], [78,38,40,42,50,41,32,27,44,40,42,32,38,34,44,46,36,36])
         arabic_by_paragraph = {}
         for file in MANIFEST_DIR.glob("batch[0-9][0-9]_pages*.json"):
@@ -27,7 +27,7 @@ class BilingualLiteraryCorpusTest(unittest.TestCase):
         self.assertEqual(set(arabic_by_paragraph), {
             "madarij-v1-fatiha-030", "madarij-v1-p024-draft", "madarij-v1-p026-draft",
             "madarij-v1-p027-draft", "madarij-v1-p028-draft",
-            "madarij-v1-p040-draft", "madarij-v1-p045-draft", "madarij-v1-p095-draft", "madarij-v1-p117-draft", "madarij-v1-p131-draft", "madarij-v1-p142-draft", "madarij-v1-p147-draft", "madarij-v1-p350-draft",
+            "madarij-v1-p040-draft", "madarij-v1-p045-draft", "madarij-v1-p095-draft", "madarij-v1-p117-draft", "madarij-v1-p131-draft", "madarij-v1-p142-draft", "madarij-v1-p147-draft", "madarij-v1-p156-draft", "madarij-v1-p157-draft", "madarij-v1-p158-draft", "madarij-v1-p159-draft", "madarij-v1-p350-draft",
         })
         altered = []
         for i, (before, after) in enumerate(zip(original["chapters"], compiled["chapters"])):
@@ -45,7 +45,7 @@ class BilingualLiteraryCorpusTest(unittest.TestCase):
                 if a["ru"] != b["ru"]:
                     self.assertLess(i, 90)
                     altered.append(a["id"])
-        self.assertEqual(len(altered), 628)
+        self.assertEqual(len(altered), 634)
         self.assertEqual(hashlib.sha256(raw).hexdigest(), report["base_source_sha256"])
         self.assertTrue(any(x["id"] == "madarij-v1-p067-draft"
                             for ch in compiled["chapters"] for x in ch["paragraphs"]))
