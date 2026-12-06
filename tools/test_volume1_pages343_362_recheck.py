@@ -25,6 +25,6 @@ class VolumeOneRecheckTest(unittest.TestCase):
     def test_preserve_approved_wording_and_flagged_quotation(self):
         corpus, _ = reviewed_corpus()
         text = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
-        self.assertIn("Кому Аллах не даровал света, тому нет…", text["madarij-v1-p350-draft"])
+        self.assertIn("Кому Аллах не даровал света, у того нет света", text["madarij-v1-p350-draft"])
         self.assertIn("полагалась награда, а за дурной — наказание? И следует ли воздаяние",
                       text["madarij-v1-p361-draft"])
