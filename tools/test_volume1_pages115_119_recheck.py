@@ -17,4 +17,4 @@ class LoveHumilityAndHelpTest(unittest.TestCase):
         ]:
             with self.subTest(page=n):
                 self.assertIn(s,pages[f'madarij-v1-p{n:03}-draft'])
-        self.assertIn("к Тебе обращаемся и к Тебе…» [аль-Мумтахана, 60:4].",pages['madarij-v1-p117-draft'])
+        self.assertIn("к Тебе обращаемся, и к Тебе — возвращение» [аль-Мумтахана, 60:4].",pages['madarij-v1-p117-draft'])

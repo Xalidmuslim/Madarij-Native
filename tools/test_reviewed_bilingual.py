@@ -11,14 +11,14 @@ from tools.render_reviewed_bilingual import render
 
 
 class BilingualLiteraryCorpusTest(unittest.TestCase):
-    def test_eighteen_batches_keep_all_source_arabic_and_unreviewed_russian(self):
+    def test_eighteen_batches_keep_unedited_source_and_unreviewed_russian(self):
         raw = SOURCE.read_bytes()
         original = json.loads(raw)
         compiled, report = reviewed_corpus()
         self.assertEqual(len(compiled["chapters"]), 90)
         self.assertEqual(sum(len(ch["paragraphs"]) for ch in compiled["chapters"]), 740)
-        self.assertEqual([x["replacements"] for x in report["batches"]], [67,60,66,62,66,76,70,64,112,103,102,91,120,110,91,95,78,67])
-        self.assertEqual([x["edited_paragraphs"] for x in report["batches"]], [44,34,32,36,39,40,31,26,42,39,38,27,33,31,34,38,31,26])
+        self.assertEqual([x["replacements"] for x in report["batches"]], [67,60,66,65,66,76,70,64,112,103,102,91,120,110,91,95,78,67])
+        self.assertEqual([x["edited_paragraphs"] for x in report["batches"]], [44,34,32,37,39,40,31,26,42,39,38,27,33,31,34,38,31,26])
         self.assertEqual([x["reviewed_paragraphs"] for x in report["batches"]], [78,38,40,42,50,41,32,27,44,40,42,32,38,34,44,46,36,36])
         altered = []
         for i, (before, after) in enumerate(zip(original["chapters"], compiled["chapters"])):
@@ -26,13 +26,18 @@ class BilingualLiteraryCorpusTest(unittest.TestCase):
             self.assertEqual(before["expected_paragraph_ids"], after["expected_paragraph_ids"])
             for a, b in zip(before["paragraphs"], after["paragraphs"]):
                 self.assertEqual(a["id"], b["id"])
-                self.assertEqual(a["ar"], b["ar"])
-                for key in set(a) - {"ru"}:
+                from tools.test_volume1_pages117_117_recheck import PID, OLD_AR, NEW_AR
+                if a["id"] == PID:
+                    self.assertEqual(a["ar"].count(OLD_AR), 1)
+                    self.assertEqual(a["ar"].replace(OLD_AR, NEW_AR, 1), b["ar"])
+                else:
+                    self.assertEqual(a["ar"], b["ar"])
+                for key in set(a) - {"ru", "ar"}:
                     self.assertEqual(a[key], b[key], f"{a['id']}:{key}")
                 if a["ru"] != b["ru"]:
                     self.assertLess(i, 90)
                     altered.append(a["id"])
-        self.assertEqual(len(altered), 621)
+        self.assertEqual(len(altered), 622)
         self.assertEqual(hashlib.sha256(raw).hexdigest(), report["base_source_sha256"])
         self.assertTrue(any(x["id"] == "madarij-v1-p067-draft"
                             for ch in compiled["chapters"] for x in ch["paragraphs"]))

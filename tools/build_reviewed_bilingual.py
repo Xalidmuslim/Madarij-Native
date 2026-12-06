@@ -52,9 +52,24 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
             if not p["ru"].strip():
                 raise ValueError(f"Empty Russian text after edit: {pid}")
             touched.add(pid)
+        quotation_edits = data.get("arabic_quote_replacements", [])
+        for edit in quotation_edits:
+            pid, old, new = edit["paragraphId"], edit["find"], edit["replace"]
+            paragraph = paragraphs.get(pid)
+            # Only a single quoted passage can be altered; surrounding Arabic stays intact.
+            is_quote = lambda value: isinstance(value, str) and value.startswith("{") and value.endswith("}") and value.count("{") == value.count("}") == 1
+            if (pid not in allowed or paragraph.get("role") != "author"
+                    or edit["printedPage"] not in paragraph.get("source_pages", [])
+                    or not is_quote(old) or not is_quote(new) or old == new
+                    or not edit.get("reason") or not edit.get("verificationUrl")):
+                raise ValueError(f"Invalid Arabic quotation replacement in {pid}")
+            if paragraph["ar"].count(old) != 1:
+                raise ValueError(f"Arabic quotation anchor stale or repeated in {pid}")
+            paragraph["ar"] = paragraph["ar"].replace(old, new, 1)
         report["batches"].append({"file": path.name, "sections": [first,last],
                                   "replacements": len(data["replacements"]),
                                   "edited_paragraphs": len(touched),
+                                  "arabic_quote_replacements": len(quotation_edits),
                                   "reviewed_paragraphs": len(allowed)})
     if any(not p.get("ar", "").strip() and p.get("role") != "editor_note"
            for p in paragraphs.values()):
