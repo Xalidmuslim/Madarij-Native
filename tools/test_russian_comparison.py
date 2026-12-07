@@ -13,7 +13,7 @@ class RussianBeforeAfterTest(unittest.TestCase):
         self.assertEqual(report["totalSections"], 90)
         self.assertEqual(report["totalParagraphs"], 740)
         self.assertEqual(report["reviewedSections"], 90)
-        self.assertEqual(report["corrections"], 1957)
+        self.assertEqual(report["corrections"], 1964)
         self.assertEqual(report["editedParagraphs"], 639)
         self.assertEqual({c["batch"] for c in report["changes"]}, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18})
         self.assertEqual(len({c["paragraphId"] for c in report["changes"]}), 639)
