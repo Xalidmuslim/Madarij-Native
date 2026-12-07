@@ -37,6 +37,13 @@ REVIEWED_VERSE_BOUNDARY_EDITS = frozenset({
 })
 
 
+# One exact Russian adjustment to al-Buhturi as quoted on printed page 36.
+REVIEWED_POETRY_EDITS = frozenset({
+    ('madarij-v2-p036-draft',
+     '«Порой то, что душе ненавистно,\nОказывается несравнимой причиной того, что ей любимо».',
+     '«Порой то, что душе ненавистно, ведёт к тому, что она любит,\nи нет другой причины, равной этой».'),
+})
+
 def quoted_text(value: str) -> list[str]:
     """Protect both common Russian quotation-mark conventions."""
     return re.findall(r"«[^»]*»|“[^”]*”", value, flags=re.S)
@@ -111,7 +118,8 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
             updated_ru = original_ru.replace(old, new, 1)
             if (quoted_text(original_ru) != quoted_text(updated_ru)
                     and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS
-                    and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS):
+                    and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS
+                    and (pid, old, new) not in REVIEWED_POETRY_EDITS):
                 raise ValueError("Protected quotation changed: " + pid)
             paragraph["ru"] = updated_ru
             if not paragraph["ru"].strip():

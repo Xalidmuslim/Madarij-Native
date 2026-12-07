@@ -22,10 +22,10 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertEqual(report["source_sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(len(revised["chapters"]), 9)
         self.assertEqual(sum(len(c["paragraphs"]) for c in revised["chapters"]), 676)
-        self.assertEqual(len(report["batches"]), 7)
-        self.assertEqual(report["reviewed_paragraphs"], 52)
-        self.assertEqual(report["replacements"], 99)
-        self.assertEqual(report["edited_paragraphs"], 46)
+        self.assertEqual(len(report["batches"]), 8)
+        self.assertEqual(report["reviewed_paragraphs"], 55)
+        self.assertEqual(report["replacements"], 109)
+        self.assertEqual(report["edited_paragraphs"], 49)
         self.assertEqual(report["batches"][0]["rejected_candidates"], 1)
         self.assertEqual(
             {k: v for k, v in original.items() if k != "chapters"},
@@ -47,8 +47,22 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
                 if p["ru"] != q["ru"]:
                     self.assertIn(i, (0, 1))
                     changed_ids.append(p["id"])
-        self.assertEqual(len(changed_ids), 46)
+        self.assertEqual(len(changed_ids), 49)
         self.assertEqual(SOURCE.read_bytes(), raw)
+
+    def test_scanned_pages_36_to_38_preserve_distinctions_and_poetry(self):
+        corpus, _ = reviewed_corpus()
+        by_id = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        self.assertIn('Отпускающий грехи и любит отпускать грехи и тех, кто прощает других', by_id["madarij-v2-p036-draft"])
+        self.assertIn('Долготерпеливый и любит долготерпеливых', by_id["madarij-v2-p036-draft"])
+        self.assertIn('Из любви к покаянию, прощению, отпущению грехов и снисхождению Он сотворил тех, кого прощает, чьё покаяние принимает и кому отпускает грехи.', by_id["madarij-v2-p036-draft"])
+        self.assertIn('«Порой то, что душе ненавистно, ведёт к тому, что она любит,\nи нет другой причины, равной этой».', by_id["madarij-v2-p036-draft"])
+        self.assertIn('поскольку в этом — совершенство Его владычества, полнота хвалы, многообразие прославления и совершенство могущества.', by_id["madarij-v2-p037-draft"])
+        self.assertIn('Ведь то, что неотделимо от чего-либо, не может существовать без него.', by_id["madarij-v2-p037-draft"])
+        self.assertIn('Девятый взгляд — возрастание веры и множество подтверждений веры.', by_id["madarij-v2-p037-draft"])
+        self.assertIn('в земной и Последней жизни', by_id["madarij-v2-p038-draft"])
+        self.assertIn('а иные поступки ненавидит и наказывает за них определённым образом. Они сообщали, что того, кто повинуется Его повелениям, Аллах вознаграждает поддержкой, приумножением и благами для сердец, тел и имущества; раб замечает приумножение даров и укрепление во всём своём положении.', by_id["madarij-v2-p038-draft"])
+        self.assertIn('ущерб, порча, слабость, унижение, бесчестье, ничтожность положения, теснота жизни и её тяготы.', by_id["madarij-v2-p038-draft"])
 
     def test_scanned_pages_33_to_35_preserve_distinct_names_and_actions(self):
         corpus, _ = reviewed_corpus()
@@ -145,6 +159,17 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
                 reviewed_corpus(manifest_dir=temp)
 
+    def test_poetry_exception_rejects_other_wording(self):
+        with tempfile.TemporaryDirectory() as folder:
+            filename = "batch08_pages036_038.json"
+            manifest = json.loads((MANIFEST_DIR / filename).read_text())
+            poem = next(e for e in manifest["replacements"] if e["find"].startswith("«Порой "))
+            poem["replace"] = poem["replace"].replace("равной", "подобной")
+            temp = Path(folder)
+            (temp / filename).write_text(json.dumps(manifest, ensure_ascii=False))
+            with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                reviewed_corpus(manifest_dir=temp)
+
     def test_russian_comparison_and_bilingual_exports(self):
         with tempfile.TemporaryDirectory() as folder:
             dest = Path(folder)
@@ -155,12 +180,12 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             )
             self.assertEqual(report["totalChapters"], 9)
             self.assertEqual(report["totalParagraphs"], 676)
-            self.assertEqual(report["reviewedParagraphs"], 52)
-            self.assertEqual(report["corrections"], 99)
-            self.assertEqual(report["editedParagraphs"], 46)
-            self.assertEqual(len(report["changes"]), 46)
+            self.assertEqual(report["reviewedParagraphs"], 55)
+            self.assertEqual(report["corrections"], 109)
+            self.assertEqual(report["editedParagraphs"], 49)
+            self.assertEqual(len(report["changes"]), 49)
             self.assertEqual(
-                len({r["paragraphId"] for r in report["changes"]}), 46
+                len({r["paragraphId"] for r in report["changes"]}), 49
             )
             self.assertIn("наставить кого-либо или ввести его в заблуждение", json.loads(SOURCE.read_text(encoding="utf-8"))["chapters"][1]["paragraphs"][3]["ru"])
             self.assertTrue(all(
@@ -170,7 +195,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             self.assertTrue(all("ar" not in r for r in report["changes"]))
             russian = (dest / "ru.html").read_text(encoding="utf-8")
             bilingual = (dest / "bilingual.html").read_text(encoding="utf-8")
-            self.assertEqual(russian.count('<article>'), 46)
+            self.assertEqual(russian.count('<article>'), 49)
             self.assertEqual(bilingual.count('<article class="bilingual-pair">'), 676)
             self.assertIn('lang="ar"', bilingual)
             self.assertNotIn('lang="ar"', russian)
