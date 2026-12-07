@@ -18,6 +18,15 @@ MANIFEST_DIR = ROOT / "research/editorial/volume2"
 OUTPUT = MANIFEST_DIR / "working-bilingual-corpus.json"
 MANIFEST_PATTERN = "batch[0-9][0-9]_pages*.json"
 
+# This is Ibn al-Qayyim's own hypothetical question (print 7), not an
+# external quotation. Its existing Russian typographic quotation marks are
+# retained. Only the single scan-confirmed correction of توجبون is allowed.
+REVIEWED_AUTHOR_QUESTION_EDITS = frozenset({
+    ("madarij-v2-p007-e", "за которое вы предусматриваете",
+     "за которое вы считаете обязательным"),
+})
+
+
 
 def quoted_text(value: str) -> list[str]:
     """Protect both common Russian quotation-mark conventions."""
@@ -90,9 +99,11 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
             original_ru = paragraph["ru"]
             if original_ru.count(old) != 1:
                 raise ValueError("Literary edit anchor stale or repeated: " + pid + " " + old[:80])
-            if quoted_text(original_ru) != quoted_text(original_ru.replace(old, new, 1)):
+            updated_ru = original_ru.replace(old, new, 1)
+            if (quoted_text(original_ru) != quoted_text(updated_ru)
+                    and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS):
                 raise ValueError("Protected quotation changed: " + pid)
-            paragraph["ru"] = original_ru.replace(old, new, 1)
+            paragraph["ru"] = updated_ru
             if not paragraph["ru"].strip():
                 raise ValueError("Russian paragraph erased: " + pid)
             touched.add(pid)
