@@ -17,7 +17,7 @@ class BilingualLiteraryCorpusTest(unittest.TestCase):
         compiled, report = reviewed_corpus()
         self.assertEqual(len(compiled["chapters"]), 90)
         self.assertEqual(sum(len(ch["paragraphs"]) for ch in compiled["chapters"]), 740)
-        self.assertEqual([x["replacements"] for x in report["batches"]], [74,65,71,88,109,134,144,147,210,165,105,91,120,110,91,95,78,67])
+        self.assertEqual([x["replacements"] for x in report["batches"]], [74,65,71,88,109,134,144,147,210,171,105,91,120,110,91,95,78,67])
         self.assertEqual([x["edited_paragraphs"] for x in report["batches"]], [47,34,33,37,47,40,32,26,43,40,40,27,33,31,34,38,31,26])
         self.assertEqual([x["reviewed_paragraphs"] for x in report["batches"]], [78,38,40,42,50,41,32,27,44,40,42,32,38,34,44,46,36,36])
         arabic_by_paragraph = {}
@@ -27,7 +27,7 @@ class BilingualLiteraryCorpusTest(unittest.TestCase):
         self.assertEqual(set(arabic_by_paragraph), {
             "madarij-v1-fatiha-030", "madarij-v1-p024-draft", "madarij-v1-p026-draft",
             "madarij-v1-p027-draft", "madarij-v1-p028-draft",
-            "madarij-v1-p040-draft", "madarij-v1-p045-draft", "madarij-v1-p095-draft", "madarij-v1-p117-draft", "madarij-v1-p131-draft", "madarij-v1-p142-draft", "madarij-v1-p147-draft", "madarij-v1-p156-draft", "madarij-v1-p157-draft", "madarij-v1-p158-draft", "madarij-v1-p159-draft", "madarij-v1-p161-draft", "madarij-v1-p168-draft", "madarij-v1-p186-draft", "madarij-v1-p222-draft", "madarij-v1-p235-draft", "madarij-v1-p246-draft", "madarij-v1-p253-draft", "madarij-v1-p256-draft", "madarij-v1-p273-draft", "madarij-v1-p277-draft", "madarij-v1-p296-draft", "madarij-v1-p305-draft", "madarij-v1-p327-draft", "madarij-v1-p350-draft",
+            "madarij-v1-p040-draft", "madarij-v1-p045-draft", "madarij-v1-p095-draft", "madarij-v1-p117-draft", "madarij-v1-p131-draft", "madarij-v1-p142-draft", "madarij-v1-p147-draft", "madarij-v1-p156-draft", "madarij-v1-p157-draft", "madarij-v1-p158-draft", "madarij-v1-p159-draft", "madarij-v1-p161-draft", "madarij-v1-p168-draft", "madarij-v1-p186-draft", "madarij-v1-p222-draft", "madarij-v1-p235-draft", "madarij-v1-p246-draft", "madarij-v1-p253-draft", "madarij-v1-p256-draft", "madarij-v1-p273-draft", "madarij-v1-p277-draft", "madarij-v1-p296-draft", "madarij-v1-p305-draft", "madarij-v1-p327-draft", "madarij-v1-p341-draft", "madarij-v1-p350-draft",
         })
         altered = []
         for i, (before, after) in enumerate(zip(original["chapters"], compiled["chapters"])):
