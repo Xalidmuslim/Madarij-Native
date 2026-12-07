@@ -18,12 +18,13 @@ MANIFEST_DIR = ROOT / "research/editorial/volume2"
 OUTPUT = MANIFEST_DIR / "working-bilingual-corpus.json"
 MANIFEST_PATTERN = "batch[0-9][0-9]_pages*.json"
 
-# This is Ibn al-Qayyim's own hypothetical question (print 7), not an
-# external quotation. Its existing Russian typographic quotation marks are
-# retained. Only the single scan-confirmed correction of توجبون is allowed.
+# Exact adjustments to Ibn al-Qayyim's own questions (print 7 and 23).
+# These retain quotation marks but do not alter any quoted source.
 REVIEWED_AUTHOR_QUESTION_EDITS = frozenset({
     ("madarij-v2-p007-e", "за которое вы предусматриваете",
      "за которое вы считаете обязательным"),
+    ("madarij-v2-p023-draft", "Разве есть другой бог наряду с Аллахом, который совершил всё это?",
+     "Есть ли наряду с Аллахом другое божество, совершившее всё это?"),
 })
 
 
