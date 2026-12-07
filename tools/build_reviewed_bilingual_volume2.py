@@ -28,6 +28,14 @@ REVIEWED_AUTHOR_QUESTION_EDITS = frozenset({
 })
 
 
+# Scanned print 24 ends its citation before the last words of 13:16.
+# The exact excerpt is preserved without globally relaxing quote protection.
+REVIEWED_VERSE_BOUNDARY_EDITS = frozenset({
+    ("madarij-v2-p024-draft",
+     "Аллах — Творец всего, и Он — Единственный…“» (сура «Ар-Раад», 13:16)",
+     "Аллах — Творец всего“» (сура «Ар-Раад», 13:16)"),
+})
+
 
 def quoted_text(value: str) -> list[str]:
     """Protect both common Russian quotation-mark conventions."""
@@ -102,7 +110,8 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                 raise ValueError("Literary edit anchor stale or repeated: " + pid + " " + old[:80])
             updated_ru = original_ru.replace(old, new, 1)
             if (quoted_text(original_ru) != quoted_text(updated_ru)
-                    and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS):
+                    and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS
+                    and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS):
                 raise ValueError("Protected quotation changed: " + pid)
             paragraph["ru"] = updated_ru
             if not paragraph["ru"].strip():
