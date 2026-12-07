@@ -34,6 +34,20 @@ REVIEWED_VERSE_BOUNDARY_EDITS = frozenset({
     ("madarij-v2-p024-draft",
      "Аллах — Творец всего, и Он — Единственный…“» (сура «Ар-Раад», 13:16)",
      "Аллах — Творец всего“» (сура «Ар-Раад», 13:16)"),
+    ("madarij-v2-p039-draft",
+     'а Последняя обитель лучше. Как прекрасна она!» (сура «Ан-Нахль», 16:30)',
+     'а Последняя обитель лучше» (сура «Ан-Нахль», 16:30)'),
+})
+
+
+# Exact verified Russian wording inside the citation of 11:3 on print 39.
+REVIEWED_VERSE_WORDING_EDITS = frozenset({
+    ("madarij-v2-p039-draft",
+     'Просите прощения у вашего Господа и обратитесь к Нему с покаянием.',
+     'Просите прощения у вашего Господа, а затем обратитесь к Нему с покаянием.'),
+    ("madarij-v2-p039-draft",
+     'и одарит каждого достойного Своей милостью',
+     'и воздаст каждому по его заслугам'),
 })
 
 
@@ -46,7 +60,11 @@ REVIEWED_POETRY_EDITS = frozenset({
 
 def quoted_text(value: str) -> list[str]:
     """Protect both common Russian quotation-mark conventions."""
-    return re.findall(r"«[^»]*»|“[^”]*”", value, flags=re.S)
+    # A quoted continuation may begin the next printed page without an opening mark.
+    leading = re.match(r"^[^«»]*»", value, flags=re.S)
+    return ([leading[0]] if leading else []) + re.findall(
+        r"«[^»]*»|“[^”]*”", value, flags=re.S
+    )
 
 
 def source_pages(paragraph: dict) -> tuple[int, int]:
@@ -119,6 +137,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
             if (quoted_text(original_ru) != quoted_text(updated_ru)
                     and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS
+                    and (pid, old, new) not in REVIEWED_VERSE_WORDING_EDITS
                     and (pid, old, new) not in REVIEWED_POETRY_EDITS):
                 raise ValueError("Protected quotation changed: " + pid)
             paragraph["ru"] = updated_ru
