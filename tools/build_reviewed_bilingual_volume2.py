@@ -58,6 +58,15 @@ REVIEWED_POETRY_EDITS = frozenset({
      '«Порой то, что душе ненавистно, ведёт к тому, что она любит,\nи нет другой причины, равной этой».'),
 })
 
+
+# Exact wording of the anonymous account, continued from printed page 41.
+# The two testimonies at the end of the quote remain protected.
+REVIEWED_ACCOUNT_EDITS = frozenset({
+    ('madarij-v2-p042-draft',
+     'А когда меня постигает то, чего я опасался, — либо большее или меньшее, — я вновь и вновь произношу:',
+     'А когда меня постигает именно то, чего я ожидал, или нечто большее или меньшее, я вновь и вновь произношу:'),
+})
+
 def quoted_text(value: str) -> list[str]:
     """Protect both common Russian quotation-mark conventions."""
     # A quoted continuation may begin the next printed page without an opening mark.
@@ -138,7 +147,8 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_WORDING_EDITS
-                    and (pid, old, new) not in REVIEWED_POETRY_EDITS):
+                    and (pid, old, new) not in REVIEWED_POETRY_EDITS
+                    and (pid, old, new) not in REVIEWED_ACCOUNT_EDITS):
                 raise ValueError("Protected quotation changed: " + pid)
             paragraph["ru"] = updated_ru
             if not paragraph["ru"].strip():

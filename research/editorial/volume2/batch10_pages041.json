@@ -17,7 +17,7 @@
   "reviewed_paragraph_ids": [
     "madarij-v2-p041-draft"
   ],
-  "policy": "Exact Russian replacements. Quoted Quran verses unchanged; Arabic text, identifiers and order unchanged.",
+  "policy": "Exact Russian replacements. Quoted Quran verses unchanged; Arabic text, identifiers and order unchanged. One exact anchor at the end of print 41 collated when reading the anonymous account continued on print 42.",
   "replacements": [
     {
       "paragraphId": "madarij-v2-p041-draft",
@@ -48,6 +48,12 @@
       "find": "Ведь он видит в мире явные проявления справедливости и скорое воздаяние, которые указывают проницательному человеку на ещё более великое воздаяние.",
       "replace": "Ведь это справедливость, которую можно увидеть и ощутить в этом мире. Эти скорые награды и наказания указывают тому, кто наделён проницательностью, на награды и наказания ещё большие.",
       "reason": "مشهود محسوس — видимое и ощутимое; مثوبات وعقوبات — отдельно названы и награды, и наказания."
+    },
+    {
+      "paragraphId": "madarij-v2-p041-draft",
+      "find": "Если я совершу грех и не поспешу исправить положение",
+      "replace": "Если я совершу грех, не возьмусь сразу его исправить и не заглажу его",
+      "reason": "В لم أبادره ولم أتداركه بالتوبة два действия; первое обозначает немедленное исправление, второе — исправление покаянием. Слово «покаянием» начинается на стр. 42."
     }
   ],
   "rejected_candidates": []
