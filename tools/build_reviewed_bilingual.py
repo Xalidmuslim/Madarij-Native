@@ -25,6 +25,8 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
     paragraphs = {p["id"]: p for c in original["chapters"] for p in c["paragraphs"]}
     if len(paragraphs) != sum(len(c["paragraphs"]) for c in original["chapters"]):
         raise ValueError("Duplicate paragraph IDs in bilingual original")
+    author_ids = [pid for pid, p in paragraphs.items() if p.get("role") == "author"]
+    next_author = dict(zip(author_ids, author_ids[1:]))
     batches = sorted(manifest_dir.glob("batch[0-9][0-9]_pages*.json"))
     if not batches:
         raise ValueError("No literary editorial batches found")
@@ -57,10 +59,27 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
             pid, old, new = edit["paragraphId"], edit["find"], edit["replace"]
             paragraph = paragraphs.get(pid)
             # Only a single quoted passage can be altered; surrounding Arabic stays intact.
-            is_quote = lambda value: isinstance(value, str) and value.startswith("{") and value.endswith("}") and value.count("{") == value.count("}") == 1
+            def is_quote(value: str, closing_braces: int = 1) -> bool:
+                return (isinstance(value, str) and value.startswith("{")
+                        and (value.endswith("}") if closing_braces else True)
+                        and value.count("{") == 1 and value.count("}") == closing_braces)
+
+            continuation = edit.get("continuationParagraphId")
+            if continuation is None:
+                valid_quote = is_quote(old) and is_quote(new)
+            else:
+                following = paragraphs.get(continuation, {})
+                first_line = following.get("ar", "").split("\n", 1)[0]
+                valid_quote = (
+                    pid in allowed and continuation in allowed and continuation == next_author.get(pid)
+                    and (edit["printedPage"] + 1) in following.get("source_pages", [])
+                    and is_quote(old, 0) and is_quote(new, 0)
+                    and paragraph["ar"].endswith(old)
+                    and "}" in first_line and "{" not in first_line.split("}", 1)[0]
+                )
             if (pid not in allowed or paragraph.get("role") != "author"
                     or edit["printedPage"] not in paragraph.get("source_pages", [])
-                    or not is_quote(old) or not is_quote(new) or old == new
+                    or not valid_quote
                     or not edit.get("reason") or not edit.get("verificationUrl")):
                 raise ValueError(f"Invalid Arabic quotation replacement in {pid}")
             if paragraph["ar"].count(old) != 1:
