@@ -1,11 +1,12 @@
 """Regression for source-confirmed style and quote bounds on pp. 511–514."""
+import json
 import unittest
-from tools.build_reviewed_bilingual import reviewed_corpus
+from tools.build_reviewed_bilingual import MANIFEST_DIR, reviewed_corpus
 
 
 class VolumeOnePages511To514StyleTest(unittest.TestCase):
     def test_scan_and_quran_quote_endings_are_complete(self):
-        corpus, report = reviewed_corpus()
+        corpus, _ = reviewed_corpus()
         paragraphs = {p["id"]: p for ch in corpus["chapters"] for p in ch["paragraphs"]}
         p514 = paragraphs["madarij-v1-p514-draft"]
         self.assertIn("ثُمَّ لَا تَجِدُ لَكَ عَلَيْنَا نَصِيرًا} [الإسراء: 74 - 75]", p514["ar"])
@@ -17,7 +18,10 @@ class VolumeOnePages511To514StyleTest(unittest.TestCase):
         self.assertEqual(note["role"], "editor_note")
         self.assertEqual(note["ar"], "")
         self.assertIn("восстановлены по печатному оригиналу", note["ru"])
-        self.assertEqual(report["batches"][15]["arabic_quote_replacements"], 2)
+        manifest = json.loads((MANIFEST_DIR / "batch16_pages511_550.json").read_text())
+        edits = [e for e in manifest["arabic_quote_replacements"]
+                 if e["paragraphId"] == "madarij-v1-p514-draft"]
+        self.assertEqual(len(edits), 2)
 
     def test_authorial_contrasts_and_page_sequence(self):
         corpus, _ = reviewed_corpus()
