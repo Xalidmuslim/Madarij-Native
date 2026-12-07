@@ -20,5 +20,5 @@ class VolumeOnePages363To370Test(unittest.TestCase):
         for page, sentence in expected.items():
             with self.subTest(page=page):
                 self.assertIn(sentence, text[f"madarij-v1-p{page}-draft"])
-        self.assertIn("продолжение не восстановлено",
+        self.assertIn("восстановлено последнее слово «غَافِلُونَ»",
                       text["madarij-v1-p363-draft-editor-note-01"])
