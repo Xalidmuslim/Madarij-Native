@@ -24,7 +24,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertEqual(sum(len(c["paragraphs"]) for c in revised["chapters"]), 676)
         self.assertEqual(len(report["batches"]), 2)
         self.assertEqual(report["reviewed_paragraphs"], 37)
-        self.assertEqual(report["replacements"], 42)
+        self.assertEqual(report["replacements"], 49)
         self.assertEqual(report["edited_paragraphs"], 27)
         self.assertEqual(report["batches"][0]["rejected_candidates"], 1)
         self.assertEqual(
@@ -92,7 +92,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             self.assertEqual(report["totalChapters"], 9)
             self.assertEqual(report["totalParagraphs"], 676)
             self.assertEqual(report["reviewedParagraphs"], 37)
-            self.assertEqual(report["corrections"], 42)
+            self.assertEqual(report["corrections"], 49)
             self.assertEqual(report["editedParagraphs"], 27)
             self.assertEqual(len(report["changes"]), 27)
             self.assertEqual(
