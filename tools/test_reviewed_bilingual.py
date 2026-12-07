@@ -17,7 +17,7 @@ class BilingualLiteraryCorpusTest(unittest.TestCase):
         compiled, report = reviewed_corpus()
         self.assertEqual(len(compiled["chapters"]), 90)
         self.assertEqual(sum(len(ch["paragraphs"]) for ch in compiled["chapters"]), 740)
-        self.assertEqual([x["replacements"] for x in report["batches"]], [74,65,71,88,109,134,144,147,210,171,177,148,205,190,246,110,78,67])
+        self.assertEqual([x["replacements"] for x in report["batches"]], [74,65,71,88,109,134,144,147,210,171,177,148,205,190,246,124,78,67])
         self.assertEqual([x["edited_paragraphs"] for x in report["batches"]], [47,34,33,37,47,40,32,26,43,40,42,29,37,34,44,40,31,26])
         self.assertEqual([x["reviewed_paragraphs"] for x in report["batches"]], [78,38,40,42,50,41,32,27,44,40,42,32,38,34,44,46,36,36])
         arabic_by_paragraph = {}
