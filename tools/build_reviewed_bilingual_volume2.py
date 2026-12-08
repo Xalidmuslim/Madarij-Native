@@ -81,6 +81,26 @@ REVIEWED_AUTHOR_GLOSS_EDITS = frozenset({
      'Иными словами: ты и твоя община обратите свои лица к религии, возвращаясь к Нему.'),
 })
 
+# Exact, source-checked response formula and al-Harawi excerpts/glosses on pp. 59–60.
+REVIEWED_RESPONSE_AND_MANAZIL_EDITS = frozenset({
+    ('madarij-v2-p059-draft',
+     '«Я здесь, перед Тобой, и счастлив исполнить Твою волю»',
+     '«Отвечаю на Твой зов и повинуюсь Тебе»'),
+    ('madarij-v2-p059-draft',
+     '«Возвращение к Нему через исправление становится правильным благодаря трём вещам: избавлению от обязательств, боли из-за падений и восполнению упущенного».',
+     '«Возвращение к Нему с исправлением становится правильным лишь благодаря трём вещам: освобождению от того, за что человек в ответе, боли от проступков и восполнению упущенного».'),
+    ('madarij-v2-p059-draft',
+     '«Избавление от обязательств» означает покаяние в грехах, совершённых человеком перед Аллахом, и возвращение прав тем людям, перед которыми он обязан.',
+     '«Освободиться от того, за что человек в ответе» означает покаяться в грехах перед Аллахом и отдать людям то, что им причитается.'),
+    ('madarij-v2-p059-draft',
+     '«Боль из-за падений» может означать две вещи.',
+     '«Боль от проступков» может означать две вещи.'),
+    ('madarij-v2-p060-draft',
+     '«Возвращение к Нему посредством верности завету становится правильным благодаря трём вещам: избавлению от наслаждения грехом, отказу от презрительного отношения к беспечным — с опасением за них и надеждой за себя — и тщательному распознаванию изъянов собственного служения».',
+     '«Возвращение к Нему с верностью завету становится правильным лишь благодаря трём вещам: избавлению от сладости греха, отказу смотреть свысока на беспечных из опасения за них и с надеждой за себя, и тщательному рассмотрению изъяна в своём служении».'),
+})
+
+
 def quoted_text(value: str) -> list[str]:
     """Protect both common Russian quotation-mark conventions."""
     # A quoted continuation may begin the next printed page without an opening mark.
@@ -164,7 +184,8 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_POETRY_EDITS
                     and (pid, old, new) not in REVIEWED_ACCOUNT_EDITS
                     and (pid, old, new) not in REVIEWED_NOTE_RELOCATIONS
-                    and (pid, old, new) not in REVIEWED_AUTHOR_GLOSS_EDITS):
+                    and (pid, old, new) not in REVIEWED_AUTHOR_GLOSS_EDITS
+                    and (pid, old, new) not in REVIEWED_RESPONSE_AND_MANAZIL_EDITS):
                 raise ValueError("Protected quotation changed: " + pid)
             paragraph["ru"] = updated_ru
             if not paragraph["ru"].strip():
