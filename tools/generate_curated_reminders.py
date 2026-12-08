@@ -135,9 +135,11 @@ def first_sentence(text: str) -> str:
         start = match.end()
     parts.append(normalized[start:].strip())
     for quote in parts:
-        if len(quote) >= 55:
+        # Never cut a sentence mid-way. Skip oversized complete sentences and
+        # choose the first complete author sentence that fits the home card.
+        if 55 <= len(quote) <= 200:
             return quote
-    raise ValueError("No complete reminder sentence of at least 55 chars")
+    raise ValueError("No complete reminder sentence between 55 and 200 chars")
 
 def main() -> None:
     sys.path.insert(0, str(ROOT))
