@@ -14,6 +14,7 @@ internal data class KnowledgeReminder(
 )
 
 internal object KnowledgeReminders {
+    const val DECK_SIZE = 100
     @Volatile private var fullDeckCache: List<KnowledgeReminder>? = null
 
     /** All 100 source-linked sentences are generated from the reviewed book assets at build time. */
@@ -33,7 +34,7 @@ internal object KnowledgeReminders {
                 volume = x.getInt("volume")
             )
         }
-        require(deck.size == 100) { "Expected 100 reviewed source quotations" }
+        require(deck.size == DECK_SIZE) { "Expected 100 reviewed source quotations" }
         require(deck.map { it.paragraphId }.distinct().size == 100) { "Duplicate knowledge passage" }
         fullDeckCache = deck
         return deck
@@ -70,5 +71,5 @@ internal object KnowledgeReminders {
 
     /** Retained deterministic helper for the legacy 26-entry unit tests. */
     fun newOrder(last: Int, random: Random = Random.Default): List<Int> =
-        orderForCount(100, last, random)
+        orderForCount(DECK_SIZE, last, random)
 }
