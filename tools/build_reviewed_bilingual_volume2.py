@@ -67,6 +67,11 @@ REVIEWED_ACCOUNT_EDITS = frozenset({
      'А когда меня постигает именно то, чего я ожидал, или нечто большее или меньшее, я вновь и вновь произношу:'),
 })
 
+# Exact relocation of the translator note, outside the cited account on print 54.
+REVIEWED_NOTE_RELOCATIONS = frozenset({
+    ('madarij-v2-p054-draft', '\n\n**Примечание переводчика (источник и достоверность):** Приведённое на страницах 53–54 длинное сообщение не установлено как достоверный хадис в этой полной форме; аль-Альбани указывал на ошибочность приписывания полного текста «Муснаду» Ахмада. Краткая передача о море имеет слабый иснад. Некоторые выражения имеют параллели в достоверных хадисах, но это не доказывает достоверности всего сообщения. Это замечание переводчика, а не слова Ибн аль-Каййима.\n\nНа этом', '\n\nНа этом'),
+})
+
 def quoted_text(value: str) -> list[str]:
     """Protect both common Russian quotation-mark conventions."""
     # A quoted continuation may begin the next printed page without an opening mark.
@@ -148,7 +153,8 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_WORDING_EDITS
                     and (pid, old, new) not in REVIEWED_POETRY_EDITS
-                    and (pid, old, new) not in REVIEWED_ACCOUNT_EDITS):
+                    and (pid, old, new) not in REVIEWED_ACCOUNT_EDITS
+                    and (pid, old, new) not in REVIEWED_NOTE_RELOCATIONS):
                 raise ValueError("Protected quotation changed: " + pid)
             paragraph["ru"] = updated_ru
             if not paragraph["ru"].strip():
