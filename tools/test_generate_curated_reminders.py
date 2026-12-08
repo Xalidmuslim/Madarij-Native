@@ -51,7 +51,7 @@ class FirstSentenceBoundaryTests(unittest.TestCase):
         )
 
     def test_raises_when_no_complete_sentence_fits_the_card(self):
-        text = "Первое предложение слишком длинное для карточки и не должно обрезаться. " + ("Очень " * 40)
+        text = "Это " + ("очень " * 40) + "длинное предложение без подходящей длины."
         with self.assertRaisesRegex(ValueError, "between 55 and 200"):
             first_sentence(text)
 
