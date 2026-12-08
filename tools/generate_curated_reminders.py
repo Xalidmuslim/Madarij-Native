@@ -119,9 +119,9 @@ VOLUME_2_IDS = [
 ]
 
 def first_sentence(text: str) -> str:
-    clean = text.replace("\\r", "").replace("**", "")
-    clean = re.sub(r"^\\s*(?:Раздел|Глава)\\s*\\n", "", clean)
-    parts = re.split(r"(?<=[.!?…])\\s+(?=[А-ЯЁ«“])", clean.strip())
+    clean = text.replace("\r", "").replace("**", "")
+    clean = re.sub(r"^\s*(?:Раздел|Глава)\s*\n", "", clean)
+    parts = re.split(r"(?<=[.!?…])\s+(?=[А-ЯЁ«“])", clean.strip())
     for part in parts:
         quote = part.strip().strip('"«»“”')
         if len(quote) >= 55:
@@ -153,7 +153,7 @@ def main() -> None:
             if len(quote) > 200:
                 raise ValueError(f"Reminder sentence too long ({len(quote)}): {pid}")
             pages = paragraph.get("source_pages", [])
-            match = re.search(r"-p(\\d{3})", pid)
+            match = re.search(r"-p(\d{3})", pid)
             page = pages[0] if pages else (int(match.group(1)) if match else None)
             if page is None:
                 raise ValueError(f"Missing printed page: {pid}")
@@ -162,7 +162,7 @@ def main() -> None:
     if len(result) != 100 or len(seen) != 100:
         raise ValueError(f"Expected 100 unique reminders, got {len(result)}")
     output = ASSETS / "curated_knowledge_reminders.json"
-    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"PASS: {len(result)} source-linked reminders rebuilt from reviewed translations")
 if __name__ == "__main__":
     main()
