@@ -37,6 +37,14 @@ REVIEWED_AUTHOR_QUESTION_EDITS = frozenset({
 })
 
 
+# Print 63: exact wording cross-checked against Ahmad 3772 and Ibn Abi Shayba 403.
+REVIEWED_HADITH_WORDING_EDITS = frozenset({
+    ('madarij-v2-p063-draft',
+     '«Поистине, большинство мучеников моей общины — люди, умершие на своих постелях. А среди убитых между рядами сражающихся есть такие, чьи намерения лучше всех знает Аллах».',
+     '«Поистине, большинство мучеников моей общины — те, кто умер на своих постелях. А бывает, человек убит между двумя рядами, и Аллаху лучше известно его намерение».'),
+})
+
+
 # Scanned print 24 ends its citation before the last words of 13:16.
 # The exact excerpt is preserved without globally relaxing quote protection.
 REVIEWED_VERSE_BOUNDARY_EDITS = frozenset({
@@ -188,6 +196,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
             updated_ru = original_ru.replace(old, new, 1)
             if (quoted_text(original_ru) != quoted_text(updated_ru)
                     and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS
+                    and (pid, old, new) not in REVIEWED_HADITH_WORDING_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_WORDING_EDITS
                     and (pid, old, new) not in REVIEWED_POETRY_EDITS
