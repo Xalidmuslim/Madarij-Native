@@ -31,6 +31,9 @@ REVIEWED_AUTHOR_QUESTION_EDITS = frozenset({
 # Scanned print 24 ends its citation before the last words of 13:16.
 # The exact excerpt is preserved without globally relaxing quote protection.
 REVIEWED_VERSE_BOUNDARY_EDITS = frozenset({
+    ('madarij-v2-p057-draft',
+     '«Кроме тех, кто покаялся…» (сура «Аль-Бакара», 2:160)',
+     '«Кроме тех, кто покаялся и исправился» (сура «Аль-Бакара», 2:160)'),
     ("madarij-v2-p024-draft",
      "Аллах — Творец всего, и Он — Единственный…“» (сура «Ар-Раад», 13:16)",
      "Аллах — Творец всего“» (сура «Ар-Раад», 13:16)"),
