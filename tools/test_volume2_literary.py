@@ -22,10 +22,10 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertEqual(report["source_sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(len(revised["chapters"]), 9)
         self.assertEqual(sum(len(c["paragraphs"]) for c in revised["chapters"]), 676)
-        self.assertEqual(len(report["batches"]), 13)
-        self.assertEqual(report["reviewed_paragraphs"], 64)
-        self.assertEqual(report["replacements"], 156)
-        self.assertEqual(report["edited_paragraphs"], 58)
+        self.assertEqual(len(report["batches"]), 14)
+        self.assertEqual(report["reviewed_paragraphs"], 66)
+        self.assertEqual(report["replacements"], 166)
+        self.assertEqual(report["edited_paragraphs"], 60)
         self.assertEqual(report["batches"][0]["rejected_candidates"], 1)
         self.assertEqual(
             {k: v for k, v in original.items() if k != "chapters"},
@@ -47,8 +47,20 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
                 if p["ru"] != q["ru"]:
                     self.assertIn(i, (0, 1))
                     changed_ids.append(p["id"])
-        self.assertEqual(len(changed_ids), 58)
+        self.assertEqual(len(changed_ids), 60)
         self.assertEqual(SOURCE.read_bytes(), raw)
+
+    def test_pages_48_and_49_preserve_restoration_and_the_fathers_care(self):
+        data, _ = reviewed_corpus()
+        p = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        first = p["madarij-v2-p048-draft"]
+        second = p["madarij-v2-p049-draft"]
+        self.assertTrue(first.startswith("и послать это благо рабу."))
+        self.assertIn("Как близко восстановление к этому сокрушённому сердцу", first)
+        self.assertIn("до Дня встречи", first)
+        self.assertIn("Его можно видеть лишь", second)
+        self.assertIn("поил лучшим питьём и давал лучшую одежду", second)
+        self.assertTrue(second.endswith("который подвергал его тяжёлому"))
 
     def test_pages_46_and_47_distinguish_attribution_attributes_and_negation(self):
         corpus, _ = reviewed_corpus()
@@ -254,12 +266,12 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             )
             self.assertEqual(report["totalChapters"], 9)
             self.assertEqual(report["totalParagraphs"], 676)
-            self.assertEqual(report["reviewedParagraphs"], 64)
-            self.assertEqual(report["corrections"], 156)
-            self.assertEqual(report["editedParagraphs"], 58)
-            self.assertEqual(len(report["changes"]), 58)
+            self.assertEqual(report["reviewedParagraphs"], 66)
+            self.assertEqual(report["corrections"], 166)
+            self.assertEqual(report["editedParagraphs"], 60)
+            self.assertEqual(len(report["changes"]), 60)
             self.assertEqual(
-                len({r["paragraphId"] for r in report["changes"]}), 58
+                len({r["paragraphId"] for r in report["changes"]}), 60
             )
             self.assertIn("наставить кого-либо или ввести его в заблуждение", json.loads(SOURCE.read_text(encoding="utf-8"))["chapters"][1]["paragraphs"][3]["ru"])
             self.assertTrue(all(
@@ -269,7 +281,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             self.assertTrue(all("ar" not in r for r in report["changes"]))
             russian = (dest / "ru.html").read_text(encoding="utf-8")
             bilingual = (dest / "bilingual.html").read_text(encoding="utf-8")
-            self.assertEqual(russian.count('<article>'), 58)
+            self.assertEqual(russian.count('<article>'), 60)
             self.assertEqual(bilingual.count('<article class="bilingual-pair">'), 676)
             self.assertIn('lang="ar"', bilingual)
             self.assertNotIn('lang="ar"', russian)
