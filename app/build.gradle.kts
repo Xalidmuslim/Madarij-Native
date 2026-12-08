@@ -26,10 +26,10 @@ android {
         applicationId = "ru.madarij.nativeapp"
         minSdk = 26
         targetSdk = 36
-        versionCode = 62
-        versionName = "1.62-reviewed-20261208"
+        versionCode = 63
+        versionName = "1.63-reviewed-reminders-20261208"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        manifestPlaceholders["appTitle"] = "Степени идущих · Тест 1.62"
+        manifestPlaceholders["appTitle"] = "Степени идущих · Тест 1.63"
     }
     if (releaseKey != null) signingConfigs.create("owner") {
         storeFile = file(releaseKey)
