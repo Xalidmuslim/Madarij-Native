@@ -22,10 +22,10 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertEqual(report["source_sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(len(revised["chapters"]), 9)
         self.assertEqual(sum(len(c["paragraphs"]) for c in revised["chapters"]), 676)
-        self.assertEqual(len(report["batches"]), 20)
-        self.assertEqual(report["reviewed_paragraphs"], 77)
-        self.assertEqual(report["replacements"], 217)
-        self.assertEqual(report["edited_paragraphs"], 71)
+        self.assertEqual(len(report["batches"]), 21)
+        self.assertEqual(report["reviewed_paragraphs"], 79)
+        self.assertEqual(report["replacements"], 228)
+        self.assertEqual(report["edited_paragraphs"], 73)
         self.assertEqual(report["batches"][0]["rejected_candidates"], 1)
         self.assertEqual(
             {k: v for k, v in original.items() if k != "chapters"},
@@ -47,7 +47,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
                 if p["ru"] != q["ru"]:
                     self.assertIn(i, (0, 1))
                     changed_ids.append(p["id"])
-        self.assertEqual(len(changed_ids), 71)
+        self.assertEqual(len(changed_ids), 73)
         self.assertEqual(SOURCE.read_bytes(), raw)
 
     def test_pages59_60_preserve_response_and_accountability(self):
@@ -62,6 +62,20 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertIn("Оставшееся время жизни верующего бесценно", p60)
         self.assertTrue(p60.endswith("Тогда"))
         self.assertTrue(pages["madarij-v2-p061-draft"].startswith("на смену"))
+
+    def test_pages61_62_preserve_the_two_states_and_ends_means_contrast(self):
+        data, _ = reviewed_corpus()
+        pages = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        p61 = pages["madarij-v2-p061-draft"]
+        p62 = pages["madarij-v2-p062-draft"]
+        self.assertTrue(p61.startswith("на смену ей приходят боль и скорбь"))
+        self.assertIn("связано с ним", p61)
+        self.assertIn("Ответ: у души три состояния", p61)
+        self.assertTrue(p61.endswith("пустыни"))
+        self.assertTrue(p62.startswith("и безлюдные дали"))
+        self.assertIn("сердце Абу Бакра", p62)
+        self.assertTrue(p62.endswith("а борьба на Его пути"))
+        self.assertTrue(pages["madarij-v2-p063-draft"].startswith("труднее неё"))
 
     def test_p57_restores_exact_end_of_verse_quote(self):
         data, _ = reviewed_corpus()
@@ -323,12 +337,12 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             )
             self.assertEqual(report["totalChapters"], 9)
             self.assertEqual(report["totalParagraphs"], 676)
-            self.assertEqual(report["reviewedParagraphs"], 77)
-            self.assertEqual(report["corrections"], 217)
-            self.assertEqual(report["editedParagraphs"], 71)
-            self.assertEqual(len(report["changes"]), 71)
+            self.assertEqual(report["reviewedParagraphs"], 79)
+            self.assertEqual(report["corrections"], 228)
+            self.assertEqual(report["editedParagraphs"], 73)
+            self.assertEqual(len(report["changes"]), 73)
             self.assertEqual(
-                len({r["paragraphId"] for r in report["changes"]}), 71
+                len({r["paragraphId"] for r in report["changes"]}), 73
             )
             self.assertIn("наставить кого-либо или ввести его в заблуждение", json.loads(SOURCE.read_text(encoding="utf-8"))["chapters"][1]["paragraphs"][3]["ru"])
             self.assertTrue(all(
@@ -338,7 +352,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             self.assertTrue(all("ar" not in r for r in report["changes"]))
             russian = (dest / "ru.html").read_text(encoding="utf-8")
             bilingual = (dest / "bilingual.html").read_text(encoding="utf-8")
-            self.assertEqual(russian.count('<article>'), 71)
+            self.assertEqual(russian.count('<article>'), 73)
             self.assertEqual(bilingual.count('<article class="bilingual-pair">'), 676)
             self.assertIn('lang="ar"', bilingual)
             self.assertNotIn('lang="ar"', russian)
