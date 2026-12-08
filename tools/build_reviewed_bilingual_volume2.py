@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Rebuild volume 2 literary revision from immutable canonical bilingual text.
+
+All edits are exact, ID-scoped, reviewed Russian substitutions. The source,
+the Arabic original, quotation text, and reader metadata stay unchanged.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "app/src/main/assets/volume2-preview.json"
+MANIFEST_DIR = ROOT / "research/editorial/volume2"
+OUTPUT = MANIFEST_DIR / "working-bilingual-corpus.json"
+MANIFEST_PATTERN = "batch[0-9][0-9]_pages*.json"
+
+# Exact adjustments to Ibn al-Qayyim's own questions (print 7, 23 and 61).
+# These retain quotation marks but do not alter any quoted source.
+REVIEWED_AUTHOR_QUESTION_EDITS = frozenset({
+    ("madarij-v2-p007-e", "за которое вы предусматриваете",
+     "за которое вы считаете обязательным"),
+    ("madarij-v2-p023-draft", "Разве есть другой бог наряду с Аллахом, который совершил всё это?",
+     "Есть ли наряду с Аллахом другое божество, совершившее всё это?"),
+    ('madarij-v2-p061-draft',
+     'совершенно исчезла, уступив место боли и сожалениям, успокоению перед Господом, душевному покою в близости к Нему, наслаждению любовью к Нему и поминанием Его',
+     'умерла, а на её месте возникли боль и скорбь, умиротворение и покой в близости к своему Господу, сладость любви к Нему и радость поминания о Нём'),
+    ('madarij-v2-p061-draft',
+     'Ведь, как утверждают люди Сунны, именно благодаря этому человеческий род превзошёл ангелов, а лучшие из людей стали лучшими творениями.',
+     'Ведь именно этим люди Сунны объясняют превосходство человеческого рода над ангельским и то, что люди оказались лучшими из творений.'),
+    ('madarij-v2-p061-draft',
+     'Разница между ними подобна разнице между здоровым и подвергшимся испытанию',
+     'Разница между их степенями подобна разнице между степенями того, кто избавлен от испытания, и того, кто его переносит'),
+})
+
+
+# Print 63: exact wording cross-checked against Ahmad 3772 and Ibn Abi Shayba 403.
+REVIEWED_HADITH_WORDING_EDITS = frozenset({
+    ('madarij-v2-p066-draft',
+     'Даже меня, если только Аллах не осенит меня Своей милостью и щедростью',
+     'Даже меня, если только Аллах не охватит меня Своей милостью и щедростью'),
+    ('madarij-v2-p063-draft',
+     '«Поистине, большинство мучеников моей общины — люди, умершие на своих постелях. А среди убитых между рядами сражающихся есть такие, чьи намерения лучше всех знает Аллах».',
+     '«Поистине, большинство мучеников моей общины — те, кто умер на своих постелях. А бывает, человек убит между двумя рядами, и Аллаху лучше известно его намерение».'),
+})
+
+
+# Scanned print 24 ends its citation before the last words of 13:16.
+# The exact excerpt is preserved without globally relaxing quote protection.
+REVIEWED_VERSE_BOUNDARY_EDITS = frozenset({
+    ('madarij-v2-p057-draft',
+     '«Кроме тех, кто покаялся…» (сура «Аль-Бакара», 2:160)',
+     '«Кроме тех, кто покаялся и исправился» (сура «Аль-Бакара», 2:160)'),
+    ("madarij-v2-p024-draft",
+     "Аллах — Творец всего, и Он — Единственный…“» (сура «Ар-Раад», 13:16)",
+     "Аллах — Творец всего“» (сура «Ар-Раад», 13:16)"),
+    ("madarij-v2-p039-draft",
+     'а Последняя обитель лучше. Как прекрасна она!» (сура «Ан-Нахль», 16:30)',
+     'а Последняя обитель лучше» (сура «Ан-Нахль», 16:30)'),
+})
+
+
+# Exact verified Russian wording inside the citation of 11:3 on print 39.
+REVIEWED_VERSE_WORDING_EDITS = frozenset({
+    ("madarij-v2-p039-draft",
+     'Просите прощения у вашего Господа и обратитесь к Нему с покаянием.',
+     'Просите прощения у вашего Господа, а затем обратитесь к Нему с покаянием.'),
+    ("madarij-v2-p039-draft",
+     'и одарит каждого достойного Своей милостью',
+     'и воздаст каждому по его заслугам'),
+})
+
+
+# One exact Russian adjustment to al-Buhturi as quoted on printed page 36.
+REVIEWED_POETRY_EDITS = frozenset({
+    ('madarij-v2-p036-draft',
+     '«Порой то, что душе ненавистно,\nОказывается несравнимой причиной того, что ей любимо».',
+     '«Порой то, что душе ненавистно, ведёт к тому, что она любит,\nи нет другой причины, равной этой».'),
+})
+
+
+# Exact wording of the anonymous account, continued from printed page 41.
+# The two testimonies at the end of the quote remain protected.
+REVIEWED_ACCOUNT_EDITS = frozenset({
+    ('madarij-v2-p042-draft',
+     'А когда меня постигает то, чего я опасался, — либо большее или меньшее, — я вновь и вновь произношу:',
+     'А когда меня постигает именно то, чего я ожидал, или нечто большее или меньшее, я вновь и вновь произношу:'),
+})
+
+# Exact relocation of the translator note, outside the cited account on print 54.
+REVIEWED_NOTE_RELOCATIONS = frozenset({
+    ('madarij-v2-p054-draft', '\n\n**Примечание переводчика (источник и достоверность):** Приведённое на страницах 53–54 длинное сообщение не установлено как достоверный хадис в этой полной форме; аль-Альбани указывал на ошибочность приписывания полного текста «Муснаду» Ахмада. Краткая передача о море имеет слабый иснад. Некоторые выражения имеют параллели в достоверных хадисах, но это не доказывает достоверности всего сообщения. Это замечание переводчика, а не слова Ибн аль-Каййима.\n\nНа этом', '\n\nНа этом'),
+})
+
+# Exact clarification of Ibn al-Qayyim's own gloss after أي (printed p. 55).
+REVIEWED_AUTHOR_GLOSS_EDITS = frozenset({
+    ('madarij-v2-p055-draft', '«Обратитесь к Нему — ты сам и твоя община».',
+     'Иными словами: ты и твоя община обратите свои лица к религии, возвращаясь к Нему.'),
+})
+
+# Exact, source-checked response formula and al-Harawi excerpts/glosses on pp. 59–60.
+REVIEWED_RESPONSE_AND_MANAZIL_EDITS = frozenset({
+    ('madarij-v2-p065-draft',
+     'Возвращение к Нему своим состоянием становится правильным благодаря трём вещам:',
+     'Возвращение к Нему становится правильным духовным состоянием лишь при трёх условиях:'),
+    ('madarij-v2-p059-draft',
+     '«Я здесь, перед Тобой, и счастлив исполнить Твою волю»',
+     '«Отвечаю на Твой зов и повинуюсь Тебе»'),
+    ('madarij-v2-p059-draft',
+     '«Возвращение к Нему через исправление становится правильным благодаря трём вещам: избавлению от обязательств, боли из-за падений и восполнению упущенного».',
+     '«Возвращение к Нему с исправлением становится правильным лишь благодаря трём вещам: освобождению от того, за что человек в ответе, боли от проступков и восполнению упущенного».'),
+    ('madarij-v2-p059-draft',
+     '«Избавление от обязательств» означает покаяние в грехах, совершённых человеком перед Аллахом, и возвращение прав тем людям, перед которыми он обязан.',
+     '«Освободиться от того, за что человек в ответе» означает покаяться в грехах перед Аллахом и отдать людям то, что им причитается.'),
+    ('madarij-v2-p059-draft',
+     '«Боль из-за падений» может означать две вещи.',
+     '«Боль от проступков» может означать две вещи.'),
+    ('madarij-v2-p060-draft',
+     '«Возвращение к Нему посредством верности завету становится правильным благодаря трём вещам: избавлению от наслаждения грехом, отказу от презрительного отношения к беспечным — с опасением за них и надеждой за себя — и тщательному распознаванию изъянов собственного служения».',
+     '«Возвращение к Нему с верностью завету становится правильным лишь благодаря трём вещам: избавлению от сладости греха, отказу смотреть свысока на беспечных из опасения за них и с надеждой за себя, и тщательному рассмотрению изъяна в своём служении».'),
+})
+
+
+def quoted_text(value: str) -> list[str]:
+    """Protect both common Russian quotation-mark conventions."""
+    # A quoted continuation may begin the next printed page without an opening mark.
+    leading = re.match(r"^[^«»]*»", value, flags=re.S)
+    return ([leading[0]] if leading else []) + re.findall(
+        r"«[^»]*»|“[^”]*”", value, flags=re.S
+    )
+
+
+def source_pages(paragraph: dict) -> tuple[int, int]:
+    match = re.search(r"стр\.\s*(\d+)(?:[–-](\d+))?", paragraph["source"])
+    if not match:
+        raise ValueError("Missing printed-page provenance: " + paragraph["id"])
+    return int(match.group(1)), int(match.group(2) or match.group(1))
+
+
+def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) -> tuple[dict, dict]:
+    source_bytes = source.read_bytes()
+    sha = hashlib.sha256(source_bytes).hexdigest()
+    revised = json.loads(source_bytes)
+    chapters = revised["chapters"]
+    if revised["volume"] != 2 or len(chapters) != 9:
+        raise ValueError("Unexpected volume 2 canonical structure")
+    paragraphs = [p for chapter in chapters for p in chapter["paragraphs"]]
+    if len(paragraphs) != 676:
+        raise ValueError("Volume 2 paragraph count changed")
+    index = {p["id"]: n for n, p in enumerate(paragraphs)}
+    if len(index) != len(paragraphs):
+        raise ValueError("Duplicate author paragraph IDs")
+    by_id = {p["id"]: p for p in paragraphs}
+    used = set()
+    manifests = sorted(manifest_dir.glob(MANIFEST_PATTERN))
+    if not manifests:
+        raise ValueError("No volume 2 literary review manifests")
+    report = {
+        "source_sha256": sha,
+        "total_chapters": len(chapters),
+        "total_paragraphs": len(paragraphs),
+        "batches": []
+    }
+    for path in manifests:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        if manifest.get("source") != "app/src/main/assets/volume2-preview.json":
+            raise ValueError("Wrong volume 2 source file: " + path.name)
+        if manifest.get("source_sha256") != sha:
+            raise ValueError("Canonical volume 2 SHA changed: " + path.name)
+        scope = manifest["scope"]
+        ids = scope["paragraph_ids"]
+        if not ids or ids != manifest["reviewed_paragraph_ids"] or len(ids) != len(set(ids)):
+            raise ValueError("Incomplete or duplicated reviewed IDs: " + path.name)
+        if any(pid not in index for pid in ids) or any(pid in used for pid in ids):
+            raise ValueError("Unknown or overlapping reviewed paragraphs: " + path.name)
+        positions = [index[pid] for pid in ids]
+        if positions != list(range(positions[0], positions[-1] + 1)):
+            raise ValueError("Editorial scope is not contiguous: " + path.name)
+        actual_chapter_ids = [
+            chapter["id"] for chapter in chapters
+            if any(p["id"] in ids for p in chapter["paragraphs"])
+        ]
+        if actual_chapter_ids != scope["chapter_ids"]:
+            raise ValueError("Chapter IDs changed: " + path.name)
+        pages = [source_pages(by_id[pid]) for pid in ids]
+        if (min(a for a, _ in pages), max(b for _, b in pages)) != (
+            scope["first_page"], scope["last_page"]
+        ):
+            raise ValueError("Printed page boundaries changed: " + path.name)
+        touched = set()
+        for edit in manifest["replacements"]:
+            pid, old, new = edit["paragraphId"], edit["find"], edit["replace"]
+            if pid not in ids or not old or not new or not edit.get("reason"):
+                raise ValueError("Out-of-scope or empty edit: " + pid)
+            paragraph = by_id[pid]
+            original_ru = paragraph["ru"]
+            if original_ru.count(old) != 1:
+                raise ValueError("Literary edit anchor stale or repeated: " + pid + " " + old[:80])
+            updated_ru = original_ru.replace(old, new, 1)
+            if (quoted_text(original_ru) != quoted_text(updated_ru)
+                    and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS
+                    and (pid, old, new) not in REVIEWED_HADITH_WORDING_EDITS
+                    and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS
+                    and (pid, old, new) not in REVIEWED_VERSE_WORDING_EDITS
+                    and (pid, old, new) not in REVIEWED_POETRY_EDITS
+                    and (pid, old, new) not in REVIEWED_ACCOUNT_EDITS
+                    and (pid, old, new) not in REVIEWED_NOTE_RELOCATIONS
+                    and (pid, old, new) not in REVIEWED_AUTHOR_GLOSS_EDITS
+                    and (pid, old, new) not in REVIEWED_RESPONSE_AND_MANAZIL_EDITS):
+                raise ValueError("Protected quotation changed: " + pid)
+            paragraph["ru"] = updated_ru
+            if not paragraph["ru"].strip():
+                raise ValueError("Russian paragraph erased: " + pid)
+            touched.add(pid)
+        used.update(ids)
+        report["batches"].append({
+            "file": path.name,
+            "first_page": scope["first_page"],
+            "last_page": scope["last_page"],
+            "reviewed_paragraphs": len(ids),
+            "replacements": len(manifest["replacements"]),
+            "edited_paragraphs": len(touched),
+            "rejected_candidates": len(manifest.get("rejected_candidates", [])),
+        })
+    if any(not p.get("ar", "").strip() or not p.get("ru", "").strip() for p in paragraphs):
+        raise ValueError("Arabic original or Russian text is missing")
+    report["reviewed_paragraphs"] = len(used)
+    report["replacements"] = sum(b["replacements"] for b in report["batches"])
+    report["edited_paragraphs"] = sum(b["edited_paragraphs"] for b in report["batches"])
+    return revised, report
+
+
+def build(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR,
+          output: Path = OUTPUT) -> dict:
+    if source.resolve() == output.resolve():
+        raise ValueError("Refusing to overwrite canonical volume 2")
+    reviewed, report = reviewed_corpus(source, manifest_dir)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(reviewed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    build(output=args.out)

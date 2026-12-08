@@ -1,0 +1,415 @@
+"""Volume 2 additional literary review tests: no independent religious checking."""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.build_reviewed_bilingual_volume2 import (
+    SOURCE, MANIFEST_DIR, reviewed_corpus
+)
+from tools.render_volume2_editorial import build as render_build
+
+
+class Volume2LiteraryReviewTest(unittest.TestCase):
+    def test_canonical_source_and_arabic_are_unchanged(self):
+        raw = SOURCE.read_bytes()
+        original = json.loads(raw)
+        revised, report = reviewed_corpus()
+        self.assertEqual(report["source_sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(len(revised["chapters"]), 9)
+        self.assertEqual(sum(len(c["paragraphs"]) for c in revised["chapters"]), 676)
+        self.assertEqual(len(report["batches"]), 24)
+        self.assertEqual(report["reviewed_paragraphs"], 85)
+        self.assertEqual(report["replacements"], 250)
+        self.assertEqual(report["edited_paragraphs"], 79)
+        self.assertEqual(report["batches"][0]["rejected_candidates"], 1)
+        self.assertEqual(
+            {k: v for k, v in original.items() if k != "chapters"},
+            {k: v for k, v in revised.items() if k != "chapters"}
+        )
+        changed_ids = []
+        for i, (a_chapter, b_chapter) in enumerate(zip(
+            original["chapters"], revised["chapters"]
+        )):
+            self.assertEqual(set(a_chapter), set(b_chapter))
+            for key in a_chapter:
+                if key != "paragraphs":
+                    self.assertEqual(a_chapter[key], b_chapter[key])
+            for p, q in zip(a_chapter["paragraphs"], b_chapter["paragraphs"]):
+                self.assertEqual(
+                    {k: v for k, v in p.items() if k != "ru"},
+                    {k: v for k, v in q.items() if k != "ru"},
+                )
+                if p["ru"] != q["ru"]:
+                    self.assertIn(i, (0, 1))
+                    changed_ids.append(p["id"])
+        self.assertEqual(len(changed_ids), 79)
+        self.assertEqual(SOURCE.read_bytes(), raw)
+
+    def test_pages59_60_preserve_response_and_accountability(self):
+        data, _ = reviewed_corpus()
+        pages = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        p59 = pages["madarij-v2-p059-draft"]
+        p60 = pages["madarij-v2-p060-draft"]
+        self.assertIn("«Отвечаю на Твой зов и повинуюсь Тебе»", p59)
+        self.assertNotIn("счастлив", p59)
+        self.assertIn("отдать людям то, что им причитается", p59)
+        self.assertIn("«Сын Адама!", p59)
+        self.assertIn("Оставшееся время жизни верующего бесценно", p60)
+        self.assertTrue(p60.endswith("Тогда"))
+        self.assertTrue(pages["madarij-v2-p061-draft"].startswith("на смену"))
+
+    def test_pages61_62_preserve_the_two_states_and_ends_means_contrast(self):
+        data, _ = reviewed_corpus()
+        pages = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        p61 = pages["madarij-v2-p061-draft"]
+        p62 = pages["madarij-v2-p062-draft"]
+        self.assertTrue(p61.startswith("на смену ей приходят боль и скорбь"))
+        self.assertIn("связано с ним", p61)
+        self.assertIn("Ответ: у души три состояния", p61)
+        self.assertTrue(p61.endswith("пустыни"))
+        self.assertTrue(p62.startswith("и безлюдные дали"))
+        self.assertIn("сердце Абу Бакра", p62)
+        self.assertTrue(p62.endswith("а борьба на Его пути"))
+        self.assertTrue(pages["madarij-v2-p063-draft"].startswith("труднее неё"))
+
+    def test_p57_restores_exact_end_of_verse_quote(self):
+        data, _ = reviewed_corpus()
+        p = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        t = p["madarij-v2-p057-draft"]
+        self.assertIn('«Кроме тех, кто покаялся и исправился» (сура «Аль-Бакара», 2:160)', t)
+        self.assertNotIn("и разъяснил", t)
+        self.assertIn("Покаяние, за которым следует бездействие", t)
+
+    def test_pages55_56_keep_authorial_voice_and_first_kind_of_return(self):
+        data, _ = reviewed_corpus()
+        p = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        self.assertIn("утвердился на ней, вступил", p["madarij-v2-p055-draft"])
+        self.assertIn("возвращаясь к Нему. Подобным образом", p["madarij-v2-p055-draft"])
+        self.assertIn("Как сказал Пророк", p["madarij-v2-p056-draft"])
+        self.assertNotIn("автор приводит", p["madarij-v2-p056-draft"])
+        self.assertIn("слова относятся ко всякому, кто взывает к Аллаху, когда его постигает беда", p["madarij-v2-p056-draft"])
+
+    def test_page54_editorial_note_separated_from_author(self):
+        data, _ = reviewed_corpus()
+        page = next(p["ru"] for c in data["chapters"] for p in c["paragraphs"]
+                    if p["id"] == "madarij-v2-p054-draft")
+        self.assertNotIn("Примечание переводчика", page)
+        self.assertIn("в делах и в своём состоянии", page)
+        self.assertIn("чтобы знать и понимать", page)
+        self.assertIn("не установлено как достоверный хадис",
+                      (MANIFEST_DIR / "P054_EDITORIAL_NOTE.md").read_text())
+
+    def test_pages_52_and_53_preserve_links_and_attribution(self):
+        data, _ = reviewed_corpus()
+        p = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        self.assertIn("после исполнения обязательных предписаний", p["madarij-v2-p052-draft"])
+        self.assertIn("Аллах любит его", p["madarij-v2-p052-draft"])
+        self.assertIn("как передаётся в книге «Муснад»", p["madarij-v2-p053-draft"])
+        self.assertNotIn("Далее Ибн аль-Каййим", p["madarij-v2-p053-draft"])
+        self.assertIn("«Не проходит и дня", p["madarij-v2-p053-draft"])
+
+    def test_pages_50_and_51_preserve_the_fathers_land_and_love_passage(self):
+        data, _ = reviewed_corpus()
+        p = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        self.assertIn("взглянул в сторону земель своего отца", p["madarij-v2-p050-draft"])
+        self.assertIn("сладость", p["madarij-v2-p051-draft"])
+        self.assertIn("Тот, кого он любит", p["madarij-v2-p051-draft"])
+        self.assertIn("двери униженности и нужды в Нём", p["madarij-v2-p051-draft"])
+
+    def test_pages_48_and_49_preserve_restoration_and_the_fathers_care(self):
+        data, _ = reviewed_corpus()
+        p = {v["id"]: v["ru"] for c in data["chapters"] for v in c["paragraphs"]}
+        first = p["madarij-v2-p048-draft"]
+        second = p["madarij-v2-p049-draft"]
+        self.assertTrue(first.startswith("и послать это благо рабу."))
+        self.assertIn("Как близко восстановление к этому сокрушённому сердцу", first)
+        self.assertIn("до Дня встречи", first)
+        self.assertIn("Его можно видеть лишь", second)
+        self.assertIn("поил лучшим питьём и давал лучшую одежду", second)
+        self.assertTrue(second.endswith("который подвергал его тяжёлому"))
+
+    def test_pages_46_and_47_distinguish_attribution_attributes_and_negation(self):
+        corpus, _ = reviewed_corpus()
+        p = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        p46 = p["madarij-v2-p046-draft"]
+        p47 = p["madarij-v2-p047-draft"]
+        self.assertIn("Это не хадис Посланника Аллаха", p46)
+        self.assertIn("предание сынов Исраиля", p46)
+        self.assertIn("силу, волю, речь, желание, жизнь", p46)
+        self.assertIn("действующим по своему выбору", p46)
+        self.assertIn("Третье толкование строится на отрицании", p47)
+        self.assertIn("смирения, сокрушённости, покорности", p47)
+        self.assertIn("в нём ничего нет, им ничего не сделаешь", p47)
+
+    def test_pages_44_and_45_keep_moral_distinctions_and_comparisons(self):
+        corpus, _ = reviewed_corpus()
+        paragraphs = {p["id"]: p for c in corpus["chapters"] for p in c["paragraphs"]}
+        p44 = paragraphs["madarij-v2-p044-draft"]["ru"]
+        p45 = paragraphs["madarij-v2-p045-draft"]["ru"]
+        self.assertIn("в ослушании, так и в повиновении", p44)
+        self.assertIn("ему самому, а через него", p44)
+        self.assertIn("как ужаленный", p44)
+        self.assertIn("раб достанется не всем им", p45)
+        self.assertIn("кто сумеет его захватить", p45)
+
+    def test_page_41_preserves_blessings_causality_and_both_recompenses(self):
+        corpus, _ = reviewed_corpus()
+        page = next(p["ru"] for chapter in corpus["chapters"] for p in chapter["paragraphs"] if p["id"] == "madarij-v2-p041-draft")
+        self.assertIn("блага и бедствия, которые постигают раба от Аллаха", page)
+        self.assertIn("происходят из-за грехов", page)
+        self.assertIn("скорые награды и наказания", page)
+
+    def test_pages_42_and_43_restore_account_and_distinguish_agency(self):
+        corpus, _ = reviewed_corpus()
+        pages = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        self.assertTrue(pages["madarij-v2-p041-draft"].endswith("и не заглажу его"))
+        self.assertTrue(pages["madarij-v2-p042-draft"].startswith("покаянием,"))
+        self.assertIn("именно то, чего я ожидал, или нечто большее или меньшее", pages["madarij-v2-p042-draft"])
+        self.assertIn("Тот, Кто дал ему власть", pages["madarij-v2-p043-draft"])
+
+    def test_pages_39_and_40_restore_exact_citation_and_meaning(self):
+        corpus, _ = reviewed_corpus()
+        by_id = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        self.assertIn('а Последняя обитель лучше» (сура «Ан-Нахль», 16:30)', by_id["madarij-v2-p039-draft"])
+        self.assertIn('Просите прощения у вашего Господа, а затем обратитесь к Нему с покаянием.', by_id["madarij-v2-p039-draft"])
+        self.assertIn('и воздаст каждому по его заслугам', by_id["madarij-v2-p039-draft"])
+        self.assertIn('Верное толкование: она бывает и в земной жизни, и в барзахе.', by_id["madarij-v2-p039-draft"])
+        self.assertIn('сильная жадность и изнурительные хлопоты о мирском, сожаление об упущенном: и когда желаемого ещё не достиг, и когда достиг, но утратил.', by_id["madarij-v2-p039-draft"])
+        self.assertIn('Какая жизнь может быть теснее этой, если бы сердце только это чувствовало?', by_id["madarij-v2-p039-draft"])
+        self.assertIn('В этом мире такие страдания слабее, чем в барзахе. Но почувствовать их мешает то, что человек с головой погружается в опьянение страстями, гонит это от сердца и не задумывается об этом.', by_id["madarij-v2-p040-draft"])
+        self.assertIn('многократно превосходящие сладость этих деяний.', by_id["madarij-v2-p040-draft"])
+        self.assertTrue(by_id["madarij-v2-p038-draft"].endswith("«Тем, кто"))
+
+    def test_scanned_pages_36_to_38_preserve_distinctions_and_poetry(self):
+        corpus, _ = reviewed_corpus()
+        by_id = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        self.assertIn('Отпускающий грехи и любит отпускать грехи и тех, кто прощает других', by_id["madarij-v2-p036-draft"])
+        self.assertIn('Долготерпеливый и любит долготерпеливых', by_id["madarij-v2-p036-draft"])
+        self.assertIn('Из любви к покаянию, прощению, отпущению грехов и снисхождению Он сотворил тех, кого прощает, чьё покаяние принимает и кому отпускает грехи.', by_id["madarij-v2-p036-draft"])
+        self.assertIn('«Порой то, что душе ненавистно, ведёт к тому, что она любит,\nи нет другой причины, равной этой».', by_id["madarij-v2-p036-draft"])
+        self.assertIn('поскольку в этом — совершенство Его владычества, полнота хвалы, многообразие прославления и совершенство могущества.', by_id["madarij-v2-p037-draft"])
+        self.assertIn('Ведь то, что неотделимо от чего-либо, не может существовать без него.', by_id["madarij-v2-p037-draft"])
+        self.assertIn('Девятый взгляд — возрастание веры и множество подтверждений веры.', by_id["madarij-v2-p037-draft"])
+        self.assertIn('в земной и Последней жизни', by_id["madarij-v2-p038-draft"])
+        self.assertIn('а иные поступки ненавидит и наказывает за них определённым образом. Они сообщали, что того, кто повинуется Его повелениям, Аллах вознаграждает поддержкой, приумножением и благами для сердец, тел и имущества; раб замечает приумножение даров и укрепление во всём своём положении.', by_id["madarij-v2-p038-draft"])
+        self.assertIn('ущерб, порча, слабость, унижение, бесчестье, ничтожность положения, теснота жизни и её тяготы.', by_id["madarij-v2-p038-draft"])
+
+    def test_scanned_pages_33_to_35_preserve_distinct_names_and_actions(self):
+        corpus, _ = reviewed_corpus()
+        by_id = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        self.assertIn('сама жизнь предполагает действие: всякий живой действует', by_id["madarij-v2-p033-draft"])
+        self.assertIn('Многопрощающий, Принимающий покаяние, Отпускающий грехи', by_id["madarij-v2-p033-draft"])
+        self.assertIn('И имя Долготерпеливый предполагает того, по отношению к кому проявляется Его долготерпение.', by_id["madarij-v2-p033-draft"])
+        self.assertIn('Он — Отпускающий грехи и любит отпускать грехи,', by_id["madarij-v2-p033-draft"])
+        self.assertIn('любит прощать и любит покаяние.', by_id["madarij-v2-p034-draft"])
+        self.assertIn('прощение промахов, снисхождение к оступившимся, отпущение дурных поступков и прощение преступлений', by_id["madarij-v2-p034-draft"])
+        self.assertIn('имена Милосердный, Отпускающий грехи и Прощающий — имя Карающий', by_id["madarij-v2-p035-draft"])
+        self.assertIn('мольбу с просьбой, обращение с хвалой и обращение через поклонение', by_id["madarij-v2-p035-draft"])
+        self.assertTrue(by_id["madarij-v2-p033-draft"].rstrip().endswith("любит отпускать грехи,"))
+        self.assertTrue(by_id["madarij-v2-p034-draft"].startswith("любит прощать"))
+
+    def test_scanned_pages_30_to_32_preserve_author_meaning_and_boundary(self):
+        corpus, _ = reviewed_corpus()
+        by_id = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        self.assertIn('и целей, для достижения которых эти действия служат путями и средствами', by_id["madarij-v2-p030-draft"])
+        self.assertIn('Они — свидетели Аллаха в отношении этих групп, те, кому эти группы вверены, и судьи между ними.', by_id["madarij-v2-p030-draft"])
+        self.assertIn('и не относятся к тем,', by_id["madarij-v2-p030-draft"])
+        self.assertIn('кто разделил своё дело на части.', by_id["madarij-v2-p031-draft"])
+        self.assertIn('Каждое такое действие связано с объектом, без которого оно не совершается.', by_id["madarij-v2-p031-draft"])
+        self.assertIn('Так судит о Нём тот, кто судит дурно. Кто приписывает Ему это, тот не воздаёт Аллаху должного и не возвеличивает Его, как подобает.', by_id["madarij-v2-p032-draft"])
+        self.assertIn('поскольку это означало бы лишить их совершенства и того, что из них следует.', by_id["madarij-v2-p032-draft"])
+        self.assertTrue(by_id["madarij-v2-p030-draft"].rstrip().endswith("и не относятся к тем,"))
+        self.assertTrue(by_id["madarij-v2-p031-draft"].startswith("кто разделил"))
+
+    def test_scan_pages_27_to_29_restore_comparison_and_distinct_terms(self):
+        corpus, _ = reviewed_corpus()
+        by_id = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        self.assertIn('Он не лишает этого дара тех, кто его достоин, и не даёт его тем, кто его недостоин.', by_id["madarij-v2-p027-draft"])
+        self.assertIn('Так и вы не опережайте Аллаха и Его Посланника: не говорите, пока он не скажет, и не действуйте, пока он не велит.', by_id["madarij-v2-p027-draft"])
+        self.assertIn('желают вам прямого пути и блага так же, как вы пожелали веры', by_id["madarij-v2-p028-draft"])
+        self.assertIn('вы бы не уверовали, и ваши души не приняли бы веру', by_id["madarij-v2-p028-draft"])
+        self.assertIn('убил одних, а других взял в плен.', by_id["madarij-v2-p028-draft"])
+        self.assertIn('сводя всё к одной лишь воле, без причины и без мудрости', by_id["madarij-v2-p029-draft"])
+        self.assertIn('а неверующие были оставлены без помощи, вследствие чего не уверовали', by_id["madarij-v2-p029-draft"])
+
+    def test_pages_15_to_17_preserve_source_distinctions(self):
+        corpus, _ = reviewed_corpus()
+        russian = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        for page, phrase in ((15, "считающих их тяжкими"), (16, "даёт Своим созданиям узнать о Нём"), (17, "близость и особое достоинство")):
+            self.assertIn(phrase, russian[f"madarij-v2-p{page:03d}-draft"])
+
+    def test_pages_18_to_20_keep_authorial_relations(self):
+        corpus, _ = reviewed_corpus()
+        russian = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        for page, phrase in ((18, "Тем самым они заслужили"), (19, "ни он, ни его потомки"), (20, "Аллах открывает ему")):
+            self.assertIn(phrase, russian[f"madarij-v2-p{page:03d}-draft"])
+
+    def test_page_23_keeps_question_about_the_other_deity(self):
+        corpus, _ = reviewed_corpus()
+        russian = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        paragraph = russian["madarij-v2-p023-draft"]
+        self.assertIn("«Есть ли наряду с Аллахом другое божество, совершившее всё это?»", paragraph)
+        self.assertIn("Разве есть наряду с Аллахом другое божество? Нет, это люди, уклоняющиеся от истины»", paragraph)
+
+    def test_page_24_retains_printed_verse_boundary(self):
+        corpus, _ = reviewed_corpus()
+        russian = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        paragraph = russian["madarij-v2-p024-draft"]
+        self.assertIn("Аллах — Творец всего“» (сура «Ар-Раад», 13:16)", paragraph)
+        self.assertIn("Вот творение Аллаха. Покажите Мне, что сотворили те, кто помимо Него", paragraph)
+
+    def test_pages_63_and_64_keep_the_intention_and_the_effect_on_the_heart(self):
+        corpus, _ = reviewed_corpus()
+        russian = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        p63, p64, p65 = (russian[f"madarij-v2-p{n:03d}-draft"] for n in (63, 64, 65))
+        self.assertIn("Аллаху лучше известно его намерение»", p63)
+        self.assertIn("Но надейся на милость для них", p63)
+        self.assertIn("не дают им дойти до Него", p64)
+        self.assertIn("и люди смотрят на него со всех сторон", p64)
+        self.assertTrue(p64.endswith("и различило бы приближённых к Аллаху"))
+        self.assertTrue(p65.startswith("и Его врагов, и благодаря этому"))
+
+    def test_page_63_hadith_rejects_other_wording(self):
+        with tempfile.TemporaryDirectory() as folder:
+            filename = "batch22_pages063_064.json"
+            manifest = json.loads((MANIFEST_DIR / filename).read_text())
+            edit = manifest["replacements"][1]
+            edit["replace"] = edit["replace"].replace("намерение", "положение")
+            temp = Path(folder)
+            (temp / filename).write_text(json.dumps(manifest, ensure_ascii=False))
+            with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                reviewed_corpus(manifest_dir=temp)
+
+    def test_pages_65_and_66_keep_the_two_meanings_distinct(self):
+        corpus, _ = reviewed_corpus()
+        russian = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        p65, p66 = (russian[f"madarij-v2-p{n:03d}-draft"] for n in (65, 66))
+        self.assertIn("не станет строить дворец, разрушая город", p65)
+        self.assertIn("в его взоре не остаётся собственного действия", p66)
+        self.assertIn("Аллах не охватит меня Своей милостью и щедростью", p66)
+        self.assertIn("нуждается в Аллахе во всех отношениях", p66)
+
+    def test_pages_65_and_66_source_exceptions_reject_other_wording(self):
+        filename = "batch23_pages065_066.json"
+        for index, anchor in ((3, "лишь"), (6, "щедростью")):
+            with self.subTest(index=index), tempfile.TemporaryDirectory() as folder:
+                manifest = json.loads((MANIFEST_DIR / filename).read_text())
+                edit = manifest["replacements"][index]
+                self.assertIn(anchor, edit["replace"])
+                edit["replace"] = edit["replace"].replace(anchor, "замена")
+                temp = Path(folder)
+                (temp / filename).write_text(json.dumps(manifest, ensure_ascii=False))
+                with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                    reviewed_corpus(manifest_dir=temp)
+
+    def test_pages_67_and_68_restore_the_gift_and_the_work_of_the_heart(self):
+        corpus, _ = reviewed_corpus()
+        russian = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        p67, p68 = (russian[f"madarij-v2-p{n:03d}-draft"] for n in (67, 68))
+        self.assertIn("не был вызван ничем с его стороны", p67)
+        self.assertIn("Ему принадлежит решение и прежде, и после", p67)
+        self.assertIn("не перестаёт возвращаться от размышления к припоминанию", p68)
+        self.assertIn("искать цели, исходя из их начал", p68)
+
+    def test_invalid_anchor_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = json.loads(
+                (MANIFEST_DIR / "batch01_pages003_010.json").read_text()
+            )
+            manifest["replacements"][0]["find"] = "Фраза, отсутствующая в источнике."
+            temp = Path(folder)
+            (temp / "batch01_pages003_010.json").write_text(
+                json.dumps(manifest, ensure_ascii=False), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "anchor stale or repeated"):
+                reviewed_corpus(manifest_dir=temp)
+
+    def test_quoted_text_cannot_be_edited(self):
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = json.loads(
+                (MANIFEST_DIR / "batch01_pages003_010.json").read_text()
+            )
+            manifest["replacements"].append({
+                "paragraphId": "madarij-v2-p005-05",
+                "find": "Пречист Тот, Кто создал его для причинения порчи",
+                "replace": "Изменённая прямая цитата",
+                "reason": "Test only",
+            })
+            temp = Path(folder)
+            (temp / "batch01_pages003_010.json").write_text(
+                json.dumps(manifest, ensure_ascii=False), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                reviewed_corpus(manifest_dir=temp)
+
+    def test_poetry_exception_rejects_other_wording(self):
+        with tempfile.TemporaryDirectory() as folder:
+            filename = "batch08_pages036_038.json"
+            manifest = json.loads((MANIFEST_DIR / filename).read_text())
+            poem = next(e for e in manifest["replacements"] if e["find"].startswith("«Порой "))
+            poem["replace"] = poem["replace"].replace("равной", "подобной")
+            temp = Path(folder)
+            (temp / filename).write_text(json.dumps(manifest, ensure_ascii=False))
+            with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                reviewed_corpus(manifest_dir=temp)
+
+    def test_verse_continuation_rejects_unapproved_wording(self):
+        with tempfile.TemporaryDirectory() as folder:
+            filename = "batch09_pages039_040.json"
+            manifest = json.loads((MANIFEST_DIR / filename).read_text())
+            edit = manifest["replacements"][0]
+            edit["replace"] = edit["replace"].replace("лучше", "прекраснее")
+            temp = Path(folder)
+            (temp / filename).write_text(json.dumps(manifest, ensure_ascii=False))
+            with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                reviewed_corpus(manifest_dir=temp)
+
+    def test_anonymous_account_exception_does_not_allow_other_wording(self):
+        with tempfile.TemporaryDirectory() as folder:
+            filename = "batch11_pages042_043.json"
+            manifest = json.loads((MANIFEST_DIR / filename).read_text())
+            edit = manifest["replacements"][0]
+            edit["replace"] = edit["replace"].replace("ожидал", "опасался")
+            temp = Path(folder)
+            (temp / filename).write_text(json.dumps(manifest, ensure_ascii=False))
+            with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                reviewed_corpus(manifest_dir=temp)
+
+    def test_russian_comparison_and_bilingual_exports(self):
+        with tempfile.TemporaryDirectory() as folder:
+            dest = Path(folder)
+            report = render_build(
+                output_json=dest / "ru.json",
+                output_html=dest / "ru.html",
+                bilingual_html=dest / "bilingual.html",
+            )
+            self.assertEqual(report["totalChapters"], 9)
+            self.assertEqual(report["totalParagraphs"], 676)
+            self.assertEqual(report["reviewedParagraphs"], 85)
+            self.assertEqual(report["corrections"], 250)
+            self.assertEqual(report["editedParagraphs"], 79)
+            self.assertEqual(len(report["changes"]), 79)
+            self.assertEqual(
+                len({r["paragraphId"] for r in report["changes"]}), 79
+            )
+            self.assertIn("наставить кого-либо или ввести его в заблуждение", json.loads(SOURCE.read_text(encoding="utf-8"))["chapters"][1]["paragraphs"][3]["ru"])
+            self.assertTrue(all(
+                "oldRussian" in r and "newRussian" in r and r["reasons"]
+                for r in report["changes"]
+            ))
+            self.assertTrue(all("ar" not in r for r in report["changes"]))
+            russian = (dest / "ru.html").read_text(encoding="utf-8")
+            bilingual = (dest / "bilingual.html").read_text(encoding="utf-8")
+            self.assertEqual(russian.count('<article>'), 79)
+            self.assertEqual(bilingual.count('<article class="bilingual-pair">'), 676)
+            self.assertIn('lang="ar"', bilingual)
+            self.assertNotIn('lang="ar"', russian)
+
+
+if __name__ == "__main__":
+    unittest.main()

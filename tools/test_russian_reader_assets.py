@@ -1,4 +1,4 @@
-"""Regression checks: five editorial sections and no Arabic script in APK assets."""
+"""Regression checks: all saved editorial batches and no Arabic script in future reader assets."""
 import copy
 import hashlib
 import json
@@ -70,9 +70,77 @@ class RussianReaderPackagingTest(unittest.TestCase):
             self.assertIn("высеченными кирками человеческих мнений",
                           first["madarij-v1-opening-011"])
             self.assertIn("Первое доказательство", first["madarij-v1-fatiha-006"])
-            # Outside the requested first five, only Arabic letter removal is permitted.
-            self.assertEqual(original["chapters"][5]["paragraphs"][0]["ru"],
-                             book1["chapters"][5]["paragraphs"][0]["ru"])
+            # All eighteen approved batches have been included, but later sections
+            # receive no unapproved Russian literary changes.
+            self.assertIn("возвышеннейшая из просьб",
+                          book1["chapters"][5]["paragraphs"][0]["ru"])
+            self.assertIn("То, как пять Имён", book1["chapters"][6]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][10]["paragraphs"][0]["ru"],
+                                book1["chapters"][10]["paragraphs"][0]["ru"])
+            self.assertIn("Эта степень слышания достигается только через слух",
+                          book1["chapters"][10]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][15]["paragraphs"][0]["ru"],
+                                book1["chapters"][15]["paragraphs"][0]["ru"])
+            self.assertIn("Кто посредством знания, познания",
+                          book1["chapters"][15]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][20]["paragraphs"][0]["ru"],
+                                book1["chapters"][20]["paragraphs"][0]["ru"])
+            self.assertIn("По их мнению, поклонение совершается лишь потому",
+                          book1["chapters"][20]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][25]["paragraphs"][0]["ru"],
+                                book1["chapters"][25]["paragraphs"][0]["ru"])
+            self.assertIn("Другая группа утверждала",
+                          book1["chapters"][25]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][30]["paragraphs"][0]["ru"],
+                                book1["chapters"][30]["paragraphs"][0]["ru"])
+            self.assertIn("Когда раб принимает ислам во всей полноте",
+                          book1["chapters"][30]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][35]["paragraphs"][0]["ru"],
+                                book1["chapters"][35]["paragraphs"][0]["ru"])
+            self.assertIn("Он един по Своей сущности",
+                          book1["chapters"][35]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][40]["paragraphs"][0]["ru"],
+                                book1["chapters"][40]["paragraphs"][0]["ru"])
+            self.assertIn("Тем самым Пророк отрёкся",
+                          book1["chapters"][40]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][45]["paragraphs"][0]["ru"],
+                                book1["chapters"][45]["paragraphs"][0]["ru"])
+            self.assertIn("он принимал во внимание предопределение",
+                          book1["chapters"][45]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][50]["paragraphs"][0]["ru"],
+                                book1["chapters"][50]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][55]["paragraphs"][0]["ru"],
+                                book1["chapters"][55]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][60]["paragraphs"][0]["ru"],
+                                book1["chapters"][60]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][65]["paragraphs"][0]["ru"],
+                                book1["chapters"][65]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][70]["paragraphs"][0]["ru"],
+                             book1["chapters"][70]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][75]["paragraphs"][0]["ru"],
+                             book1["chapters"][75]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][80]["paragraphs"][0]["ru"],
+                             book1["chapters"][80]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][85]["paragraphs"][0]["ru"],
+                             book1["chapters"][85]["paragraphs"][0]["ru"])
+            self.assertNotEqual(original["chapters"][89]["paragraphs"][0]["ru"],
+                                book1["chapters"][89]["paragraphs"][0]["ru"])
+            # Every approved literary edit must be present in the generated Android books.
+            from tools.build_reviewed_bilingual import reviewed_corpus
+            from tools.build_reviewed_bilingual_volume2 import reviewed_corpus as reviewed_volume2
+            for filename, reviewed, batches in (
+                ("corpus.json", reviewed_corpus, 18),
+                ("volume2-preview.json", reviewed_volume2, 24),
+            ):
+                expected, report = reviewed(SOURCE / filename)
+                self.assertEqual(len(report["batches"]), batches)
+                actual = json.loads((output / filename).read_text(encoding="utf-8"))
+                self.assertEqual(
+                    [(p["id"], russian_only(p["ru"])) for c in expected["chapters"] for p in c["paragraphs"]],
+                    [(p["id"], p["ru"]) for c in actual["chapters"] for p in c["paragraphs"]],
+                )
+            second = json.loads((output / "volume2-preview.json").read_text(encoding="utf-8"))
+            self.assertIn("ни одной собаке он не отдаст ни куска", second["chapters"][0]["paragraphs"][3]["ru"])
             # Only the generated copy changes.
             self.assertEqual(canonical_sha, {
                 name: hashlib.sha256((SOURCE / name).read_bytes()).hexdigest()

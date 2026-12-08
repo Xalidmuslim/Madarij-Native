@@ -1,0 +1,84 @@
+name: Literary Russian before-after review (no APK)
+
+on:
+  push:
+    branches:
+      - 'editorial/**'
+    paths:
+      - 'research/editorial/**'
+      - 'tools/build_reviewed_bilingual.py'
+      - 'tools/render_reviewed_bilingual.py'
+      - 'tools/test_reviewed_bilingual.py'
+      - 'tools/render_russian_changes.py'
+      - 'tools/test_russian_comparison.py'
+      - 'tools/prepare_russian_reader_assets.py'
+      - 'tools/test_russian_reader_assets.py'
+      - '.github/workflows/editorial-bilingual-corpus.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: madarij-literary-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bilingual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout protected canonical corpus and editable manifests
+        uses: actions/checkout@v4
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate all editorial changes and Russian before-after comparison
+        run: python3 -m unittest -v tools.test_reviewed_bilingual tools.test_russian_comparison
+      - name: Test next APK's Russian-only assets without compiling an APK
+        run: |
+          python3 tools/build_volume4_assets.py
+          python3 -m unittest -v tools.test_russian_reader_assets
+      - name: Generate full-volume bilingual JSON and offline comparison HTML
+        run: |
+          python3 tools/build_reviewed_bilingual.py
+          python3 -m tools.render_reviewed_bilingual
+      - name: Generate Russian before-after JSON and offline HTML
+        run: python3 -m tools.render_russian_changes
+      - name: Package comparison files only (never compile Android)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p editorial-download
+          cp research/editorial/volume1/russian-before-after.html editorial-download/
+          cp research/editorial/volume1/russian-before-after.json editorial-download/
+          cp research/editorial/volume1/working-bilingual-corpus.json editorial-download/
+          cp research/editorial/volume1/working-bilingual-compare.html editorial-download/
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data=json.loads(Path('editorial-download/russian-before-after.json').read_text())
+          assert data['totalSections']==90 and data['totalParagraphs']==740
+          assert data['reviewedSections']==90
+          # Compare the packaged JSON with the current validated editorial manifests.
+          from tools.render_russian_changes import collect_changes
+          assert data == collect_changes(), 'Packaged Russian comparison differs from the validated corpus'
+          assert data['editedParagraphs']==len({c['paragraphId'] for c in data['changes']})==len(data['changes'])
+          assert all('ar' not in c for c in data['changes'])
+          book=json.loads(Path('editorial-download/working-bilingual-corpus.json').read_text())
+          assert len(book['chapters'])==90
+          assert sum(len(c['paragraphs']) for c in book['chapters'])==740
+          assert all(p['ar'] for c in book['chapters'] for p in c['paragraphs'] if p['role']!='editor_note')
+          html=Path('editorial-download/working-bilingual-compare.html').read_text()
+          assert html.count('<article class="pair')==740
+          assert '<div class="ar" lang="ar"' in html
+          print(f"PASS: Russian before/after plus full bilingual first volume; {data['editedParagraphs']} revised paragraphs; {data['corrections']} anchored edits")
+          PY
+      - name: Upload full first volume for direct comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: Madarij-Volume1-Bilingual-and-Russian-Comparison-Sections01-90
+          path: editorial-download/
+          if-no-files-found: error
+          retention-days: 90
