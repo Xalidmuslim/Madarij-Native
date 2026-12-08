@@ -16,7 +16,7 @@ class KnowledgeRemindersTest {
     }
 
     @Test fun sourceDeckHasOneStableEntryPerSelectedParagraph() {
-        val generator = java.io.File("tools/generate_curated_reminders.py").readText()
+        val generator = java.io.File("../tools/generate_curated_reminders.py").readText()
         assertTrue(generator.contains("VOLUME_1_IDS"))
         assertTrue(generator.contains("VOLUME_2_IDS"))
         assertTrue(generator.contains("review_v1()"))
