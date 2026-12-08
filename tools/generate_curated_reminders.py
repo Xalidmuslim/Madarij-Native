@@ -121,9 +121,20 @@ VOLUME_2_IDS = [
 def first_sentence(text: str) -> str:
     clean = text.replace("\r", "").replace("**", "")
     clean = re.sub(r"^\s*(?:Раздел|Глава)\s*\n", "", clean)
-    parts = re.split(r"(?<=[.!?…])\s+(?=[А-ЯЁ«“])", clean.strip())
-    for part in parts:
-        quote = part.strip().strip('"«»“”')
+    normalized = clean.strip()
+    # Russian sentence punctuation can be inside guillemets, while the next
+    # paragraph may begin with a curly apostrophe, as on volume 1, page 64.
+    # Keep closing quotation marks attached to the sentence they close.
+    boundary = re.compile(
+        r"(?<=[.!?…])(?P<closing>[»”’\"']*)\s+(?=[А-ЯЁ«“„‘\"'(])"
+    )
+    parts = []
+    start = 0
+    for match in boundary.finditer(normalized):
+        parts.append(normalized[start:match.end("closing")].strip())
+        start = match.end()
+    parts.append(normalized[start:].strip())
+    for quote in parts:
         if len(quote) >= 55:
             return quote
     raise ValueError("No complete reminder sentence of at least 55 chars")
