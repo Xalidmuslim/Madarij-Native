@@ -237,6 +237,14 @@ REVIEWED_P121_122_QUOTE_EDITS = frozenset({
     ('madarij-v2-p122-draft', 'Автор «Маназиль» сказал: «Бегство самых избранных — от всего, что ниже Истинного, к Истинному, а затем от свидетельствования', 'Автор «Маназиль» сказал: «Бегство избранных из избранных — от всего, кроме Истинного, к Истинному, а затем от свидетельствования'),
 })
 
+# Exact source-checked passages that include quotation markers, printed 123–124.
+REVIEWED_P123_124_QUOTE_EDITS = frozenset({
+    ('madarij-v2-p123-draft', 'собственного бегства — к Истинному, и затем бегство от самого свидетельствования бегства».', 'собственного бегства — к Истинному, а затем бегство от свидетельствования бегства».'),
+    ('madarij-v2-p124-draft', 'Автор «Маназиль», да помилует его Аллах, сказал: «Это приучение души принимать истину».', 'Автор «Маназиль», да помилует его Аллах, сказал: «Это приучение души принимать правду».'),
+    ('madarij-v2-p124-draft', 'Вторая — принимать истину, когда её сообщает кто-то другой. Всевышний сказал: «Тот, кто принёс правду и подтвердил её, — именно они…» (сура «Аз-Зумар», 39:33). Недостаточно самому быть правдивым: необходимо и подтверждать слова правдивых. Многие люди говорят правду, но гордость, зависть и другие чувства не позволяют им признать истину, принесённую другими.', 'Вторая — принимать истину от того, кто тебе её предложил. Всевышний сказал: «А тот, кто принёс правду и поверил в неё, — такие и есть богобоязненные» (сура «Аз-Зумар», 39:33). Одной твоей правдивости недостаточно: нужно и самому быть правдивым, и верить тем, кто говорит правду. Ведь многие сами говорят правду, но гордыня, зависть или что-либо ещё не дают им поверить правдивому человеку.'),
+    ('madarij-v2-p124-draft', 'Автор сказал: «У этого есть три степени. Упражнение обычных людей — воспитание нравов знанием, очищение деяний искренностью и исполнение всех прав в отношениях».', 'Автор сказал: «У этого есть три степени. Воспитание души у простых людей — это воспитание нравов знанием, очищение дел искренностью и полное соблюдение прав в отношениях».'),
+})
+
 # Exact relocation of the translator note, outside the cited account on print 54.
 REVIEWED_NOTE_RELOCATIONS = frozenset({
     ('madarij-v2-p054-draft', '\n\n**Примечание переводчика (источник и достоверность):** Приведённое на страницах 53–54 длинное сообщение не установлено как достоверный хадис в этой полной форме; аль-Альбани указывал на ошибочность приписывания полного текста «Муснаду» Ахмада. Краткая передача о море имеет слабый иснад. Некоторые выражения имеют параллели в достоверных хадисах, но это не доказывает достоверности всего сообщения. Это замечание переводчика, а не слова Ибн аль-Каййима.\n\nНа этом', '\n\nНа этом'),
@@ -369,6 +377,11 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                 raise ValueError("Literary edit anchor stale or repeated: " + pid + " " + old[:80])
             updated_ru = original_ru.replace(old, new, 1)
             quote_changed = quoted_text(original_ru) != quoted_text(updated_ru)
+            if pid == "madarij-v2-p123-draft":
+                # Guard the closing portion of the quotation that begins on printed p.122.
+                quote_changed = quote_changed or (
+                    re.findall(r"^[^«»]*»", original_ru) != re.findall(r"^[^«»]*»", updated_ru)
+                )
             if pid == "madarij-v2-p110-draft":
                 # This report continues onto printed p.111; retain protection on its opening.
                 quote_changed = quote_changed or (
@@ -389,6 +402,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P117_118_QUOTE_EDITS
                     and (pid, old, new) not in REVIEWED_P119_120_QUOTE_EDITS
                     and (pid, old, new) not in REVIEWED_P121_122_QUOTE_EDITS
+                    and (pid, old, new) not in REVIEWED_P123_124_QUOTE_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_WORDING_EDITS
                     and (pid, old, new) not in REVIEWED_POETRY_EDITS
