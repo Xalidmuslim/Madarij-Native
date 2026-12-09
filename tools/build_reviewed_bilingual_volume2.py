@@ -112,6 +112,9 @@ REVIEWED_AUTHOR_GLOSS_EDITS = frozenset({
 
 # Exact, source-checked response formula and al-Harawi excerpts/glosses on pp. 59–60.
 REVIEWED_RESPONSE_AND_MANAZIL_EDITS = frozenset({
+    ('madarij-v2-p080-draft',
+     'уменьшению излишнего общения с людьми, бесплодных мечтаний, привязанности к чему-либо помимо Аллаха, чрезмерной сытости и сна',
+     'тому, чтобы меньше общаться, предаваться мечтам, привязываться к чему-либо помимо Аллаха, есть досыта и спать'),
     ('madarij-v2-p069-draft',
      '«…и вернуть утраченную цель».',
      '«…и достичь искомого».'),

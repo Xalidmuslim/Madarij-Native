@@ -22,10 +22,10 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertEqual(report["source_sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(len(revised["chapters"]), 9)
         self.assertEqual(sum(len(c["paragraphs"]) for c in revised["chapters"]), 676)
-        self.assertEqual(len(report["batches"]), 29)
-        self.assertEqual(report["reviewed_paragraphs"], 95)
-        self.assertEqual(report["replacements"], 295)
-        self.assertEqual(report["edited_paragraphs"], 89)
+        self.assertEqual(len(report["batches"]), 30)
+        self.assertEqual(report["reviewed_paragraphs"], 97)
+        self.assertEqual(report["replacements"], 304)
+        self.assertEqual(report["edited_paragraphs"], 91)
         self.assertEqual(report["batches"][0]["rejected_candidates"], 1)
         self.assertEqual(
             {k: v for k, v in original.items() if k != "chapters"},
@@ -47,7 +47,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
                 if p["ru"] != q["ru"]:
                     self.assertIn(i, (0, 1))
                     changed_ids.append(p["id"])
-        self.assertEqual(len(changed_ids), 89)
+        self.assertEqual(len(changed_ids), 91)
         self.assertEqual(SOURCE.read_bytes(), raw)
 
     def test_pages59_60_preserve_response_and_accountability(self):
@@ -386,6 +386,28 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
                     reviewed_corpus(manifest_dir=temp)
 
+    def test_pages_79_and_80_keep_the_markers_of_remembrance(self):
+        corpus, _ = reviewed_corpus()
+        ru = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        p79, p80 = (ru[f"madarij-v2-p{n:03d}-draft"] for n in (79, 80))
+        self.assertIn("Раб с каждым мгновением своей жизни приближается", p79)
+        self.assertIn("покоряться велениям души", p80)
+        self.assertIn("меньше общаться, предаваться мечтам", p80)
+        self.assertTrue(p79.endswith("«Такой-то"))
+        self.assertTrue(p80.startswith("знает дни арабов и дни людей»"))
+
+    def test_page_80_manazil_quote_rejects_non_source_changes(self):
+        filename = "batch30_pages079_080.json"
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = json.loads((MANIFEST_DIR / filename).read_text())
+            edit = manifest["replacements"][7]
+            self.assertIn("меньше", edit["replace"])
+            edit["replace"] = edit["replace"].replace("меньше", "больше")
+            temp = Path(folder)
+            (temp / filename).write_text(json.dumps(manifest, ensure_ascii=False))
+            with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                reviewed_corpus(manifest_dir=temp)
+
     def test_invalid_anchor_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             manifest = json.loads(
@@ -460,12 +482,12 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             )
             self.assertEqual(report["totalChapters"], 9)
             self.assertEqual(report["totalParagraphs"], 676)
-            self.assertEqual(report["reviewedParagraphs"], 95)
-            self.assertEqual(report["corrections"], 295)
-            self.assertEqual(report["editedParagraphs"], 89)
-            self.assertEqual(len(report["changes"]), 89)
+            self.assertEqual(report["reviewedParagraphs"], 97)
+            self.assertEqual(report["corrections"], 304)
+            self.assertEqual(report["editedParagraphs"], 91)
+            self.assertEqual(len(report["changes"]), 91)
             self.assertEqual(
-                len({r["paragraphId"] for r in report["changes"]}), 89
+                len({r["paragraphId"] for r in report["changes"]}), 91
             )
             self.assertIn("наставить кого-либо или ввести его в заблуждение", json.loads(SOURCE.read_text(encoding="utf-8"))["chapters"][1]["paragraphs"][3]["ru"])
             self.assertTrue(all(
@@ -475,7 +497,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             self.assertTrue(all("ar" not in r for r in report["changes"]))
             russian = (dest / "ru.html").read_text(encoding="utf-8")
             bilingual = (dest / "bilingual.html").read_text(encoding="utf-8")
-            self.assertEqual(russian.count('<article>'), 89)
+            self.assertEqual(russian.count('<article>'), 91)
             self.assertEqual(bilingual.count('<article class="bilingual-pair">'), 676)
             self.assertIn('lang="ar"', bilingual)
             self.assertNotIn('lang="ar"', russian)
