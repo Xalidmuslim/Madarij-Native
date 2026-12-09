@@ -112,6 +112,17 @@ REVIEWED_NOTE_RELOCATIONS = frozenset({
 })
 
 # Exact clarification of Ibn al-Qayyim's own gloss after أي (printed p. 55).
+# Print 86: exact repetitions in Ibn al-Qayyim’s personification, not a quoted verse.
+REVIEWED_AUTHOR_EXHORTATION_EDITS = frozenset({
+    ('madarij-v2-p086-draft',
+     "«Караван ушёл вперёд и опередил тебя! Догоняй, догоняй! Отправляйся в путь!»",
+     "«Караван ушёл вперёд, ты отстал! Догоняй, догоняй! В путь, в путь!»"),
+    ('madarij-v2-p086-draft',
+     "И когда на него набрасывается засада врага или дорожный разбойник, они восклицают: «Осторожно! Берегись! Укрепись защитой Аллаха, ищи Его помощи",
+     "И всякий раз, когда он попадает во вражескую засаду или ему преграждает путь разбойник, они взывают: «Берегись, берегись! Ищи защиты у Аллаха и проси Его о помощи"),
+})
+
+
 REVIEWED_AUTHOR_GLOSS_EDITS = frozenset({
     ('madarij-v2-p055-draft', '«Обратитесь к Нему — ты сам и твоя община».',
      'Иными словами: ты и твоя община обратите свои лица к религии, возвращаясь к Нему.'),
@@ -231,6 +242,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_ACCOUNT_EDITS
                     and (pid, old, new) not in REVIEWED_NOTE_RELOCATIONS
                     and (pid, old, new) not in REVIEWED_AUTHOR_GLOSS_EDITS
+                    and (pid, old, new) not in REVIEWED_AUTHOR_EXHORTATION_EDITS
                     and (pid, old, new) not in REVIEWED_RESPONSE_AND_MANAZIL_EDITS):
                 raise ValueError("Protected quotation changed: " + pid)
             paragraph["ru"] = updated_ru
