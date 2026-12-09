@@ -65,6 +65,9 @@ REVIEWED_VERSE_BOUNDARY_EDITS = frozenset({
 
 # Exact verified Russian wording inside the citation of 11:3 on print 39.
 REVIEWED_VERSE_WORDING_EDITS = frozenset({
+    ('madarij-v2-p077-draft',
+     'Только твоему Господу известно его завершение',
+     'Только твоему Господу известно, когда он настанет'),
     ('madarij-v2-p069-draft',
      '«Поистине, это — напоминание» (сура «Аль-Хакка», 69:48).',
      '«Поистине, это — напоминание для богобоязненных» (сура «Аль-Хакка», 69:48).'),
@@ -88,6 +91,9 @@ REVIEWED_POETRY_EDITS = frozenset({
 # Exact wording of the anonymous account, continued from printed page 41.
 # The two testimonies at the end of the quote remain protected.
 REVIEWED_ACCOUNT_EDITS = frozenset({
+    ('madarij-v2-p078-draft',
+     'в промежутке между дополнительной молитвой перед рассветом и обязательной утренней молитвой',
+     'между дополнительной молитвой фаджра и обязательной утренней молитвой'),
     ('madarij-v2-p042-draft',
      'А когда меня постигает то, чего я опасался, — либо большее или меньшее, — я вновь и вновь произношу:',
      'А когда меня постигает именно то, чего я ожидал, или нечто большее или меньшее, я вновь и вновь произношу:'),
