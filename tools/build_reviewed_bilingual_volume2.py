@@ -65,6 +65,9 @@ REVIEWED_VERSE_BOUNDARY_EDITS = frozenset({
 
 # Exact verified Russian wording inside the citation of 11:3 on print 39.
 REVIEWED_VERSE_WORDING_EDITS = frozenset({
+    ('madarij-v2-p069-draft',
+     '«Поистине, это — напоминание» (сура «Аль-Хакка», 69:48).',
+     '«Поистине, это — напоминание для богобоязненных» (сура «Аль-Хакка», 69:48).'),
     ("madarij-v2-p039-draft",
      'Просите прощения у вашего Господа и обратитесь к Нему с покаянием.',
      'Просите прощения у вашего Господа, а затем обратитесь к Нему с покаянием.'),
@@ -103,6 +106,9 @@ REVIEWED_AUTHOR_GLOSS_EDITS = frozenset({
 
 # Exact, source-checked response formula and al-Harawi excerpts/glosses on pp. 59–60.
 REVIEWED_RESPONSE_AND_MANAZIL_EDITS = frozenset({
+    ('madarij-v2-p069-draft',
+     '«…и вернуть утраченную цель».',
+     '«…и достичь искомого».'),
     ('madarij-v2-p065-draft',
      'Возвращение к Нему своим состоянием становится правильным благодаря трём вещам:',
      'Возвращение к Нему становится правильным духовным состоянием лишь при трёх условиях:'),
