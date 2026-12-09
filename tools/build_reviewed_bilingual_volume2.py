@@ -159,6 +159,12 @@ REVIEWED_ITTISAM_QUOTES = frozenset({
     ('madarij-v2-p100-draft', '«Придерживайтесь единства общины, ибо это вервь Аллаха, за которую Он велел держаться. То, что вам неприятно внутри единой общины и при повиновении, лучше того, что кажется вам желанным в разделении».', '«Держитесь общины, ибо она — вервь Аллаха, за которую Он велел держаться. То, что вам не нравится в общине и в повиновении, лучше того, что вам нравится в разобщённости».'),
 })
 
+# Source-checked direct speech on printed 101–102.
+REVIEWED_P101_102_QUOTE_EDITS = frozenset({
+    ('madarij-v2-p101-draft', 'Страсти не способны отклонить его', 'С ним страсти не сбивают с пути'),
+    ('madarij-v2-p102-draft', '«Кто постился в Рамадан с верой и надеждой на награду…» и: «Кто проводил Ночь предопределения в молитве с верой и надеждой на награду, тому будет прощено…»', '«Кто постился в Рамадан с верой и надеждой на награду… и кто провёл Ночь предопределения в молитве с верой и надеждой на награду, тому будет прощено»'),
+})
+
 # Exact relocation of the translator note, outside the cited account on print 54.
 REVIEWED_NOTE_RELOCATIONS = frozenset({
     ('madarij-v2-p054-draft', '\n\n**Примечание переводчика (источник и достоверность):** Приведённое на страницах 53–54 длинное сообщение не установлено как достоверный хадис в этой полной форме; аль-Альбани указывал на ошибочность приписывания полного текста «Муснаду» Ахмада. Краткая передача о море имеет слабый иснад. Некоторые выражения имеют параллели в достоверных хадисах, но это не доказывает достоверности всего сообщения. Это замечание переводчика, а не слова Ибн аль-Каййима.\n\nНа этом', '\n\nНа этом'),
@@ -294,6 +300,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_AUTHOR_QUESTION_EDITS
                     and (pid, old, new) not in REVIEWED_HADITH_WORDING_EDITS
                     and (pid, old, new) not in REVIEWED_ITTISAM_QUOTES
+                    and (pid, old, new) not in REVIEWED_P101_102_QUOTE_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_BOUNDARY_EDITS
                     and (pid, old, new) not in REVIEWED_VERSE_WORDING_EDITS
                     and (pid, old, new) not in REVIEWED_POETRY_EDITS

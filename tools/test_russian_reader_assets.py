@@ -132,17 +132,20 @@ class RussianReaderPackagingTest(unittest.TestCase):
                 second["chapters"][0]["paragraphs"][3]["ru"]
             )
             self.assertIn(
-                "добровольно он не уступит ни одной из них",
+                "ни одной собаке он не отдаст ни куска",
                 second["chapters"][0]["paragraphs"][3]["ru"]
             )
             self.assertNotEqual(
                 old_second["chapters"][1]["paragraphs"][0]["ru"],
                 second["chapters"][1]["paragraphs"][0]["ru"]
             )
-            self.assertEqual(
-                old_second["chapters"][1]["paragraphs"][10]["ru"],
-                second["chapters"][1]["paragraphs"][10]["ru"]
+            # Printed p. 21 already has a scan-reviewed editorial batch.
+            page21 = next(
+                p for chapter in second["chapters"] for p in chapter["paragraphs"]
+                if p["id"] == "madarij-v2-p021-draft"
             )
+            self.assertIn("Все творения находятся в Его власти и подчинены Ему.", page21["ru"])
+            self.assertIn("Он утверждается в единобожии господства Аллаха", page21["ru"])
             # Only the generated copy changes.
             self.assertEqual(canonical_sha, {
                 name: hashlib.sha256((SOURCE / name).read_bytes()).hexdigest()
