@@ -39,6 +39,13 @@ REVIEWED_AUTHOR_QUESTION_EDITS = frozenset({
 
 # Print 63: exact wording cross-checked against Ahmad 3772 and Ibn Abi Shayba 403.
 REVIEWED_HADITH_WORDING_EDITS = frozenset({
+    # Print 83: author’s wording compared with Abu Dawud 5236 and Tirmidhi 2335.
+    ('madarij-v2-p083-draft',
+     "«Наш навес обветшал, и мы чиним его».",
+     "«Наш шалаш обветшал, и мы чиним его»."),
+    ('madarij-v2-p083-draft',
+     "«Полагаю, [конец] наступит ещё раньше, чем это».",
+     "«Думаю, дело не ждёт и столько времени»."),
     ('madarij-v2-p066-draft',
      'Даже меня, если только Аллах не осенит меня Своей милостью и щедростью',
      'Даже меня, если только Аллах не охватит меня Своей милостью и щедростью'),
