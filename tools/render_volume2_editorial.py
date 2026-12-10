@@ -10,7 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from tools.build_reviewed_bilingual_volume2 import (
-    ROOT, SOURCE, MANIFEST_DIR, OUTPUT, MANIFEST_PATTERN, reviewed_corpus
+    ROOT, SOURCE, MANIFEST_DIR, OUTPUT, manifest_paths, reviewed_corpus
 )
 
 RU_JSON = MANIFEST_DIR / "russian-before-after.json"
@@ -60,7 +60,7 @@ def collect_changes(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
     }
     reasons = defaultdict(list)
     batches = {}
-    for number, path in enumerate(sorted(manifest_dir.glob(MANIFEST_PATTERN)), 1):
+    for number, path in enumerate(manifest_paths(manifest_dir), 1):
         manifest = json.loads(path.read_text(encoding="utf-8"))
         for pid in manifest["scope"]["paragraph_ids"]:
             if pid in batches:
