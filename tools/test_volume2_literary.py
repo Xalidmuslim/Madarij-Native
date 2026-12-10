@@ -22,10 +22,10 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertEqual(report["source_sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(len(revised["chapters"]), 9)
         self.assertEqual(sum(len(c["paragraphs"]) for c in revised["chapters"]), 676)
-        self.assertEqual(len(report["batches"]), 55)
-        self.assertEqual(report["reviewed_paragraphs"], 147)
-        self.assertEqual(report["replacements"], 523)
-        self.assertEqual(report["edited_paragraphs"], 141)
+        self.assertEqual(len(report["batches"]), 56)
+        self.assertEqual(report["reviewed_paragraphs"], 149)
+        self.assertEqual(report["replacements"], 533)
+        self.assertEqual(report["edited_paragraphs"], 143)
         self.assertEqual(report["batches"][0]["rejected_candidates"], 1)
         self.assertEqual(
             {k: v for k, v in original.items() if k != "chapters"},
@@ -46,11 +46,11 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
                 )
                 if p["ru"] != q["ru"]:
                     if i == 2:
-                        self.assertIn(p["id"], {"madarij-v2-p081-draft", "madarij-v2-p082-draft", "madarij-v2-p083-draft", "madarij-v2-p084-draft", "madarij-v2-p085-draft", "madarij-v2-p086-draft", "madarij-v2-p087-draft", "madarij-v2-p088-draft", "madarij-v2-p089-draft", "madarij-v2-p090-draft", "madarij-v2-p091-draft", "madarij-v2-p092-draft", "madarij-v2-p093-draft", "madarij-v2-p094-draft", "madarij-v2-p095-draft", "madarij-v2-p096-draft", "madarij-v2-p097-draft", "madarij-v2-p098-draft", "madarij-v2-p099-draft", "madarij-v2-p100-draft", "madarij-v2-p101-draft", "madarij-v2-p102-draft", "madarij-v2-p103-draft", "madarij-v2-p104-draft", "madarij-v2-p105-draft", "madarij-v2-p106-draft", "madarij-v2-p107-draft", "madarij-v2-p108-draft", "madarij-v2-p109-draft", "madarij-v2-p110-draft", "madarij-v2-p111-draft", "madarij-v2-p112-draft", "madarij-v2-p113-draft", "madarij-v2-p114-draft", "madarij-v2-p115-draft", "madarij-v2-p116-draft", "madarij-v2-p117-draft", "madarij-v2-p118-draft", "madarij-v2-p119-draft", "madarij-v2-p120-draft", "madarij-v2-p121-draft", "madarij-v2-p122-draft", "madarij-v2-p123-draft", "madarij-v2-p124-draft", "madarij-v2-p125-draft", "madarij-v2-p126-draft", "madarij-v2-p127-draft", "madarij-v2-p128-draft", "madarij-v2-p129-draft", "madarij-v2-p130-draft"})
+                        self.assertIn(p["id"], {"madarij-v2-p081-draft", "madarij-v2-p082-draft", "madarij-v2-p083-draft", "madarij-v2-p084-draft", "madarij-v2-p085-draft", "madarij-v2-p086-draft", "madarij-v2-p087-draft", "madarij-v2-p088-draft", "madarij-v2-p089-draft", "madarij-v2-p090-draft", "madarij-v2-p091-draft", "madarij-v2-p092-draft", "madarij-v2-p093-draft", "madarij-v2-p094-draft", "madarij-v2-p095-draft", "madarij-v2-p096-draft", "madarij-v2-p097-draft", "madarij-v2-p098-draft", "madarij-v2-p099-draft", "madarij-v2-p100-draft", "madarij-v2-p101-draft", "madarij-v2-p102-draft", "madarij-v2-p103-draft", "madarij-v2-p104-draft", "madarij-v2-p105-draft", "madarij-v2-p106-draft", "madarij-v2-p107-draft", "madarij-v2-p108-draft", "madarij-v2-p109-draft", "madarij-v2-p110-draft", "madarij-v2-p111-draft", "madarij-v2-p112-draft", "madarij-v2-p113-draft", "madarij-v2-p114-draft", "madarij-v2-p115-draft", "madarij-v2-p116-draft", "madarij-v2-p117-draft", "madarij-v2-p118-draft", "madarij-v2-p119-draft", "madarij-v2-p120-draft", "madarij-v2-p121-draft", "madarij-v2-p122-draft", "madarij-v2-p123-draft", "madarij-v2-p124-draft", "madarij-v2-p125-draft", "madarij-v2-p126-draft", "madarij-v2-p127-draft", "madarij-v2-p128-draft", "madarij-v2-p129-draft", "madarij-v2-p130-draft", "madarij-v2-p131-draft", "madarij-v2-p132-draft"})
                     else:
                         self.assertIn(i, (0, 1))
                     changed_ids.append(p["id"])
-        self.assertEqual(len(changed_ids), 141)
+        self.assertEqual(len(changed_ids), 143)
         self.assertEqual(SOURCE.read_bytes(), raw)
 
     def test_pages59_60_preserve_response_and_accountability(self):
@@ -1022,6 +1022,38 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
                     reviewed_corpus(manifest_dir=Path(folder))
 
+    def test_pages_131_132_listening_and_exact_verse_boundaries(self):
+        data, _ = reviewed_corpus()
+        pages = {p["id"]: p["ru"] for c in data["chapters"] for p in c["paragraphs"]}
+        p131, p132, p133 = (pages[f"madarij-v2-p{n:03d}-draft"] for n in (131, 132, 133))
+        self.assertIn("Ему известно о добре в них", p131)
+        self.assertIn("они отвернулись бы, так и не приняв услышанного", p131)
+        self.assertIn("шумите при его чтении”» (сура «Фуссылат», 41:26)", p131)
+        self.assertNotIn("чтобы одержать верх", p131)
+        self.assertTrue(p131.endswith("Сколько же раз в Коране звучат"))
+        self.assertTrue(p132.startswith("Его слова «Неужели вы не слышите?»"))
+        self.assertIn("или уши, которыми слышат", p132)
+        self.assertIn("побуждает его устремляться или избегать", p132)
+        self.assertIn("«Мною он слышит, Мною видит»", p132)
+        self.assertIn("какова причина слушания и что к нему побуждает", p132)
+        self.assertTrue(p133.startswith("То, что можно услышать, разделяется на три вида."))
+
+    def test_pages_131_132_verified_verse_exceptions_reject_expansion(self):
+        file = MANIFEST_DIR / "batch56_pages131_132.json"
+        value = json.loads(file.read_text())
+        for row_idx, good, bad in [
+            (1, "так и не приняв услышанного", "потом вернулись бы"),
+            (2, "при его чтении”", "при его чтении, быть может, вы одолеете”"),
+            (4, "или уши", "либо глаза"),
+        ]:
+            with self.subTest(row_idx=row_idx), tempfile.TemporaryDirectory() as folder:
+                manifest = json.loads(json.dumps(value))
+                row = manifest["replacements"][row_idx]
+                row["replace"] = row["replace"].replace(good, bad)
+                (Path(folder) / file.name).write_text(json.dumps(manifest, ensure_ascii=False))
+                with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                    reviewed_corpus(manifest_dir=Path(folder))
+
     def test_russian_comparison_and_bilingual_exports(self):
         with tempfile.TemporaryDirectory() as folder:
             dest = Path(folder)
@@ -1032,12 +1064,12 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             )
             self.assertEqual(report["totalChapters"], 9)
             self.assertEqual(report["totalParagraphs"], 676)
-            self.assertEqual(report["reviewedParagraphs"], 147)
-            self.assertEqual(report["corrections"], 523)
-            self.assertEqual(report["editedParagraphs"], 141)
-            self.assertEqual(len(report["changes"]), 141)
+            self.assertEqual(report["reviewedParagraphs"], 149)
+            self.assertEqual(report["corrections"], 533)
+            self.assertEqual(report["editedParagraphs"], 143)
+            self.assertEqual(len(report["changes"]), 143)
             self.assertEqual(
-                len({r["paragraphId"] for r in report["changes"]}), 141
+                len({r["paragraphId"] for r in report["changes"]}), 143
             )
             self.assertIn("наставить кого-либо или ввести его в заблуждение", json.loads(SOURCE.read_text(encoding="utf-8"))["chapters"][1]["paragraphs"][3]["ru"])
             self.assertTrue(all(
@@ -1047,7 +1079,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             self.assertTrue(all("ar" not in r for r in report["changes"]))
             russian = (dest / "ru.html").read_text(encoding="utf-8")
             bilingual = (dest / "bilingual.html").read_text(encoding="utf-8")
-            self.assertEqual(russian.count('<article>'), 141)
+            self.assertEqual(russian.count('<article>'), 143)
             self.assertEqual(bilingual.count('<article class="bilingual-pair">'), 676)
             self.assertIn('lang="ar"', bilingual)
             self.assertNotIn('lang="ar"', russian)
