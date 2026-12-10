@@ -464,6 +464,16 @@ REVIEWED_P179_180_EXCERPTS = frozenset({
      '*Хашья* — более узкое понятие, чем страх вообще: она свойственна тем, кто знает Аллаха. Всевышний сказал: «Из Его рабов Аллаха боятся только обладающие знанием» (Коран, 35:28). Это страх, соединённый со знанием. Пророк, да благословит его Аллах и приветствует, сказал: «Поистине, из вас я самый богобоязненный и сильнее всех трепещу перед Аллахом».'),
 })
 
+# Exact excerpt translations following the printed 181–182 witness.
+REVIEWED_P181_182_EXCERPTS = frozenset({
+    ('madarij-v2-p182-draft',
+     'то, что знаю я, вы мало смеялись бы и много плакали, не наслаждались бы близостью с женщинами на ложах и вышли бы на возвышенности, взывая к Всевышнему Аллаху». ',
+     'то, что знаю я, вы мало смеялись бы и много плакали, не наслаждались бы близостью с женщинами на ложах и вышли бы на дороги, взывая к Всевышнему Аллаху».'),
+    ('madarij-v2-p182-draft',
+     'Абу Хафс говорил: «Страх — плеть Аллаха, посредством которой Он исправляет того, кто отдалился от Его двери»; и ещё: «Страх — светильник в сердце, показывающий добро и зло внутри него».',
+     'Абу Хафс сказал: «Страх — плеть Аллаха, которой Он исправляет того, кто ушёл прочь от Его двери». И сказал: «Страх — светильник в сердце: при его свете видно, что в сердце есть доброго и дурного».'),
+})
+
 # Exact relocation of the translator note, outside the cited account on print 54.
 REVIEWED_NOTE_RELOCATIONS = frozenset({
     ('madarij-v2-p054-draft', '\n\n**Примечание переводчика (источник и достоверность):** Приведённое на страницах 53–54 длинное сообщение не установлено как достоверный хадис в этой полной форме; аль-Альбани указывал на ошибочность приписывания полного текста «Муснаду» Ахмада. Краткая передача о море имеет слабый иснад. Некоторые выражения имеют параллели в достоверных хадисах, но это не доказывает достоверности всего сообщения. Это замечание переводчика, а не слова Ибн аль-Каййима.\n\nНа этом', '\n\nНа этом'),
@@ -601,6 +611,11 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                 quote_changed = quote_changed or (
                     re.findall(r"^[^«»]*»", original_ru) != re.findall(r"^[^«»]*»", updated_ru)
                 )
+            if pid == "madarij-v2-p181-draft":
+                # Preserve the beginning of the hadith that closes on printed p.182.
+                quote_changed = quote_changed or (
+                    re.findall(r"«[^«»]*$", original_ru) != re.findall(r"«[^«»]*$", updated_ru)
+                )
             if pid == "madarij-v2-p110-draft":
                 # This report continues onto printed p.111; retain protection on its opening.
                 quote_changed = quote_changed or (
@@ -633,6 +648,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P145_146_QUOTE_EDITS
                     and (pid, old, new) not in REVIEWED_P147_148_QUOTE_EDITS
                     and (pid, old, new) not in REVIEWED_P149_150_QUOTE_EDITS
+                    and (pid, old, new) not in REVIEWED_P181_182_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P179_180_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P175_176_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P173_174_EXCERPTS
