@@ -771,6 +771,13 @@ REVIEWED_P217_218_EXCERPTS = frozenset({
      'Всевышний сказал: «Скажи: земные блага невелики, а Последняя жизнь лучше для богобоязненных» (Коран, 4:77).\n\nИ сказал: «Не засматривайся на блеск земной жизни, которым Мы дали насладиться некоторым группам из их числа, чтобы испытать их этим. Удел твоего Господа лучше и долговечнее» (20:131).'),
 })
 
+# Exact excerpt translations following the printed 243–244 witness.
+REVIEWED_P243_244_EXCERPTS = frozenset({
+    ('madarij-v2-p244-draft',
+     'Шейх сказал: «Вторая степень — соблюдать границы даже там, где нет явного греха: ради сохранения нравственной чистоты и богобоязненности, возвышения над низостью и избежания перехода границ».',
+     'Шейх сказал: «Вторая степень — соблюдать границы даже в том, в чём нет ничего предосудительного, чтобы сохранить нравственную чистоту и богобоязненность, подняться над низостью и не преступить границ».'),
+})
+
 # Exact excerpt translations following the printed 241–242 witness.
 REVIEWED_P241_242_EXCERPTS = frozenset({
     ('madarij-v2-p241-draft',
@@ -1180,6 +1187,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P197_198_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P199_200_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P201_202_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P243_244_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P241_242_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P239_240_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P237_238_EXCERPTS
