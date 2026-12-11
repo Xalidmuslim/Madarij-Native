@@ -771,6 +771,13 @@ REVIEWED_P217_218_EXCERPTS = frozenset({
      'Всевышний сказал: «Скажи: земные блага невелики, а Последняя жизнь лучше для богобоязненных» (Коран, 4:77).\n\nИ сказал: «Не засматривайся на блеск земной жизни, которым Мы дали насладиться некоторым группам из их числа, чтобы испытать их этим. Удел твоего Господа лучше и долговечнее» (20:131).'),
 })
 
+# Exact excerpt translations following the printed 249–250 witness.
+REVIEWED_P249_250_EXCERPTS = frozenset({
+    ('madarij-v2-p250-draft',
+     'Автор «Маназиль», да помилует его Аллах, сказал: «Табаттуль — полное посвящение себя Всевышнему Аллаху; слова „Ему принадлежит истинный призыв“ (Коран, 13:14) означают чистое освобождение от посторонних стремлений».',
+     'Автор «Маназиль», да помилует его Аллах, сказал: «Табаттуль — всецело посвятить себя Всевышнему Аллаху. А Его слова „Ему принадлежит истинный призыв“ (Коран, 13:14) — о полном отрешении».'),
+})
+
 # Exact excerpt translations following the printed 245–246 witness.
 REVIEWED_P245_246_EXCERPTS = frozenset({
     ('madarij-v2-p245-draft',
@@ -1206,6 +1213,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P197_198_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P199_200_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P201_202_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P249_250_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P245_246_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P243_244_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P241_242_EXCERPTS
