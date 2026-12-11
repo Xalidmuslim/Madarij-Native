@@ -771,6 +771,16 @@ REVIEWED_P217_218_EXCERPTS = frozenset({
      'Всевышний сказал: «Скажи: земные блага невелики, а Последняя жизнь лучше для богобоязненных» (Коран, 4:77).\n\nИ сказал: «Не засматривайся на блеск земной жизни, которым Мы дали насладиться некоторым группам из их числа, чтобы испытать их этим. Удел твоего Господа лучше и долговечнее» (20:131).'),
 })
 
+# Exact excerpt translations following the printed 329–330 witness.
+REVIEWED_P329_330_EXCERPTS = frozenset({
+    ('madarij-v2-p330-draft',
+     '«Мне довольно от Тебя немного,\nНо Твоё малое нельзя назвать малым».',
+     '«Малого от Тебя мне довольно,\nНо малое от Тебя нельзя назвать малым».'),
+    ('madarij-v2-p330-draft',
+     'В достоверном хадисе о созерцании Аллаха сказано: «Клянусь Аллахом, ничто из дарованного Им не будет для них любимее созерцания Его Лика». В другой передаче сообщается, что, когда Он явит Себя обитателям Рая и те увидят Его непосредственно, они забудут о прочем блаженстве и перестанут обращать на него внимание.',
+     'В достоверном хадисе о созерцании сказано: «Клянусь Аллахом, Аллах не даровал им ничего более дорогого для них, чем созерцание Его Лика». В другом хадисе говорится, что, когда Пречистый явится им и они своими глазами увидят Его Лик, они забудут блаженство, в котором пребывали, перестанут о нём думать и не обратят на него внимания.'),
+})
+
 # Exact excerpt translations following the printed 327–328 witness.
 REVIEWED_P327_328_EXCERPTS = frozenset({
     ('madarij-v2-p327-draft',
@@ -1779,6 +1789,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P197_198_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P199_200_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P201_202_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P329_330_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P327_328_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P325_326_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P323_324_EXCERPTS
