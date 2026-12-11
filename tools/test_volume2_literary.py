@@ -22,10 +22,10 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertEqual(report["source_sha256"], hashlib.sha256(raw).hexdigest())
         self.assertEqual(len(revised["chapters"]), 9)
         self.assertEqual(sum(len(c["paragraphs"]) for c in revised["chapters"]), 676)
-        self.assertEqual(len(report["batches"]), 120)
-        self.assertEqual(report["reviewed_paragraphs"], 277)
-        self.assertEqual(report["replacements"], 1107)
-        self.assertEqual(report["edited_paragraphs"], 271)
+        self.assertEqual(len(report["batches"]), 121)
+        self.assertEqual(report["reviewed_paragraphs"], 279)
+        self.assertEqual(report["replacements"], 1116)
+        self.assertEqual(report["edited_paragraphs"], 273)
         self.assertEqual(report["batches"][0]["rejected_candidates"], 1)
         self.assertEqual(
             {k: v for k, v in original.items() if k != "chapters"},
@@ -50,11 +50,11 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
                     elif i == 3:
                         self.assertIn(p["id"], {"madarij-v2-p151-draft", "madarij-v2-p152-draft", "madarij-v2-p153-draft", "madarij-v2-p154-draft", "madarij-v2-p155-draft", "madarij-v2-p156-draft", "madarij-v2-p157-draft", "madarij-v2-p158-draft", "madarij-v2-p159-draft", "madarij-v2-p160-draft", "madarij-v2-p161-draft", "madarij-v2-p162-draft", "madarij-v2-p163-draft", "madarij-v2-p164-draft", "madarij-v2-p165-draft", "madarij-v2-p166-draft", "madarij-v2-p167-draft", "madarij-v2-p168-draft", "madarij-v2-p169-draft", "madarij-v2-p170-draft", "madarij-v2-p171-draft", "madarij-v2-p172-draft", "madarij-v2-p173-draft", "madarij-v2-p174-draft", "madarij-v2-p175-draft", "madarij-v2-p176-draft", "madarij-v2-p177-draft", "madarij-v2-p178-draft", "madarij-v2-p179-draft", "madarij-v2-p180-draft", "madarij-v2-p181-draft", "madarij-v2-p182-draft", "madarij-v2-p183-draft", "madarij-v2-p184-draft", "madarij-v2-p185-draft", "madarij-v2-p186-draft", "madarij-v2-p187-draft", "madarij-v2-p188-draft", "madarij-v2-p189-draft", "madarij-v2-p190-draft", "madarij-v2-p191-draft", "madarij-v2-p192-draft", "madarij-v2-p193-draft", "madarij-v2-p194-draft", "madarij-v2-p195-draft", "madarij-v2-p196-draft", "madarij-v2-p197-draft", "madarij-v2-p198-draft", "madarij-v2-p199-draft", "madarij-v2-p200-draft", "madarij-v2-p201-draft", "madarij-v2-p202-draft", "madarij-v2-p203-draft", "madarij-v2-p204-draft", "madarij-v2-p205-draft", "madarij-v2-p206-draft", "madarij-v2-p207-draft", "madarij-v2-p208-draft", "madarij-v2-p209-draft", "madarij-v2-p210-draft", "madarij-v2-p211-draft", "madarij-v2-p212-draft", "madarij-v2-p213-draft", "madarij-v2-p214-draft", "madarij-v2-p215-draft", "madarij-v2-p216-draft", "madarij-v2-p217-draft", "madarij-v2-p218-draft", "madarij-v2-p219-draft", "madarij-v2-p220-draft"})
                     elif i == 4:
-                        self.assertIn(p["id"], {"madarij-v2-p221-draft", "madarij-v2-p222-draft", "madarij-v2-p223-draft", "madarij-v2-p224-draft", "madarij-v2-p225-draft", "madarij-v2-p226-draft", "madarij-v2-p227-draft", "madarij-v2-p228-draft", "madarij-v2-p229-draft", "madarij-v2-p230-draft", "madarij-v2-p231-draft", "madarij-v2-p232-draft", "madarij-v2-p233-draft", "madarij-v2-p234-draft", "madarij-v2-p235-draft", "madarij-v2-p236-draft", "madarij-v2-p237-draft", "madarij-v2-p238-draft", "madarij-v2-p239-draft", "madarij-v2-p240-draft", "madarij-v2-p241-draft", "madarij-v2-p242-draft", "madarij-v2-p243-draft", "madarij-v2-p244-draft", "madarij-v2-p245-draft", "madarij-v2-p246-draft", "madarij-v2-p247-draft", "madarij-v2-p248-draft", "madarij-v2-p249-draft", "madarij-v2-p250-draft", "madarij-v2-p251-draft", "madarij-v2-p252-draft", "madarij-v2-p253-draft", "madarij-v2-p254-draft", "madarij-v2-p255-draft", "madarij-v2-p256-draft", "madarij-v2-p257-draft", "madarij-v2-p258-draft", "madarij-v2-p259-draft", "madarij-v2-p260-draft"})
+                        self.assertIn(p["id"], {"madarij-v2-p221-draft", "madarij-v2-p222-draft", "madarij-v2-p223-draft", "madarij-v2-p224-draft", "madarij-v2-p225-draft", "madarij-v2-p226-draft", "madarij-v2-p227-draft", "madarij-v2-p228-draft", "madarij-v2-p229-draft", "madarij-v2-p230-draft", "madarij-v2-p231-draft", "madarij-v2-p232-draft", "madarij-v2-p233-draft", "madarij-v2-p234-draft", "madarij-v2-p235-draft", "madarij-v2-p236-draft", "madarij-v2-p237-draft", "madarij-v2-p238-draft", "madarij-v2-p239-draft", "madarij-v2-p240-draft", "madarij-v2-p241-draft", "madarij-v2-p242-draft", "madarij-v2-p243-draft", "madarij-v2-p244-draft", "madarij-v2-p245-draft", "madarij-v2-p246-draft", "madarij-v2-p247-draft", "madarij-v2-p248-draft", "madarij-v2-p249-draft", "madarij-v2-p250-draft", "madarij-v2-p251-draft", "madarij-v2-p252-draft", "madarij-v2-p253-draft", "madarij-v2-p254-draft", "madarij-v2-p255-draft", "madarij-v2-p256-draft", "madarij-v2-p257-draft", "madarij-v2-p258-draft", "madarij-v2-p259-draft", "madarij-v2-p260-draft", "madarij-v2-p261-draft", "madarij-v2-p262-draft"})
                     else:
                         self.assertIn(i, (0, 1))
                     changed_ids.append(p["id"])
-        self.assertEqual(len(changed_ids), 271)
+        self.assertEqual(len(changed_ids), 273)
         self.assertEqual(SOURCE.read_bytes(), raw)
 
     def test_pages59_60_preserve_response_and_accountability(self):
@@ -2791,7 +2791,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
         self.assertIn("надеется, что посев взойдёт", p260)
         self.assertIn("надеется на милость Аллаха без дел", p260)
         self.assertNotIn("искренне раскаявшегося", p260)
-        self.assertTrue(p261.startswith("У идущего к Аллаху есть два взгляда."))
+        self.assertTrue(p261.startswith("У идущего есть два взгляда."))
 
     def test_batch120_keeps_ayahs_hadiths_and_definitions_protected(self):
         name = "batch120_pages259_260.json"
@@ -2801,6 +2801,38 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             with self.subTest(index=index), tempfile.TemporaryDirectory() as folder:
                 value = json.loads(original)
                 row = value["replacements"][index]
+                self.assertIn(phrase, row["replace"])
+                row["replace"] = row["replace"].replace(phrase, "произвольная замена")
+                (Path(folder) / name).write_text(json.dumps(value, ensure_ascii=False))
+                with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                    reviewed_corpus(manifest_dir=Path(folder))
+
+    def test_batch121_keeps_both_reasons_for_hope_and_joins_the_next_page(self):
+        corpus, _ = reviewed_corpus()
+        pages = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        p261, p262, p263 = [pages[f"madarij-v2-p{n}-draft"] for n in (261, 262, 263)]
+        self.assertIn("птица держится ровно и её полёт совершенен", p261)
+        self.assertIn("полностью простит его в Последней жизни", p261)
+        self.assertIn("более веские основания надеяться", p261)
+        self.assertIn("смирением оттого, что он видит свой грех", p261)
+        self.assertIn("в делах я полагаюсь на искренность", p261)
+        self.assertIn("Но как мне уберечь свои дела", p261)
+        self.assertIn("Шейхуль-ислам дорог нам", p262)
+        self.assertIn("в ней есть противодействие, а с другой — возражение", p262)
+        self.assertTrue(p262.endswith("то это потому,"))
+        self.assertTrue(p263.startswith("что сердце раба начинает стремиться"))
+
+    def test_batch121_protects_verified_quotes_and_their_reprises(self):
+        name = "batch121_pages261_262.json"
+        original = (MANIFEST_DIR / name).read_text(encoding="utf-8")
+        for index, phrase in ((1, "два крыла"), (2, "признак надежды"),
+                              (4, "полагаюсь на искренность"), (5, "самая слабая"),
+                              (7, "самая слабая"), (8, "противодействие")):
+            with self.subTest(index=index), tempfile.TemporaryDirectory() as folder:
+                value = json.loads(original)
+                row = value["replacements"][index]
+                if index == 1:
+                    phrase = "оба крыла"
                 self.assertIn(phrase, row["replace"])
                 row["replace"] = row["replace"].replace(phrase, "произвольная замена")
                 (Path(folder) / name).write_text(json.dumps(value, ensure_ascii=False))
@@ -2817,10 +2849,10 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             )
             self.assertEqual(report["totalChapters"], 9)
             self.assertEqual(report["totalParagraphs"], 676)
-            self.assertEqual(report["reviewedParagraphs"], 277)
-            self.assertEqual(report["corrections"], 1107)
-            self.assertEqual(report["editedParagraphs"], 271)
-            self.assertEqual(len(report["changes"]), 271)
+            self.assertEqual(report["reviewedParagraphs"], 279)
+            self.assertEqual(report["corrections"], 1116)
+            self.assertEqual(report["editedParagraphs"], 273)
+            self.assertEqual(len(report["changes"]), 273)
             report_batches = {r["paragraphId"]: r["batch"] for r in report["changes"]}
             self.assertEqual(report_batches["madarij-v2-p219-draft"], 100)
             self.assertEqual(report_batches["madarij-v2-p220-draft"], 100)
@@ -2864,8 +2896,10 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             self.assertEqual(report_batches["madarij-v2-p258-draft"], 119)
             self.assertEqual(report_batches["madarij-v2-p259-draft"], 120)
             self.assertEqual(report_batches["madarij-v2-p260-draft"], 120)
+            self.assertEqual(report_batches["madarij-v2-p261-draft"], 121)
+            self.assertEqual(report_batches["madarij-v2-p262-draft"], 121)
             self.assertEqual(
-                len({r["paragraphId"] for r in report["changes"]}), 271
+                len({r["paragraphId"] for r in report["changes"]}), 273
             )
             self.assertIn("наставить кого-либо или ввести его в заблуждение", json.loads(SOURCE.read_text(encoding="utf-8"))["chapters"][1]["paragraphs"][3]["ru"])
             self.assertTrue(all(
@@ -2875,7 +2909,7 @@ class Volume2LiteraryReviewTest(unittest.TestCase):
             self.assertTrue(all("ar" not in r for r in report["changes"]))
             russian = (dest / "ru.html").read_text(encoding="utf-8")
             bilingual = (dest / "bilingual.html").read_text(encoding="utf-8")
-            self.assertEqual(russian.count('<article>'), 271)
+            self.assertEqual(russian.count('<article>'), 273)
             self.assertEqual(bilingual.count('<article class="bilingual-pair">'), 676)
             self.assertIn('lang="ar"', bilingual)
             self.assertNotIn('lang="ar"', russian)
