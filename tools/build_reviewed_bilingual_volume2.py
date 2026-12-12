@@ -1639,6 +1639,15 @@ REVIEWED_P413_414_EXCERPTS = frozenset({
     ),
 })
 
+# Exact excerpt translations following the printed 415–416 witness.
+REVIEWED_P415_416_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p415-draft',
+        'Когда его спросили, почему он носит такие предметы, хотя говорит об отказе от всего, он ответил: «Это не уменьшает упования. Аллах возложил на нас обязательные дела. Бедняк может иметь только одну одежду, и если она порвётся, без иглы и ниток окажется открыта его нагота и молитва нарушится. Без сосуда для воды он не сможет должным образом совершать очищение. Если встретишь бедняка без сосуда, иглы и ниток, сомневайся в правильности исполнения им молитвы».',
+        'Его спросили: «Почему ты носишь это с собой, хотя сам запрещаешь брать что бы то ни было?» Он ответил: «Подобное не уменьшает упования, ведь Всевышний Аллах возложил на нас обязанности. У бедняка бывает лишь одна одежда, и она может порваться. Если у него нет иглы и ниток, откроется то, что должно быть прикрыто, и его молитва станет недействительной. Если у него нет сосуда для воды, его очищение будет недействительным. А если увидишь бедняка без сосуда для воды, иглы и ниток, отнесись с сомнением к тому, как он совершает молитву».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -2759,6 +2768,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P409_410_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P411_412_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P413_414_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P415_416_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
