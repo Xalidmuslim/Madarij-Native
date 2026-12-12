@@ -1069,6 +1069,20 @@ REVIEWED_P371_372_EXCERPTS = frozenset({
     ),
 })
 
+# Exact excerpt translations following the printed 373–374 witness.
+REVIEWED_P373_374_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p373-draft',
+        'Шейх сказал: «У истикамы три степени. Первая — усердие при умеренности, без нарушения границ знания, искренности и пути Сунны».',
+        'Он сказал: «У истикамы три степени. Первая — неуклонность в усердии с соблюдением умеренности: не выходить за пределы того, что предписывает знание, не переступать границ искренности и не отклоняться от пути Сунны».',
+    ),
+    (
+        'madarij-v2-p374-draft',
+        'Он внушает: «Это добро и поклонение; чем больше усилий, тем лучше. Не уставай вместе с устающими, не спи вместе со спящими!» Так человек выходит за пределы соразмерности.',
+        'Он говорит ему: «Это благо и повиновение Аллаху. Делать больше и усердствовать в этом ещё лучше. Не ослабевай вместе с теми, кто ослабел, и не спи вместе с теми, кто спит!» Так он продолжает подталкивать его, пока не выводит за пределы умеренности. Если первый отступает от одной её границы, то второй переступает другую.',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -2168,6 +2182,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P367_368_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P369_370_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P371_372_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P373_374_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
