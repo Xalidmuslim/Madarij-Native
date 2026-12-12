@@ -1335,6 +1335,15 @@ REVIEWED_P389_390_EXCERPTS = frozenset({
     ),
 })
 
+# Exact excerpt translations following the printed 391–392 witness.
+REVIEWED_P391_392_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p391-draft',
+        'Наш шейх говорил: «Поэтому упование невозможно и непредставимо у философа и у кадаритов-отрицателей, утверждающих, что в Его владении бывает то, чего Он не желает. Оно также не бывает правильным у джахмитов, отрицающих качества Господа; правильное упование бывает лишь у утверждающих их. Какое упование возможно у считающего, что Аллах не знает частностей мира, не действует по Своему выбору, не имеет воли и пожелания и что Ему не присуще ни одно качество?!»',
+        'Наш шейх, да будет доволен им Аллах, сказал: «Поэтому у философа упование не бывает правильным и даже немыслимо. Так же и у кадаритов-отрицателей, которые утверждают, что в Его владении происходит то, чего Он не желает. Не бывает правильного упования и у джахмитов, отрицающих качества Господа. Правильное упование бывает только у тех, кто утверждает эти качества».\n\nКакое же упование может быть у того, кто считает, что Аллах не знает отдельных вещей и событий мира, не действует по Своему выбору, что у Него нет ни воли, ни желания и что Ему не присуще ни одно качество?!',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -2443,6 +2452,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P385_386_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P387_388_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P389_390_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P391_392_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
