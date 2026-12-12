@@ -1209,6 +1209,15 @@ REVIEWED_P381_382_EXCERPTS = frozenset({
     ),
 })
 
+# Exact excerpt translations following the printed 383–384 witness.
+REVIEWED_P383_384_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p383-draft',
+        '«Во имя Аллаха, я уповаю на Аллаха, нет силы и мощи ни у кого, кроме Аллаха». Ему говорят: «Ты наставлен, тебе достаточно защиты и ты ограждён от зла». Тогда шайтан говорит другому шайтану: «Что ты сделаешь с человеком, которому дарованы руководство, достаточность и защита?»',
+        '«Во имя Аллаха. Я уповаю на Аллаха. Нет силы и мощи иначе как с помощью Аллаха». Ему говорят: «Ты наставлен, о тебе позаботились, и ты защищён». Тогда шайтан говорит другому шайтану: «Что ты можешь сделать с тем, кто наставлен, о ком позаботились и кого защитили?»',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -2313,6 +2322,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P377_378_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P379_380_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P381_382_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P383_384_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
