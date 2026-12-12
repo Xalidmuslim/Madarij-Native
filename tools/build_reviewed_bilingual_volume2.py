@@ -938,6 +938,16 @@ REVIEWED_P355_356_EXCERPTS = frozenset({
      'Что до его слов «свободный от рабства следов», то под свободой они понимают отказ быть рабом творений и собственной души и вступление в рабство одному лишь Истинному. Под следами они понимают всё, кроме Аллаха. Ведь следы жилищ и стоянок — это то, что остаётся после их обитателей, а все творения на ступени действительности — следы могущества. То есть ты освобождаешь себя от рабства всему, кроме Аллаха, и обращаешь сердце к одному лишь Истинному, Всемогущему, а не к следам Его могущества.'),
 })
 
+# Exact excerpt translations following the printed 357–358 witness.
+REVIEWED_P357_358_EXCERPTS = frozenset({
+    ('madarij-v2-p358-draft',
+     'Автор «Маназиль» сказал: «Воспитание — испытание начинающих и одно из правил духовного упражнения».',
+     'Автор «Маназиль», да помилует его Аллах, сказал: «Воспитание — испытание для начинающих и одно из правил духовного упражнения».'),
+    ('madarij-v2-p358-draft',
+     '«У него три степени. Первая — очищать служение от невежества, привычки и остановки решимости на самом служении».',
+     'Он сказал: «У воспитания три степени. Первая — воспитать служение так, чтобы к нему не примешивалось невежество, чтобы его не омрачала привычка и чтобы устремление не останавливалось на нём».'),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -2029,6 +2039,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P351_352_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P353_354_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P355_356_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P357_358_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
