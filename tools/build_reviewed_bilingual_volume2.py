@@ -771,6 +771,13 @@ REVIEWED_P217_218_EXCERPTS = frozenset({
      'Всевышний сказал: «Скажи: земные блага невелики, а Последняя жизнь лучше для богобоязненных» (Коран, 4:77).\n\nИ сказал: «Не засматривайся на блеск земной жизни, которым Мы дали насладиться некоторым группам из их числа, чтобы испытать их этим. Удел твоего Господа лучше и долговечнее» (20:131).'),
 })
 
+# Exact excerpt translations following the printed 335–336 witness.
+REVIEWED_P335_336_EXCERPTS = frozenset({
+    ('madarij-v2-p335-draft',
+     'Относительно слов шейха «не наблюдать за людьми, иначе будешь украшать себя показухой» тоже необходимо различение.',
+     'Что касается его слов «не оглядываться ни на кого, иначе станешь красоваться перед людьми», здесь тоже нужно сделать различие.'),
+})
+
 # Exact excerpt translations following the printed 333–334 witness.
 REVIEWED_P333_334_EXCERPTS = frozenset({
     ('madarij-v2-p333-draft',
@@ -1809,6 +1816,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P197_198_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P199_200_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P201_202_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P333_334_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P331_332_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P329_330_EXCERPTS
