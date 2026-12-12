@@ -1691,6 +1691,15 @@ REVIEWED_P419_420_EXCERPTS = frozenset({
     ),
 })
 
+# Exact excerpt translations following the printed 421–422 witness.
+REVIEWED_P421_422_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p422-draft',
+        'Автор «Маназиль» сказал: «Оно тоньше по смыслу и шире, чем упование. Таваккуль следует за появлением причины, а тафвид существует до неё и после неё. Это полная покорность, а таваккуль — одна из её частей».',
+        'Автор «Маназиль» сказал: «То, на что указывает вверение, тоньше, а смысл его шире, чем у упования. Упование бывает после того, как возникает причина, а вверение — и до её возникновения, и после. Вверение есть сама покорность, а упование — одна из её ветвей».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -2814,6 +2823,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P415_416_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P417_418_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P419_420_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P421_422_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
