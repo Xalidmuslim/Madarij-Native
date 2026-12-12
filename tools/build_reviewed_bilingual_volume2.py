@@ -1430,6 +1430,15 @@ REVIEWED_P399_400_EXCERPTS = frozenset({
     ),
 })
 
+# Exact excerpt translations following the printed 401–402 witness.
+REVIEWED_P401_402_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p401-draft',
+        'Ибн Таймийя ответил: «Это только решимость быть довольным и слова о собственном намерении. Если бы такой человек действительно попал в Огонь, от этой уверенности ничего не осталось бы. Намерение выдержать испытание и само испытание — разные вещи».',
+        '«Это его решимость быть довольным и его мысли об этом. Но если бы Аллах ввёл его в Огонь, ничего этого не было бы. Одно дело решиться на что-либо, и совсем другое — достичь этого на деле».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -2543,6 +2552,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P395_396_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P397_398_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P399_400_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P401_402_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
