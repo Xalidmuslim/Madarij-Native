@@ -3998,6 +3998,15 @@ REVIEWED_P619_620_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 621–622.
+REVIEWED_P621_622_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p621-draft',
+        'Автор «Маназиль» сказал: «У стыдливости три степени. Первая — стыдливость, возникающая из знания раба о том, что Истинный Господь наблюдает за ним. Это побуждает переносить тяготы духовной борьбы, считать грех отвратительным и воздерживаться от жалоб».',
+        'Автор «Маназиль» сказал: «У стыдливости три степени. Первая — стыдливость, которая рождается, когда раб знает, что Истинный взирает на него. Она побуждает его переносить тяготы духовной борьбы, видеть дурное в своём проступке и удерживает от жалоб».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -5204,6 +5213,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P613_615_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P616_618_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P619_620_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P621_622_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
