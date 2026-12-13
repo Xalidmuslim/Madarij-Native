@@ -2244,6 +2244,15 @@ REVIEWED_P465_466_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 467–468.
+REVIEWED_P467_468_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p467-draft',
+        'Эта связь подтверждается текстами Откровения, разумом и человеческим опытом. Посланник Аллаха сказал: «Прелюбодей, совершая прелюбодеяние, не является верующим; пьющий вино, когда пьёт его, не является верующим; вор, когда ворует, не является верующим; и грабящий ценное имущество, на которое люди поднимают взоры, когда грабит его, не является верующим. Остерегайтесь, остерегайтесь! После этого возможность покаяния остаётся открытой».',
+        'Такова неизбежная связь между грехом и верой: она познаётся из наблюдаемого, из переданного сообщения и разумом. Как достоверно передано от Посланника Аллаха ﷺ: «Прелюбодей, совершая прелюбодеяние, не является верующим; пьющий вино, когда пьёт его, не является верующим; вор, когда ворует, не является верующим. И тот, кто отнимает ценную вещь и на кого люди в этот миг поднимают взоры, не является верующим в тот миг, когда отнимает её. Остерегайтесь, остерегайтесь! И после этого покаяние остаётся открытым».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3389,6 +3398,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P461_462_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P463_464_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P465_466_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P467_468_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
