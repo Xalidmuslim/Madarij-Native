@@ -32,4 +32,4 @@ class Volume2PrintedPages459460Tests(unittest.TestCase):
         self.assertIn("он стал жаловаться на Меня", text)
         self.assertIn("проявили терпение» (32:24)", text)
         self.assertIn("взялись за главное в деле, и Аллах поставил их во главе", text)
-        self.assertTrue(self.page(461).startswith("Говорили: «Терпение"))
+        self.assertTrue(self.page(461).startswith("Говорили: «Лучшее терпение поклоняющихся"))
