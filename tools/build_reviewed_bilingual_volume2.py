@@ -2617,6 +2617,15 @@ REVIEWED_P501_502_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 503–504.
+REVIEWED_P503_504_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p503-draft',
+        '**Первый — религиозное повеление**, то, чего Господь требует от раба. Верующий не вправе предпочитать ему противоположное. Аллах сказал: «Для верующего мужчины и женщины нет выбора в их деле, когда Аллах и Его Посланник уже решили его» (33:36). Выбор вопреки этому несовместим с его верой, покорностью и довольством Аллахом как Господом, исламом как религией и Мухаммадом как Посланником.',
+        'Первый вид — то, что Господь избрал для раба как религиозное предписание. Здесь раб обязан не выбирать ничего иного, кроме того, что избрал для него его Господин. Всевышний сказал: «И не подобает ни верующему мужчине, ни верующей женщине, когда Аллах и Его Посланник решили дело, оставлять за собой выбор в этом деле» (33:36). Избирать вопреки этому несовместимо с верой раба, его покорностью и довольством Аллахом как Господом, исламом как религией и Мухаммадом как Посланником.',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3779,6 +3788,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P495_496_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P497_498_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P501_502_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P503_504_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
