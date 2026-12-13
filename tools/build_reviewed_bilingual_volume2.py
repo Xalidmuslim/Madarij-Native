@@ -4045,6 +4045,20 @@ REVIEWED_P625_626_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 627–628.
+REVIEWED_P627_628_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p627-draft',
+        'И сказал: «Кто повинуется Аллаху и Посланнику, окажется вместе с теми, кого Аллах облагодетельствовал: пророками, правдивейшими, павшими за веру и праведниками. Как прекрасны эти спутники!» (4:69).',
+        'И сказал: «Кто повинуется Аллаху и Посланнику, окажется вместе с теми, кого Аллах облагодетельствовал: пророками, правдивейшими, павшими за веру и праведниками». Они и есть те, кто составляет высшее собрание. «Как прекрасны эти спутники!» (4:69).',
+    ),
+    (
+        'madarij-v2-p628-draft',
+        'И сказал: «Тот, кто принёс истину и подтвердил её, — они и есть богобоязненные. У них будет всё, что пожелают, у Господа. Таково воздаяние творящим добро. Чтобы Аллах искупил худшее из того, что они совершили, и вознаградил их…» (39:33–35).',
+        'И сказал: «Тот, кто принёс истину и подтвердил её, — они и есть богобоязненные. У них будет всё, что пожелают, у их Господа. Таково воздаяние творящим добро. Чтобы Аллах изгладил худшее из того, что они совершили, и вознаградил их…» (39:33–35).',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -5254,6 +5268,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P621_622_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P623_624_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P625_626_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P627_628_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
