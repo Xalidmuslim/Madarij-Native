@@ -2343,6 +2343,15 @@ REVIEWED_P477_478_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 479–480.
+REVIEWED_P479_480_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p479-draft',
+        'Чем полнее правдивый вкушает сладость этого странничества, тем больше радуется ему и говорит: «О Аллах, умножь мою чуждость и отчуждённость от мира и мою близость к Тебе».',
+        'Всякий раз, когда правдивый находит утешение в странничестве, вкушает его сладость и вдыхает его свежесть, он говорит: «О Аллах, прибавь мне странничества, отчуждённости от мира и отрады близости к Тебе».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3494,6 +3503,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P473_474_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P475_476_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P477_478_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P479_480_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
