@@ -3546,6 +3546,20 @@ REVIEWED_P579_582_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 583–585.
+REVIEWED_P583_585_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p584-draft',
+        'Если спросить: «Можно ли достигнуть такого состояния без прохождения духовного исчезновения?» — автор сообщает о разногласии.',
+        'Если ты спросишь: «Можно ли ему достичь этой ступени не путём исчезновения и перейти к ней не по его мосту?» — я отвечу: в этом разошлись.',
+    ),
+    (
+        'madarij-v2-p585-draft',
+        'Такой человек соединяет два коранических смысла: «Для того из вас, кто желает идти прямым путём» и «Но вы не пожелаете, если не пожелает Аллах, Господь миров» (81:28–29).\n\nУ Аллаха просим помощи.',
+        'Он стоит между созерцанием слов «Для того из вас, кто пожелает идти прямо» (81:28) и созерцанием слов «Но вы не пожелаете, если не пожелает Аллах, Господь миров» (81:29). И у Аллаха просят помощи.',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -4739,6 +4753,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P571_575_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P576_578_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P579_582_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P583_585_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
