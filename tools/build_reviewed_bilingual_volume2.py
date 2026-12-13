@@ -2334,6 +2334,15 @@ REVIEWED_P475_476_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 477–478.
+REVIEWED_P477_478_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p477-draft',
+        'В другом хадисе сообщается, что тому, кто, слыша призыв на молитву, произнесёт: «Я доволен Аллахом как Господом, исламом как религией и Мухаммадом как Посланником», будут прощены грехи.',
+        'И он сказал: «Кто, услышав призыв к молитве, скажет: „Я доволен Аллахом как Господом, исламом как религией и Мухаммадом как Посланником“, тому простятся его грехи».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3484,6 +3493,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P471_472_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P473_474_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P475_476_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P477_478_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
