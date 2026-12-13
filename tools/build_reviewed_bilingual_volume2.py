@@ -1883,6 +1883,15 @@ REVIEWED_P437_438_EXCERPTS = frozenset({
     ),
 })
 
+# Exact repeated al-Harawi excerpt, printed page 440.
+REVIEWED_P439_440_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p440-draft',
+        'Слова шейха «подчиниться тому, что спорит с нашими расчётами при смене царств и распределении долей» означают признать мудрость Аллаха в возвышении и падении государств, изменении положения народов и неодинаковом распределении благ между творениями. Человеку не следует отрицать Божественную мудрость лишь потому, что исход не соответствует его ожиданиям.',
+        'Его слова «согласие с тем в смене держав и распределении уделов, что не укладывается в рассуждение по аналогии» означают следующее. Человек покоряется тому, что противостоит его разуму и рассуждению по аналогии, из того, что совершилось по решению Аллаха с державами прежде и ныне: одна держава приходит к концу, другая возникает, одна возвышается, другая унижается. Он покоряется и тому, как Аллах распределил уделы между Своими творениями, при всём их неравенстве и различии по величине, свойствам и видам. Он признаёт во всём этом мудрость Аллаха и не оспаривает случившегося сомнением или суждением по аналогии.',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3014,6 +3023,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P431_432_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P433_434_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P437_438_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P439_440_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
