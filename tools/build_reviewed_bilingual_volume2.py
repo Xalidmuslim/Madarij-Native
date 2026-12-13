@@ -3830,6 +3830,20 @@ REVIEWED_P598_600_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 601–603.
+REVIEWED_P601_603_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p601-draft',
+        'И само Его повеление рабу благодарить — новое благодеяние, ибо польза благодарности возвращается рабу, а не Аллаху. Всевышний сказал: «Кто благодарит, тот благодарит ради самого себя» (ан-Намль, 27:40).',
+        'Его повеление рабу благодарить тоже является новой милостью и благодеянием к нему. Ведь польза благодарности возвращается к рабу, а не к Аллаху. Раб и есть тот, кому приносит пользу его благодарность. Всевышний сказал: «А кто благодарит, тот благодарит лишь для себя» (ан-Намль, 27:40).',
+    ),
+    (
+        'madarij-v2-p603-draft',
+        'Шейх сказал: «Благодарность имеет три степени. Первая — благодарность за любимое и желанное. Её разделяют мусульмане, иудеи, христиане и огнепоклонники. По широте Своей милости Всевышний Творец счёл её благодарностью, обещал за неё приумножение даров и установил воздаяние».',
+        'Он сказал: «У благодарности три степени. Первая степень — благодарность за то, что человеку любо. В такой благодарности сходятся мусульмане, иудеи, христиане и огнепоклонники. По широте Своей милости Творец, Пречист Он, счёл это благодарностью, обещал за неё прибавку и положил за неё награду».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -5029,6 +5043,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P593_594_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P595_597_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P598_600_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P601_603_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
