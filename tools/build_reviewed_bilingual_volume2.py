@@ -2211,6 +2211,20 @@ REVIEWED_P461_462_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 463–464.
+REVIEWED_P463_464_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p463-draft',
+        'Если возразят: «Как же терпение может быть необходимо любящему, если оно несовместимо с совершенством любви? Ведь терпение возникает только тогда, когда душа противится желанию Возлюбленного», — ответ таков: именно поэтому терпение столь важно на пути любви и так тесно с ней связано.',
+        'Если спросят: «Как любящему не обойтись без терпения, если оно несовместимо с совершенной любовью? Ведь терпение нужно лишь тогда, когда душа противится тому, чего хочет любимый».',
+    ),
+    (
+        'madarij-v2-p463-draft',
+        'Таким образом, сильнее всех любит тот, кто проявляет наибольшее терпение. Поэтому Аллах особо охарактеризовал терпением Своих избранных и близких. Об Айюбе Он сказал: «Поистине, Мы нашли его терпеливым». Затем похвалил его словами: «Как прекрасен этот раб! Поистине, он…» (38:44).',
+        'Так стало ясно, что сильнее всех любят те, кто проявляет наибольшее терпение. Поэтому Аллах назвал терпеливыми Своих избранных возлюбленных и приближённых. О Своём возлюбленном Айюбе Он сказал: «Поистине, Мы нашли его терпеливым». Затем Он похвалил его: «Как прекрасен этот раб! Поистине, он вновь и вновь обращался к Аллаху» (38:44).',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3354,6 +3368,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P457_458_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P459_460_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P461_462_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P463_464_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
