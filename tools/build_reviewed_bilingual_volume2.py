@@ -3984,6 +3984,20 @@ REVIEWED_P616_618_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 619–620.
+REVIEWED_P619_620_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p620-draft',
+        'Автор «Маназиль», да помилует его Аллах, сказал: «Стыдливость — одна из первых ступеней избранных; она возникает из возвеличивания, соединённого с любовью».',
+        'Автор «Маназиль», да помилует его Аллах, сказал: «Стыдливость — одна из первых ступеней избранных; она рождается из благоговения, соединённого с любовью».',
+    ),
+    (
+        'madarij-v2-p620-draft',
+        'Его слова «возникает из возвеличивания, соединённого с любовью» означают, что стыдливость — состояние, возникающее из сочетания почтительного возвеличивания с любовью. Когда эти два качества соединяются, из них рождается стыдливость.',
+        'Его слова «она рождается из благоговения, соединённого с любовью» означают, что стыдливость — состояние, возникающее из сочетания благоговения с любовью. Когда они соединяются, из них рождается стыдливость.',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -5189,6 +5203,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P610_612_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P613_615_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P616_618_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P619_620_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
