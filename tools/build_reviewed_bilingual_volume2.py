@@ -2664,6 +2664,15 @@ REVIEWED_P507_508_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 511–512.
+REVIEWED_P511_512_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p512-draft',
+        'Пророк, да благословит его Аллах и приветствует, сказал: «Если бы вы не грешили, Аллах заменил бы вас людьми, которые совершали бы грехи, просили у Него прощения, и Он прощал бы им».',
+        'На это указал Пророк, да благословит его Аллах и приветствует: «Если бы вы не грешили, Аллах увёл бы вас и привёл бы людей, которые грешили бы, просили бы прощения, и Он прощал бы им».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3829,6 +3838,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P503_504_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P505_506_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P507_508_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P511_512_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
