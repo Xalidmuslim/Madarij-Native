@@ -2158,6 +2158,25 @@ REVIEWED_P457_458_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 459–460.
+REVIEWED_P459_460_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p459-draft',
+        'Говорили: «Положение раба перед Аллахом — его постоянная стража; всё отвлекающее от Него — противники сердца».',
+        'Говорили: «Состояние раба с Аллахом — его стража, а всё помимо Аллаха — его враги».',
+    ),
+    (
+        'madarij-v2-p460-draft',
+        'Я слышал, как Ибн Таймийя говорил: «Прекрасное терпение — без неподобающих жалоб; прекрасное прощение — без упрёков; прекрасное удаление — без причинения вреда».',
+        'Я слышал, как шейх аль-ислам Ибн Таймийя, да освятит Аллах его душу, говорил: «Прекрасное терпение — без жалоб, прекрасное прощение — без упрёков, прекрасное отстранение — без причинения вреда».',
+    ),
+    (
+        'madarij-v2-p460-draft',
+        'Суфьян ибн Уяйна объяснял слова «Мы сделали среди них предводителей, которые наставляли по Нашему повелению, когда они терпели» (32:24) так: «Они ухватились за главное в религии, и Аллах сделал их руководителями».',
+        'Ибн Уяйна сказал о словах «И Мы сделали из них предводителей, которые наставляли по Нашему повелению, когда они проявили терпение» (32:24): «Они взялись за главное в деле, и Аллах поставил их во главе».',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3299,6 +3318,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P453_454_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P455_456_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P457_458_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P459_460_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS

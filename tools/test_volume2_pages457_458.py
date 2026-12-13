@@ -30,4 +30,4 @@ class Volume2PrintedPages457458Tests(unittest.TestCase):
         self.assertIn("терпение вдали от Аллаха — отчуждение", text)
         self.assertIn("терпение в Аллахе — испытание", text)
         self.assertTrue(text.endswith("в испытаниях — облегчение."))
-        self.assertTrue(self.page(459).startswith("Говорили: «Положение раба"))
+        self.assertTrue(self.page(459).startswith("Говорили: «Состояние раба с Аллахом"))
