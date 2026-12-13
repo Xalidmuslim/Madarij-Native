@@ -2673,6 +2673,15 @@ REVIEWED_P511_512_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 517–518.
+REVIEWED_P517_518_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p517-draft',
+        'Можно спросить: «Разве такие блага не могли бы возникнуть без неприятных причин?»',
+        'Если ты спросишь: «Могли ли эти мудрые цели осуществиться без этих причин?»',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3839,6 +3848,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P505_506_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P507_508_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P511_512_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P517_518_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
