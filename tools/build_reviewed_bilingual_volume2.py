@@ -2887,6 +2887,20 @@ REVIEWED_P539_540_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 541–542.
+REVIEWED_P541_542_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p542-draft',
+        'поминание обо Мне отвлекло от просьб ко Мне, Я дарую лучшее из того, что дарую просящим».',
+        'поминание обо Мне отвлекло от просьбы ко Мне, Я дам лучшее из того, что даю просящим».',
+    ),
+    (
+        'madarij-v2-p542-draft',
+        'Затем сказал: «Если же ты не видишь Его, знай, что Он видит тебя». Человек, ещё не достигший первой глубины осознания, утверждается в достоверном знании, что его Господь наблюдает за ним.',
+        'Затем он сказал: «Если же ты не видишь Его, то Он видит тебя». Когда раб был не в силах подняться до первой ступени, Пророк направлял его к ступени знания о том, что Аллах ведает о нём, видит его и наблюдает за ним.',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -4064,6 +4078,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P535_536_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P537_538_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P539_540_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P541_542_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
