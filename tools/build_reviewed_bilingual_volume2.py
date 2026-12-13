@@ -2826,6 +2826,15 @@ REVIEWED_P531_532_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 533–534.
+REVIEWED_P533_534_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p534-draft',
+        'Тогда становятся понятны слова: «О душа, обретшая покой! Вернись к своему Господу довольной и снискавшей довольство. Войди в число Моих рабов и войди в Мой Рай» (89:27–30).',
+        'И тогда она заслуживает того, чтобы ей сказали: «О душа, обретшая покой! Вернись к своему Господу довольной и угодной Ему. Войди в число Моих рабов и войди в Мой Рай» (89:27–30).',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -3999,6 +4008,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P525_526_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P529_530_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P531_532_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P533_534_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS

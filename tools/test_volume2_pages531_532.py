@@ -16,7 +16,9 @@ class Volume2Pages531532ScanTest(unittest.TestCase):
         self.assertTrue(p532.startswith("Господу»."))
         self.assertIn("его увидели смеющимся на похоронах", p532)
         self.assertIn("довольство, милосердие и мягкость сердца", p532)
-        self.assertTrue(pages["madarij-v2-p533-draft"].startswith("Второе состояние"))
+        self.assertTrue(pages["madarij-v2-p533-draft"].startswith(
+            "Вторая — те, кого довольство отвлекло от милосердия и кто не смог вместить оба состояния."
+        ))
 
     def test_unverified_substitution_in_the_hadith_is_blocked(self):
         target = "batch256_pages531_532.json"
