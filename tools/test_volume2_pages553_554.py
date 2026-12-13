@@ -1,0 +1,33 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from tools.build_reviewed_bilingual_volume2 import MANIFEST_DIR, reviewed_corpus
+
+
+class Volume2Pages553554ScanTest(unittest.TestCase):
+    def test_supplication_steps_and_blame_praise_order(self):
+        corpus, _ = reviewed_corpus()
+        pages = {p["id"]: p["ru"] for c in corpus["chapters"] for p in c["paragraphs"]}
+        p553 = pages["madarij-v2-p553-draft"]
+        p554 = pages["madarij-v2-p554-draft"]
+        self.assertIn("пошли мне смерть, если смерть будет для меня благом", p553)
+        self.assertIn("довольства после свершения предопределённого", p553)
+        self.assertTrue(p553.endswith("избавляет раба от того, чтобы"))
+        self.assertTrue(p554.startswith("угождать людям"))
+        self.assertIn("В первом из двух последних случаев он несправедлив", p554)
+        self.assertIn("Амр ибн Кайс аль-Муляи", p554)
+
+    def test_unverified_change_to_printed_supplication_is_rejected(self):
+        target = "batch267_pages553_554.json"
+        with TemporaryDirectory() as td:
+            out = Path(td)
+            for path in MANIFEST_DIR.iterdir():
+                if path.name != target:
+                    (out / path.name).symlink_to(path.resolve())
+            data = json.loads((MANIFEST_DIR / target).read_text())
+            row = next(r for r in data["replacements"] if "пошли мне смерть" in r["replace"])
+            row["replace"] = row["replace"].replace("после свершения", "до свершения")
+            (out / target).write_text(json.dumps(data, ensure_ascii=False))
+            with self.assertRaisesRegex(ValueError, "Protected quotation changed"):
+                reviewed_corpus(manifest_dir=out)
