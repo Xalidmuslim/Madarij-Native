@@ -13562,7 +13562,7 @@
       "resolution": "Enlarged printed 260 reads فتكملت; the apparatus reports فكملت as another witness, which is not the control. Preserve print without silently preferring secondary morphology. Arabic and Russian compared; Russian reread separately, then back-compared; same-agent self-review only. Existing review stages retained."
     },
     "v3-p260-08+v3-p261-01": {
-      "sha256": "9da0d5e4b4d76538de59bc6a33662ac39fb8504f4feed046d9c8172cf254c581",
+      "sha256": "cdab976d097fd611c503409c0c3f4759014ccd1a9ce3f3e59949890c6130d474",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13573,7 +13573,7 @@
       "resolution": "Printed 7x crop: ما عُجِّل; no لم تؤجل. Arabic/Russian re-compared; Russian reread separately; same-agent self-review only."
     },
     "v3-p261-02": {
-      "sha256": "2cacf0f9ba72ad55041859a36f8e98bb2dc0c78ca7ec2ea07dd44ed183c6dd49",
+      "sha256": "729f2a794617fd84c48c9b180851b553d2516844804773a5cb656acded497a49",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13583,7 +13583,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p261-03+v3-p262-01": {
-      "sha256": "85bdac269a1a8a7a36c53d081ee67abe7a0892296813989e3f0b6d0f3819e6b9",
+      "sha256": "9b35c0e690803767b3b60224f9c21f1feb32217fcd94268cd0c2f515b4a464dd",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13593,7 +13593,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p262-02": {
-      "sha256": "f9b6b2b1aa49565f12db3f97e3b3b1bdc46890178486159b007bd55b02ea18c2",
+      "sha256": "7537516530048032c53219ae9076d60b0c5f2605519286643524ea6e6ceee07d",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13603,7 +13603,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p262-03": {
-      "sha256": "f7b3d9aef5c928a4c8be899dc7b59fbe489ec6aebbfe1e64338469d47e00c642",
+      "sha256": "d5ac4a28ea09628b655706c3db13bb16376b35c36e6f1b0a2a00ad0e394098bf",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13613,7 +13613,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p262-04": {
-      "sha256": "30e750c559a626d0089d14a2001b5eaa90252fb996933a4f3c7451807c855d24",
+      "sha256": "6a9efe20aef0657b729aa19f027b3d2fc8b034c780a16610cfd3ffbb458b48ff",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13624,7 +13624,7 @@
       "resolution": "Remove broken nominal opening without shortening each prohibition/permission, mercy/punishment distinction, or three cumulative perfections. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
     },
     "v3-p262-05": {
-      "sha256": "6120ffe15558855a29e7c8af0c43c26271e6dfe30053fba79ca5c55464f76fda",
+      "sha256": "306f7445b9030a9cb537b8402d958adb8d566482161d36e939f82df2c2cc36c4",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13654,7 +13654,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p263-03": {
-      "sha256": "9d11293b42c12e6dec9cb63fa13f641e751d34c7754830b22f5487267372e473",
+      "sha256": "1c1fa247e7ba8af976a4d067a5e7b64b2ce5664c158c905c5666a1acd70834ed",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13665,7 +13665,7 @@
       "bibliographic_consistency_2026_10_23": "Narrow title-only correction: three inconsistent Russian short names all denote Ansari المنازل, now Маназил ас-саирин. Original Arabic title fragment and final Russian context checked; other prose untouched. Earlier stage flags retained, no newly claimed full-unit/human review."
     },
     "v3-p263-04": {
-      "sha256": "400410e45c341c1d82d812c68392194ebda36bfbd784b4efcc418596e0b4f229",
+      "sha256": "9d1286279b89b5f9cb3dfce98713421a1336b1fcd9fe44595899b231723d3d05",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13675,7 +13675,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p263-05": {
-      "sha256": "b814ea47ad110d297875b58eb31eeedd0d583656fc588e97b4ada7b2896ed3b7",
+      "sha256": "d24760efcf154d7b8a821f74765b562ce13e4068410d1f8989de930677e344e1",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
