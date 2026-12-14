@@ -17326,7 +17326,7 @@
       "resolution": "Clear Russian for يدافع, preserve editorial [не] as context-supported completion:323 print lacks لا,324-02 and325-03 explicitly restore negative; all three author clauses not silently rewritten in Arabic. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
     },
     "v3-p324-01": {
-      "sha256": "1d16fcd0f91828fd1ab2ff404ff65d6d3dcf303c972d21714a4b913c42e88a8d",
+      "sha256": "b618a9bdd0e4f3149e1c42cf2038a3b915014c9897a7b7eea2d47c95d0e59d09",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17336,7 +17336,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p324-02": {
-      "sha256": "b1384263ef7e84ee6107fd19fc9ec23be2413e43aafc50d893c1049a3ade5501",
+      "sha256": "6ca913c2667a80d4fe964b566e860c764f67cf40d0939c4a8041680e92ec271e",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17356,7 +17356,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p324-04": {
-      "sha256": "0d696be6adf65b6966cb3715d725bd84b2a8b24201b154bb232c5f042b81b817",
+      "sha256": "b4d60473dcb87cbd3f0f59b8442c725fa4cc67352d842805f3ce3c224f2a6150",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17366,7 +17366,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p324-05": {
-      "sha256": "80e74362aad7b8348c0a536961c5996d2cfc79561766421e3b5be465523054b8",
+      "sha256": "e98d212a9fa591d05168b74603a19247d78dd3cd029552934696ef4301840b84",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17376,7 +17376,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p324-06+v3-p325-01": {
-      "sha256": "dce031763909882b8266143e6c4141df0be4e6b122643aac3b5de8e90734027e",
+      "sha256": "35f2e1b15d95023a7fe64718b45def22fc6e0b7ec6bf6185e4a05bae02bc7cf5",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17386,7 +17386,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p325-02": {
-      "sha256": "2e206801da01880f2cbf0925c5c81f0c6a8f7a24d79abb258ce1e8089ce84b61",
+      "sha256": "459355389003be63ea448f0f8461a3f3ac9365357db6f5bfe5cbcd9a790db348",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17407,7 +17407,7 @@
       "bibliographic_consistency_2026_10_23": "Narrow title-only correction: three inconsistent Russian short names all denote Ansari المنازل, now Маназил ас-саирин. Original Arabic title fragment and final Russian context checked; other prose untouched. Earlier stage flags retained, no newly claimed full-unit/human review."
     },
     "v3-p325-04": {
-      "sha256": "756150cebbc64a93a5382b3b42965ce6f784e4c68f668cdbf9bbf2d6f958f831",
+      "sha256": "c1fdee6109ae398820c41b59fafa65f957710c05219e07f892377a59eaa08df5",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17418,7 +17418,7 @@
       "resolution": "Keep quote323-06 consistent; مقدم means precedence in judging, not new temporal doctrine of knowledge before decree. Entire ensuing author criticism and restriction against rejecting knowledge preserved. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
     },
     "v3-p325-05+v3-p326-01": {
-      "sha256": "480db4fa8c78517f298a75c1f694abefb9c0410cf9606e6b23b473bc49206cfc",
+      "sha256": "e536698e508d046bc9934942945aa34255c64c49ba705b48e8040479c1beae08",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17429,7 +17429,7 @@
       "resolution": "Resolved by direct 7x print reading: بل المحكوم به, not بل الحكم بالمحكوم به. Both source and Russian corrected and three self-review passes repeated."
     },
     "v3-p326-02": {
-      "sha256": "088a95804f70547981b6f81ead063f965396598ea7011d3cea741dfcd086ee2a",
+      "sha256": "9bc28f0be1870d3770481472ab90c49aa76c5a8aa662196af278db4bb2af5214",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17439,7 +17439,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p326-03": {
-      "sha256": "ef651a08765b2099cc238aad7eb0503d868bd6062489da7d117542e53fef9429",
+      "sha256": "9d0d4564e9f2dcefca913f7f698518d385154f45bb464cab1c5f0a729282cb51",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -17449,7 +17449,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p326-04": {
-      "sha256": "70975f1acac0303e58fb114011629e58daab592e562b6300e79407b1a30b676b",
+      "sha256": "c9eb19de065606ecb74ab20b8dfd52c824c4fecd77452dff728072adb03e6064",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
