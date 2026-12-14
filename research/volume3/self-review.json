@@ -21491,7 +21491,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p397-04": {
-      "sha256": "11f16ced347bdf1be0e8c8f1e2e508d807ff45499c25b304d9b18ff2c008441c",
+      "sha256": "f05309b5076282d0fdcb96eeb6f0930fb7c7a96daeb042c45b51a9b514b3beb3",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21511,7 +21511,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p397-06": {
-      "sha256": "02445b7fca2ad0cd310ca5dd3604ce2990739107cb1bb28461293aeec73170c1",
+      "sha256": "3093c41a9d26290f15980fa8991b4dddecc994c6f92be5bf906405014ad0d629",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21522,7 +21522,7 @@
       "resolution": "Correct accidentally Latin accented i to Cyrillic и with accent. Keep شغاف untranslated here before author explicitly presents three different interpretations on398; do not prematurely identify it only with covering, or add unprinted сокровенной. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
     },
     "v3-p398-01": {
-      "sha256": "27db325025babaff59314c105341243083085acf4e5042e13670f95517153779",
+      "sha256": "00bc30dea64706011f504770e54e549ce2fc5fd6c000323a1ebed9d695fb4407",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21532,7 +21532,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p398-02": {
-      "sha256": "1f7c3b3f4a027d5657f9f1d210751b1ab5e5cb10498cf96781c8de26a2a5d814",
+      "sha256": "fb49b92f21a781a581dbcaa289c1200879e7264faf2ceab80627594e0c0296f6",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21552,7 +21552,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p398-04": {
-      "sha256": "4a3b467b40654baead82e21217a1bf51af336810cd549172255a55da55b62607",
+      "sha256": "49859f1005db0d53ebbafe6a4eb947c8c9f6575b943f0d701cb0ec4176da7120",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21562,7 +21562,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p398-05": {
-      "sha256": "c9d8ccae83b722aefb97a43259c9dcfd71c9f64f26d8279f144ff776460f1bd3",
+      "sha256": "01ea4411e7c73fd2e3c5dfd1af3d3e3f83066c4bb96ee93370e1a0f1dade9eea",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21572,7 +21572,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p398-06": {
-      "sha256": "f59eaee96d1acc394297ac5eafd19b32cfe8c389ecc0f6e6a2b378c755b0e844",
+      "sha256": "5fbbb8fd391e7ed2851a4aa055c9e25f52062014b8b3d214ccc9e02a759d1192",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21582,7 +21582,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p399-01": {
-      "sha256": "508b7d8ede3f7a8f2969181dffc5041bbdd99198e38fd69e659e5c6b909d0211",
+      "sha256": "d21fc077cf1dfa8e9bf3376f725531836e3f63606b573493510b2d58c7461dc6",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21602,7 +21602,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p399-03": {
-      "sha256": "f8aeb8201e7ce450c178cf9e53f71c7c2f7a8b551893c2a7cffbcc6f89c50b8c",
+      "sha256": "a231056253bb4762beaa29d5dffb413aaf8aab595ed1f2409b54860e65670bf3",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21622,7 +21622,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p399-05": {
-      "sha256": "b7e86d95f3c910505e0456429876d8c60df01074c519a5cd975eb05930b4c215",
+      "sha256": "e2b022975a257717951236ed54d168f9f60f35f5b02dae6d439362912f519dc2",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21632,7 +21632,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p399-06": {
-      "sha256": "9253c27f840e2acdd468d37962014543a2ad5d05bb932903b998fecd64944ded",
+      "sha256": "9bfd68bfd8c874bb7635c1ee4a900bcce6e0aaa1774e97aa29e84ed8b66d411d",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21642,7 +21642,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p400-01": {
-      "sha256": "41d744e9a64c950b43a2335405c57eb9b57fea15dc4fd7c36916654fbbb8c82e",
+      "sha256": "8a4570787f348c2ceed66904d5d5238e5967d47baef609812b538af11a54222f",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21652,7 +21652,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p400-02": {
-      "sha256": "04ec656bd32c8e9bab9b9a80bbb03e56493817b1c8689756cea478ba98bab6ea",
+      "sha256": "8c0279bc5e74b86452fbb36daca1ead2528c2fb9eba4b1a7dd45456bb97b3460",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21672,7 +21672,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p400-04": {
-      "sha256": "f33aae04b7f73d53a643d1e639fd4babd9e2128bfc72171bb32502f5259509e6",
+      "sha256": "c6c88b6e922e281ffff5052e970a4467e2e38b50b54a15e7cd9e3dada28be05a",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21692,7 +21692,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p400-06": {
-      "sha256": "fd3ec7ad84751ba298a19bb4042465672c8c47e4eedec2dc86140b9181c93ed2",
+      "sha256": "321b0ad5b3ed3ac22c0cf72bfe024ccc371fd7a2764ff7f2a1a4c8fbcc2b7dbd",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
