@@ -986,7 +986,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p024-06": {
-      "sha256": "4986b0fe2d985aa33e58ec82e9e3b74123e2e157953b7ec2e8b5e53b99ce8d5f",
+      "sha256": "7f040fb8db4e07ac0a8e11057abe41e66d8b46ba27082759a15d5462aa7def3f",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1036,7 +1036,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p025-03": {
-      "sha256": "c8d9dfa5c5885caaad8af0170bcd6f4f35619d7e711ef5610cdbf48b09502942",
+      "sha256": "f913f79d93a213f859ad4203a4344805de9807970a4fbbdea50eb1296dd5b4bc",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1056,7 +1056,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p025-05": {
-      "sha256": "12bc2557079d6855cc631aec8c0ff8090c7fd259de210e7e68875775420bdea1",
+      "sha256": "db229d03d06fed1974a652ede2c1ed0109a740167fcd7fc68e3e76a529ac1522",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1086,7 +1086,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p025-08+v3-p026-01": {
-      "sha256": "7ce249cea885f75f4bee781f7017785444dc9b39c5624cca9147d08fdac30e6c",
+      "sha256": "2fa90a4879fa9332ede61ca85d85b67dd3c70bbe68f56253a518664fed2e7188",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1096,7 +1096,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p026-02": {
-      "sha256": "042411d26a49057f4c7be14691ea1e666d20dd359a6554ffaabc43add51109cd",
+      "sha256": "a01698f10c8c46ff8fd9b1d01e8083371332f70e36947081315f2bac6046e643",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1107,7 +1107,7 @@
       "resolution": "Control p.26 has sentence stop after لنفسه; removed accidental duplicated comma before full stop. No change to Quran 2:219 or its established boundaries. Arabic and Russian compared; Russian reread separately, then back-compared; same-agent self-review only. Existing review stages retained."
     },
     "v3-p026-03": {
-      "sha256": "f9e24acdf98b0900b90dfc56540f7fab398b5a7ae82a0c3d7c2fd70cfc767fae",
+      "sha256": "f422aacda93efa8aa2709c2eab8eb8f981e09bcbdb88d8121a575b92a132b2d2",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
