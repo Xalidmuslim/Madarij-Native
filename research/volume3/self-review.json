@@ -7505,7 +7505,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p150-03": {
-      "sha256": "6f4866113fd7eab1ca835dd2d75c1c5ca52ca68d70179399d2518667d60dc313",
+      "sha256": "c87b9e43c69a378da3102a43c5c080659897c5ac50d62148fd4cfd30087f5b36",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -7515,7 +7515,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p150-04": {
-      "sha256": "033ac7c3890afbeacba69b35a73339e2d60e34ecc55d23884f2b03deba88b604",
+      "sha256": "d4d517378b48b3050e1bc8a986f57accee8108dace76c2e21b6f4e17a4bb56b2",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -7525,7 +7525,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p151-01": {
-      "sha256": "04ede0762c799dc1f75118c4995ad2034d716da83082b1d17d8eca0f60bc7cc7",
+      "sha256": "19416e3a188c9a2c11693aeff8e06607d42e6508e9cf8d93449974b47cffd069",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -7535,7 +7535,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p151-02": {
-      "sha256": "e07ed33c9ff820e684bfad37205e545151a21c850593e53006a242c8adafcc0e",
+      "sha256": "c19b12c4febff00ac9eef37f15617b05bcb3ebc0f75d5e7ce5a09fd7314aba01",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -7556,7 +7556,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p152-02": {
-      "sha256": "570c4f58ba51f8d8ce06e47a133cdcacdc8a90ed2687bdae7f0b12bc3d493ffb",
+      "sha256": "18e3b0bf30a61db05d6913ec7ba8971abc865e09794a4825077e16d789f4ac32",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -7566,7 +7566,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p152-03": {
-      "sha256": "daf060e8a94c724dffafbef0110669f0ecf5a89368975ecfea419c3d2dd649db",
+      "sha256": "c03a841e5b5f8d4de2f05e94639e95508b805f374a1f249bb6f8ecf93f2b1350",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -7576,7 +7576,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p152-04": {
-      "sha256": "76267e65c093f5013cff2ef7365cba6694c50bb87da63a5c14ca020f3a5d67c5",
+      "sha256": "42a1d87eb09c1f371ee75a889c17d0e93e7d8cf257e1ec5877aa08ae41dc011a",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -7587,7 +7587,7 @@
       "resolution": "Direct 10x control p.152 crop confirms مركوبه, his mount, not ركوبه, his riding. Existing Russian животное, на котором он ехал already matches the printed noun and is retained. Full paragraph and all four secondary candidate differences compared; printed به and تتخلف also retained despite older witness differences. Arabic and Russian compared; Russian reread separately, then back-compared; same-agent self-review only. Existing review stages retained."
     },
     "v3-p152-05+v3-p153-01": {
-      "sha256": "e074ff9e3bdd22343462710e7e9341e6b624388c0e06e333d661ebf2c703f713",
+      "sha256": "5b89475f4bdb3c855cacc5f215093bc9c3a9263dea7d094e3be05b421880061f",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
