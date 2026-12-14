@@ -21782,7 +21782,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p403-01+v3-p404-01": {
-      "sha256": "043cf86fa3d427c82a37537aff5a94d6f85b9bcf50a4f25d8c6fc718091e66fa",
+      "sha256": "67b046597ef7136049d026eccd6f05f9c3b667c127c8d4f09822784d6d9035f6",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21814,7 +21814,7 @@
       "bibliographic_consistency_2026_10_23": "Narrow title-only correction: three inconsistent Russian short names all denote Ansari المنازل, now Маназил ас-саирин. Original Arabic title fragment and final Russian context checked; other prose untouched. Earlier stage flags retained, no newly claimed full-unit/human review."
     },
     "v3-p404-04": {
-      "sha256": "3e2cbc96c65236c513da241da9b26f1ca580eacf396dab2142d0cb5b95a7609e",
+      "sha256": "ded4be5d18ddf51791cbb36e9d0e9aab084394c837b4129ee269e543d879e45b",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -21824,7 +21824,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p404-05": {
-      "sha256": "159640600b03a52a177312e0df64565f7f5e844f970a4a355527bea6eda5df59",
+      "sha256": "dfc3ae52d92b3d7d3077ba64d2e34c06bc72a396ce42a51b5340f2793a9a9f98",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
