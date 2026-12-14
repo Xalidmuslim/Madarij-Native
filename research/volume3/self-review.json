@@ -4106,7 +4106,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p090-03": {
-      "sha256": "526a4263ddf9e47d62ab708daeb29abe6da7de7adef44b731fc9fdf20fd9a2ad",
+      "sha256": "feafdc1ff21598b92b11037bc6ed14e07c9516bafee873cfb7cfe13d433c77a4",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4116,7 +4116,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p090-04": {
-      "sha256": "d0004edab9c97e306b616b95d26d3c2584bea122e506468e63940e3c6f4094dc",
+      "sha256": "458327b55ae0e3da73587f43fb8e6de86b4fa96331fc9371907eee2f440f085f",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4126,7 +4126,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p090-05": {
-      "sha256": "49f0c6003481876fea8508794905a36f07b0dcb6a0a482d9f7727539d95501a5",
+      "sha256": "95af936257fc096c7080edcef9df7c76adfc1ba2d40522cf0ad771a34947a5a7",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4136,7 +4136,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p090-06": {
-      "sha256": "db92e5a0ffd96f5ef06590b7e8db6b1ed5ee27943052bf402c0d9d8814b8807f",
+      "sha256": "ee4ff961763fb107133369df861183322def3f1772679e25a1cd55a17c049416",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4167,7 +4167,7 @@
       "resolution": "Printed p.90 اشتكت عيني has the singular eye; preserve it rather than Russian plural eyes. Full narrative reread in Russian and compared with print; same-agent self-review."
     },
     "v3-p091-01": {
-      "sha256": "e49815135e5e9e41742eeb59f0ae87bcf69bb2f1deeb2f69269e992933c3a02e",
+      "sha256": "636248b1bbb99ca566716aa9321404efc58c3bc654fb5716847a5903ade8f041",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4177,7 +4177,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p091-02": {
-      "sha256": "e8a4b7c82a669ba85a4bb508138a587848a7d16ced9538638b70a5ebcdb68027",
+      "sha256": "0858d470d75bcb50b93c92955a8bf079009868a22b267ab90dd88dd7edfa8d2b",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4187,7 +4187,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p091-03": {
-      "sha256": "2eb7c086d772303022e67be125b4825cee7cd01744fef554c0ea04eae5796834",
+      "sha256": "c4bc0c608c1fda21579badad19605ed4e59e4167aae6718b53afb7adb42bba99",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4198,7 +4198,7 @@
       "resolution": "Printed p.91: ليس من الفتوة أن يخدم الرجلَ من يتعاطى معه في تقديم السفرة كل هذا. Correct the service relationship and criticism: guests object to the attendant’s apparent delaying of service, not to prolonged labor on behalf of the host. Qushayri Risala classical parallel after PageV02P383 reads يستخدم ... من يتعاصى عليه; it supports context but does not replace control Arabic. Russian paragraph reread separately and then back-compared; same-agent self-review."
     },
     "v3-p091-04+v3-p092-01": {
-      "sha256": "d05f5bb1a76fecb5dcd776206d648dfd507ad02185242e55e857d26549bf8623",
+      "sha256": "c79a2b5c243014e078645ffa7fdeb617d894ff2882b6d2f8a6d64d4f5a6d40e6",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4218,7 +4218,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p092-03": {
-      "sha256": "d623de3d99699c136dbecc257832558e52b7ee81d44484ba3b52578a43349fb4",
+      "sha256": "31ec5de0d48baabf1b0579f77e2a94fd84ea011609cb3b2b09bf836ab8c92494",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4229,7 +4229,7 @@
       "bibliographic_consistency_2026_10_23": "Narrow title-only correction: three inconsistent Russian short names all denote Ansari المنازل, now Маназил ас-саирин. Original Arabic title fragment and final Russian context checked; other prose untouched. Earlier stage flags retained, no newly claimed full-unit/human review."
     },
     "v3-p092-04": {
-      "sha256": "846eb2b1fc2a7920793d30c70a9a9844f109dd12471c1a2f4ab420b3b06dc683",
+      "sha256": "dee28ebbd09d103e9c38f722cb0f87019dd429b299345038574819d3c393f87f",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -4239,7 +4239,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p092-05": {
-      "sha256": "61e34504fd89986638c7d0e78ff342dcb3d9f42d135a977706191e2e225105f0",
+      "sha256": "2f3935e2e840bdc8e2f7011860f6b643776ff5795a77bc81343ad57797868e8d",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
