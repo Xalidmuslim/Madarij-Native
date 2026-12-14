@@ -13110,7 +13110,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p252-03": {
-      "sha256": "1e9eace719f3b241d9f44995ce8b3c3d9f257ea34be284722b5cdcf44f4151de",
+      "sha256": "9f393a2df7cc8ad726fb50f59e605ca1692752f07e8edcc32a433942fad8dde6",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13120,7 +13120,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p252-04": {
-      "sha256": "862063a4fa1d71f6f9527beff7712dc2d592c085c02b3c1f2e128875fce333d6",
+      "sha256": "cba9960a86a07a0e29e3e38c4ef5e13ebe6199b47e43981e7f5d412c1149a9e0",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13130,7 +13130,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p252-05": {
-      "sha256": "76c09c8ea3e5923661aeea7242c509d032f6388cc97732a44016a8791f6f66d2",
+      "sha256": "6cad6ee7e6ffe825da3a9e8e418436f6a49ff06916ab8539d53b38c95bee3305",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13141,7 +13141,7 @@
       "literary_resolution": "Standalone Russian paragraph syntax restored without merging IDs or moving source text; print pages 181, 201–203, 242, 252 re-read, semantic/literary/back-comparison self-check repeated."
     },
     "v3-p252-06": {
-      "sha256": "b5ee44fa04d820de7272eb18bf801ec88024fc4694e3c78e2fbdabbfe0fadd47",
+      "sha256": "226536a2bf579fb011ae67e97cb862b59e43859215dffd5953ea03f7addfcce7",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13152,7 +13152,7 @@
       "literary_resolution": "Standalone Russian paragraph syntax restored without merging IDs or moving source text; print pages 181, 201–203, 242, 252 re-read, semantic/literary/back-comparison self-check repeated."
     },
     "v3-p252-07+v3-p253-01": {
-      "sha256": "b22765cc86b3a04c8847143800d9eb736c74c279be6b574a37a548357799e80e",
+      "sha256": "39dbf30dfe5125bd83769e2734a0ffb9909ce5c74f601ef73c06422dd6ed5a12",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13182,7 +13182,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p254-02": {
-      "sha256": "e3c95076212cd343f9926de1bf587662a04f78f959023b68e7b3272f5eb7bab4",
+      "sha256": "02805d984f6132829f0a7bf1963194ac89d3a625ad73fd0452e0295a262314c0",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13192,7 +13192,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p254-03": {
-      "sha256": "5a050e065322c6ecbc55d3b75053442c21f0a6aeabefc1785f9a187f30917f6d",
+      "sha256": "538ed55c2d20fc4623c94e667b1795b45d84bddc6023d75d5afad36f9f30c2e9",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13202,7 +13202,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p254-04": {
-      "sha256": "d26d586672e36e08db9b65920ff8a7b1e0d78d97cd44f7b822b8c410b0a089b7",
+      "sha256": "d5a7920bf31f4189eb031e7ecad305bc318992edf29e694a07af82af9abc20ba",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13222,7 +13222,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p254-06": {
-      "sha256": "5c6db069ffd6e75cd083a8c2836be4b4af8827906e8394ecfac3ffb3548d18f9",
+      "sha256": "19c95610ba677fca2e08c2c2c0538fe19821cd4883cb5e3aa8f194de15b9834d",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -13243,7 +13243,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p254-08+v3-p255-01": {
-      "sha256": "81236c8df288fa213aebcda65c759d17a55f5c89b48aab661576c601599d50b7",
+      "sha256": "93008360fa80c8c31d79a3d092ef11321d0f9c1ba371d1deaefc18c0d8fac92b",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
