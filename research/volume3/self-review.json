@@ -1669,7 +1669,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p039-02": {
-      "sha256": "b33fba0140a1c4a215c8d2806a1934c2bbf978f0e2bf4e512d8e6dc4d80f0a8d",
+      "sha256": "6b6aaad379bbbee1853db280344a8fdcfea15c4cf40e436299cb3d034c0eca7e",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1689,7 +1689,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p039-04": {
-      "sha256": "fda90d20134680b0972384a81a1a70a99801a415b6a9a2790f780f44c16c52e3",
+      "sha256": "bd331ee8a9727cc5b0fd7843fd8b1476e9d52ef8b0e988efd5457994ed11a5a6",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1699,7 +1699,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p040-01": {
-      "sha256": "4972a28ba5f60a1ae7cd371dd53037583134dc9b8fea39ed35a86f025f41ab94",
+      "sha256": "b04be9e61032d86d484b7215fbc05482a6f9b8802ecdf5960647a4fe5135a888",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1719,7 +1719,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p040-03": {
-      "sha256": "f68902072b5f94aecf1222d88c80b4005c1ea4818a923b803d98bc67141ce4d5",
+      "sha256": "3e59638fb284254a1f94d1c416986f47b15e53ffcde11f4e07adfd91742de70d",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1730,7 +1730,7 @@
       "resolution": "Control p.40 directly compared. Retain the named term الباطوس together with the author’s definition وهو جب القذر instead of silently collapsing term and explanation. Rest of the quotation unchanged; Russian reread and back-compared, same-agent self-review."
     },
     "v3-p040-04": {
-      "sha256": "c058555b5886c9bd4a755dc0f9fa40328890125ea59871bc89c5c81554c830ea",
+      "sha256": "e428c0aa7eef94a34c82044c34015204defbdba4b863777f2d44fe85bb7c7561",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1750,7 +1750,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p041-02": {
-      "sha256": "8beb8a0e240e811fb30236c02d1fb9851b3d038a77e80cbc79cee6cafb5f6158",
+      "sha256": "943a1267ecbb939fc84dfcc1a1b6a62e2969c90aea160f89a7abaed7200b4da0",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
