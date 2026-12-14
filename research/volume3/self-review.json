@@ -1577,7 +1577,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p036-02": {
-      "sha256": "6137bfb08a37a2e94bce5079c16d5f01b5093b661e0ccfb67726687988c5116e",
+      "sha256": "a76f89da1f8248cdf81faed4f32737d73bee0d068730d62dbab21b66c31e3921",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1598,7 +1598,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p036-04+v3-p037-01": {
-      "sha256": "1129b3d74de11e32f2bd7270de4c417abe8c8fbe271eb9cd9c2037f09619fa6a",
+      "sha256": "1cb0f8c6057f55616e66992077b42d9cbbb587630e1c4417f1139a10b273e012",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1609,7 +1609,7 @@
       "resolution": "Control pp.36–37 directly compared. يوصلُه عن قرب denotes reaching the goal soon, not merely drawing nearer. Preserve the indication of speed and arrival. Whole Russian paragraph reread separately and then back-compared; same-agent self-review."
     },
     "v3-p037-02": {
-      "sha256": "6d3a3c7e41887659abf011ed1e13d4150b8d07812c0099f66151ef844da164fe",
+      "sha256": "dc4310f83e0f08f804c23e1df7e3d8e3e44b30545f9d6786346e7c68c460a143",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1629,7 +1629,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p037-04": {
-      "sha256": "523461d1aab1b10475d5109c3ad9e95da6ad9de48e6d072243873dc0ee612d79",
+      "sha256": "ca5078075e5f1f8aa941fcb2d4e2ac5118df9f05ca4a02314ea7c0d556e46193",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1649,7 +1649,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p038-02": {
-      "sha256": "6d9eb7263f6cac81507fbfc2bce8846498d5129dfe825c9379712d61ccac7259",
+      "sha256": "d922ad3117628e0a3e0ef0e8023c6e2019b1091514341df5f67c030b3320c606",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -1659,7 +1659,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p038-03+v3-p039-01": {
-      "sha256": "138babcfb81df133b5150ad3512708a250818e0b544899865372e676e539561a",
+      "sha256": "b32b482797b355e5ceb6b0b7e747497adaa12e7405f9922e6d7a5e50e550d3de",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
