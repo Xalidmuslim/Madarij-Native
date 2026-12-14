@@ -10037,7 +10037,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p201-02": {
-      "sha256": "2c1d62ffd14025e994bab23728d313a91c043828a45a6f7ac6393449986075ee",
+      "sha256": "8edf8773b60cccd2a5ed8dcdc3b22ed0342fc29b381cc19a9b9b04366bdf8f58",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10047,7 +10047,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p201-03": {
-      "sha256": "46ad84723a8ecc504b4c6625d70b4473988e5040722018fc1307ba11a8a919db",
+      "sha256": "d0d72ba4311c8e640fca60590339bdc66ca10bc58de8e5be78fff5304ab57862",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10078,7 +10078,7 @@
       "literary_resolution": "Standalone Russian paragraph syntax restored without merging IDs or moving source text; print pages 181, 201–203, 242, 252 re-read, semantic/literary/back-comparison self-check repeated."
     },
     "v3-p201-06+v3-p202-01": {
-      "sha256": "9d6c64d5c576f1bf639ec5fd10c3138629b67594a6dde7fcd7c6e37de61be0d7",
+      "sha256": "a9d348ae823d135136ef69b1f29b84f3d540c700169e9b8c104cd0aa8663b9a3",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10089,7 +10089,7 @@
       "literary_resolution": "Standalone Russian paragraph syntax restored without merging IDs or moving source text; print pages 181, 201–203, 242, 252 re-read, semantic/literary/back-comparison self-check repeated."
     },
     "v3-p202-02": {
-      "sha256": "441f5eb771dae0b2bda122f535920e554cf57aa5e227aaa16a306d0eedc4a58a",
+      "sha256": "93b24cfaded52c971c27baa631a9cd2d4b17a15bcd3165e35d2a6918b7126db7",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10109,7 +10109,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p202-04": {
-      "sha256": "a6aeefefc5cd2eba1461f2359d16160f49531d1713607c1954d28f401ae5c00f",
+      "sha256": "a5ca07e4f51cd03d81720281375e089ee3f936bbd2d8749856ed3c99ee78f090",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10130,7 +10130,7 @@
       "resolution": "7x print explicitly نوع من الأسماء, referring to the divine names, not الهيام. Arabic/Russian compared, Russian reread separately and then back-compared; same-agent self-review only."
     },
     "v3-p202-06": {
-      "sha256": "ef2101f9aa1b896924373323a2ed0a6f9d17af1f9565415204e7b596fd2489fa",
+      "sha256": "8a397a14325f5867a661c6618e7bbddf703778269cd025cdc2a8e3c4bd33ddcf",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10140,7 +10140,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p202-07": {
-      "sha256": "e27da3f14170afa67b0e5aed71dcf41e937734ab5e525886fbce6c3c77194a06",
+      "sha256": "7bd2c0d5ab478f94e189318fda79632fdfa90a65b72d7cc13afcd14e4e40dbfd",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10161,7 +10161,7 @@
       "resolution": "2019 full page and 8x crop clearly print يطالع مبادئ الفناء, not own تطالعه مبادئ. Restore active observer as subject and corresponding Russian, keep surrounding beginnings, drowning-wave analogy and before/after relation. Whole Russian reread separately and back-compared; same-agent only. Arabic and Russian compared; Russian reread separately, then back-compared; same-agent self-review only. Existing review stages retained."
     },
     "v3-p202-09": {
-      "sha256": "cbef15dd8183877825283548ee4abbe6ecf026506cdbd406921caaab98ec7592",
+      "sha256": "2bdce65d87d9d192cb50c397618ac3414b30fde0eb18ec09073165e0a3d238bf",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10171,7 +10171,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p202-10+v3-p203-01": {
-      "sha256": "821b4b814bcdfae1baa60630347411ffefd6bf24d40f3e085bbb6d374b412a57",
+      "sha256": "04c8caff7bbd2dc103714a0b6f61f7f79f650e8f8aa875479ee7f84998e08443",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10201,7 +10201,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p203-04": {
-      "sha256": "ea37c747adc74b1dc4e8a0ba7c8b02aa5480188c208d300c33a337d707147aed",
+      "sha256": "4657ec8de1a02d26eae9ace8a62c236aca4ee2be23980d76d2c7358bbe5d10b7",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10211,7 +10211,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p203-05": {
-      "sha256": "11b4594cedbda31e73cb97e44c538dd728b8cf38dd2fee60efd4d9392eb868fb",
+      "sha256": "00dc86d2e9c9510a87c40b5058ba65f01c993356a57d8f627a0d5a442cd0ee95",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10222,7 +10222,7 @@
       "literary_resolution": "Standalone Russian paragraph syntax restored without merging IDs or moving source text; print pages 181, 201–203, 242, 252 re-read, semantic/literary/back-comparison self-check repeated."
     },
     "v3-p203-06": {
-      "sha256": "e7c45ab7014ac650829f0b12ca9c08b0f3d962a285d9dc29b2ea6e291ea8cf5e",
+      "sha256": "5d5272b5240352d32f2a0c9df28628231aa365b350eda21aeba3ec1e3f93718b",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -10244,7 +10244,7 @@
       "resolution": "Render metaphorical توسع بطانه as inner heart spaciousness, avoiding mechanical вместимость; following paragraph explicitly mentions قلبا. Preserve constraints, release and disclosure clauses. Direct 2019 full passage read; Russian separately reread and back-compared by same agent. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
     },
     "v3-p203-08+v3-p204-01": {
-      "sha256": "deb649dd7db2f00970f41cd339e6f1e63033d0ca65f1f88dc26f95a2319ad20f",
+      "sha256": "83544e344f6a1788da06694ef5a15d15f84f6ee26fdbf5a2508d1107fe8d4106",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
