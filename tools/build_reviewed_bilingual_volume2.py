@@ -4160,6 +4160,20 @@ REVIEWED_P638_640_EXCERPTS = frozenset({
     ),
 })
 
+# Exact quotations and adjacent source-aligned spans, pages 641–643.
+REVIEWED_P641_643_EXCERPTS = frozenset({
+    (
+        'madarij-v2-p642-draft',
+        'Автор «Маназиль» определил: «Правдивость — название подлинного осуществления и существования самой вещи».',
+        'Автор «Маназиль», да помилует его Аллах, сказал: «Правдивость — название действительности самой вещи, её осуществления и существования».',
+    ),
+    (
+        'madarij-v2-p642-draft',
+        'Арабское выражение «подлинная сладость» обозначает полноту и несомненную силу вкуса. Во всех случаях правдивость указывает на наличие полноценной действительности, из которой ничего существенного не выпало.',
+        'Так же говорят о «подлинной сладости», когда сладость сильна, полна и действительно ощутима: в ней ничего не убавилось.',
+    ),
+})
+
 # Exact excerpt translations following the printed 339–340 witness.
 REVIEWED_P339_340_EXCERPTS = frozenset({
     ('madarij-v2-p339-draft',
@@ -5374,6 +5388,7 @@ def reviewed_corpus(source: Path = SOURCE, manifest_dir: Path = MANIFEST_DIR) ->
                     and (pid, old, new) not in REVIEWED_P631_632_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P633_634_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P638_640_EXCERPTS
+                    and (pid, old, new) not in REVIEWED_P641_643_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P339_340_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P337_338_EXCERPTS
                     and (pid, old, new) not in REVIEWED_P335_336_EXCERPTS
