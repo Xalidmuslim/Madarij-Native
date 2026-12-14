@@ -12317,7 +12317,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p240-02": {
-      "sha256": "fddb099974ae4a134b79eb0afa19617539a6d1d844d62866305340ce2241b46e",
+      "sha256": "c18427f3eb663463adc20063b4e171a0cbbf62ef4e36bfcb815722d036f85ad7",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12348,7 +12348,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p240-05": {
-      "sha256": "c90c6ed4c3c1fa289f73b2aa4e67da88464f1b6ce7185b286b77824a7fb62de4",
+      "sha256": "0324126fd2bfc0519609dde9532f2d66ed816169deb369c912288859dbbb0283",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12358,7 +12358,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p240-06": {
-      "sha256": "03accaeb74c704ff313b21a9f32c8f4660ace95ad3cb387aeae9e2e39be1c4ad",
+      "sha256": "772bb5de4792c1743258311a81011eb0077875996f36ef692755240ab4f599ea",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12379,7 +12379,7 @@
       "resolution": "Direct2019 p240: repair Russian разошлись о нём на два мнения, preserve two distinct opinions, named author/prayer/book and source colon leading to next-page list. Russian separately reread/back-compared by same agent. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
     },
     "v3-p241-01": {
-      "sha256": "153565194d36637c41e4cd57f52c1376baab8d4654ffb4b97c66c24e4b773f9f",
+      "sha256": "699f5614209423b98891549a89b718190da08e3bc32c59a5c3ee73fd26099bc0",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12409,7 +12409,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p241-04": {
-      "sha256": "a0833ca64dc2fe7626451219bd86b04829da6bf941109ca015e888c1ccdb3f2d",
+      "sha256": "2c754a6e686bb4a5ee31c974d238e9055f13785ca8fb77e04afc8dec02388c7f",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12419,7 +12419,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p241-05": {
-      "sha256": "2422b33d41fdad1eb4c3e7b1a1c52a28d3a5ce37686733965d876157b613312a",
+      "sha256": "913998785783e0c1c8114a34fd39118b7f5a6a292fe7e362a0b051d59f9db159",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12429,7 +12429,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p242-01": {
-      "sha256": "384201d8c4567fa2f9f534ed10fb6b59a73b27333f98c224ff259857fc84faa5",
+      "sha256": "b09d6d3a5c9eca925d870bfbc07621699c785d2e86b1e86688f722a2dd8c791b",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12451,7 +12451,7 @@
       "resolution": "2019 full page and8x crop show singular definite الآفة, not own آفاتِه. Restore word and Russian singular general harm; both taking/seeking and leaving/turning-away pairs retained. Whole paragraph compared, Russian separately reread/back-compared by same agent. Arabic and Russian compared; Russian reread separately, then back-compared; same-agent self-review only. Existing review stages retained."
     },
     "v3-p242-03": {
-      "sha256": "2c7d077250f767064d9b88e183849e9e2a2f6364621b3bb117a6b191f5a9da48",
+      "sha256": "de34056e58d508de3ba0d1b63a01d620aca4e44d2766e39eca41127fbe72418e",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12462,7 +12462,7 @@
       "literary_resolution": "Standalone Russian paragraph syntax restored without merging IDs or moving source text; print pages 181, 201–203, 242, 252 re-read, semantic/literary/back-comparison self-check repeated."
     },
     "v3-p242-04": {
-      "sha256": "c953de912783abb0b8fc10105d9020ea00e3acddd7a33d03f214d0bb8c7aaa4c",
+      "sha256": "5abb39d7ee57a5f3e5cf71e6a24d161a551e65797b14003439ed21c6d6356220",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -12473,7 +12473,7 @@
       "resolution": "2019 full page and8x crop print indefinite بلقمة, not own باللقمة. Russian already accurately says одним куском пищи. Printed feminine بمجاهدتها ومدافعتها and past أعطاها retained, not harmonized to older witness. Whole paragraph compared, Russian separately reread/back-compared by same agent. Arabic and Russian compared; Russian reread separately, then back-compared; same-agent self-review only. Existing review stages retained."
     },
     "v3-p242-05+v3-p243-01": {
-      "sha256": "379e6e5dd613a2e567f332d1586a6b00d311ce44da601da707932e8129891843",
+      "sha256": "14eadd8ca561112f959426b0ceb27fd78029dc2dec716b238189f58c54c15d28",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
