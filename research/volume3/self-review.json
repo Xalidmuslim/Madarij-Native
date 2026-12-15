@@ -30959,7 +30959,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p576-02": {
-      "sha256": "058f800ab9947fbca73dcc1d371abe6d2b0b3c606e760df24fa795dd00767f33",
+      "sha256": "f9465ce51b0a13ad4a63756c1876e04ddb8ecf5e00a7c3bd9de562fcc8243e7a",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -30969,7 +30969,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p576-03": {
-      "sha256": "8ec28a887bce6730e43ad9f6d334bc5008c54d98f553a3acab8c1fd05cdf3067",
+      "sha256": "a051b7325df92c62419695c95795b6cadd0726cb1e09466cda05bbe27b4ea059",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -30991,7 +30991,7 @@
       "resolution": "2026-10-23 targeted literary correction. Russian read separately, actual control print490/575/576/581/582/584 viewed and complete Arabic compared back. Replace isolated conditional sentence fragment with Russian predicate pointing to immediately preceding described state. Preserve conditional إن كان, source attribution and paragraph IDs; unusual printed كأن not emended. Same-agent self-review only; six pending units untouched. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
     },
     "v3-p576-05": {
-      "sha256": "4a7c2a5c3f7b0edeeba0e35dd6acd44704e4388d5cf99287a393c85855f802ed",
+      "sha256": "113cb9eb8b4f48c6dd6921cde4ed25df7006a579b7e3768f887ca3446fab15c3",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -31002,7 +31002,7 @@
       "resolution": "2026-10-23 targeted literary correction. Russian read separately, actual control print490/575/576/581/582/584 viewed and complete Arabic compared back. Separate quoted Bukhari definition with quotation marks; preserve full subsequent condition/result without merging/dropping clauses. Completes preceding introductory colon. Same-agent self-review only; six pending units untouched. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
     },
     "v3-p576-06": {
-      "sha256": "eb317e997eb2a0da62cd6701fed3e8fb5630268c8f5f3fcf713a42ce326c6a2d",
+      "sha256": "048208c4d3b82062966fd2bcaf410ce7538f6b08ce3a1b10bd41ad6238fc3ef7",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -31012,7 +31012,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p576-07+v3-p577-01": {
-      "sha256": "a65d2d65a4355742643f427c397c28f88c20fd2045df39ce0110fad47c65a37f",
+      "sha256": "ed3058444886bcbbe48d604b57389a2abe15975f11d98c189ec031d5e9f92b38",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -31052,7 +31052,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p577-05": {
-      "sha256": "1439ff2cd483aa84d2b9a54409b11e8735a74e9c8a4de49edddcc5e750e21847",
+      "sha256": "d5e19319018e85947f055efdec75dad9f9c66019478a89a8c780bd0683095c28",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -31062,7 +31062,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p577-06+v3-p578-01": {
-      "sha256": "358ebea3acc2e181414ebf5de6826d189fcc0890209ddd00805fd31a2e558199",
+      "sha256": "aa946a50473d7452ddbd949c4169334214c0fa2d5d86cfbed4cea5cbd4be7690",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -31072,7 +31072,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p578-02": {
-      "sha256": "481c92e0c19a12294e8dab54bc3d89f8c318a902fb8cb6ad4fa22a2da900f445",
+      "sha256": "aacb0386a9cd592d14a27623c97e08ce5ba82fa2e84299bc21a7bd2308a56923",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -31092,7 +31092,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p578-04": {
-      "sha256": "c258265cdd8e23bafbf700102c2bc10b535a368650056f078c43a7c43eb95d5a",
+      "sha256": "12fcd9d0452a29fead7463b5a03c13f783dc5d58b50da31c482d97d35f70fd96",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -31102,7 +31102,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p578-05+v3-p579-01": {
-      "sha256": "7b3aae7a7a1599fc57f5f6b3acbbe8d9e6c1fdac98570b3386345e661ab3289e",
+      "sha256": "c7f77b38cb125b0154ea9ba1127c907219ea7034b122c59c65415a927b5ecdb0",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
