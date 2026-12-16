@@ -7295,14 +7295,15 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p144-06": {
-      "sha256": "82abd0c5d7717ee370c649a302d80e7177e7b653e56e6868a078bb7883270671",
+      "sha256": "cc9e203c74e9a424201d59f576556878ba33cc63bf6078ead9bb6c956bfc12f6",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
         "back_comparison": "self_checked_against_print"
       },
       "print_collation": "self_checked",
-      "citations_verification": "author_citations_preserved_external_verification_incomplete"
+      "citations_verification": "author_citations_preserved_external_verification_incomplete",
+      "resolution": "Scan p.144 and al-Qushayri preserve a nominal saying attributed to al-Nuri. Al-Kashani and al-Qaysari on Ibn al-Farid explain the parallel maxim as neglecting the duty of the present moment; this agrees with the usage explained on control p.546. The source of indignation is not supplied in Russian. Same-agent semantic, literary and back comparison; no independent external review."
     },
     "v3-p144-07": {
       "sha256": "2722a3aaa556695e57d0b11fa11dc843a5c0c98d0bf4d680cf936e75ef394eb5",

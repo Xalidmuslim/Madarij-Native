@@ -10,3 +10,14 @@ class Volume3Style144To146Test(unittest.TestCase):
         self.assertIn('А я не знаю того, что у Тебя',rows['v3-p145-02-ru'])
         self.assertNotIn('придерживающиеся джабра',rows['v3-p146-01-ru'])
         self.assertIn('это звучало бы как просьба проявить сострадание',rows['v3-p146-02-ru'])
+
+    def test_al_nuri_on_the_due_conduct_of_the_present_moment(self):
+        rows = {x['id']: x for x in json.loads(
+            Path('research/volume3/translation.json').read_text())['paragraphs']}
+        row = rows['v3-p144-06-ru']
+        self.assertIn('как подобает в данный момент', row['ru'])
+        self.assertIn('этот момент становится поводом для негодования', row['ru'])
+        self.assertNotIn('учтивости по отношению ко времени', row['ru'])
+        self.assertNotIn('оборачивается ненавистью', row['ru'])
+        self.assertIn('فوقته مقتٌ', row['ar'])
+        self.assertEqual(row['printed_pages'], [144])
