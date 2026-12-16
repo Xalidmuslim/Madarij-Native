@@ -4,6 +4,15 @@
   "records": [
     {
       "source_id": "v3-p110-04",
+      "printed_comparator_2026_12_16": {
+        "edition": "Muhammad al-Muʿtasim bi-Allah al-Baghdadi, Dar al-Kitab al-Arabi, 1423/2003",
+        "scan": "https://archive.org/download/WAQ140248/02_140247.pdf#page=337",
+        "pdf_sha256": "6f2b442bd22113b37f3de10aa9e269f5a9989d9263c1c14c995187e5a63d04bf",
+        "page": 337,
+        "volume": 2,
+        "observation": "The Baghdadi print, not OCR, has a full stop after الفتوة and no conjunction before ضد. The 1440/2019 first Shams print (IIFA scan, PDF 112 = printed 110) and the 1441/2019 control both have the conjunction and nominative ضدٌّ. The full stop in the separate edition does not identify the antecedent in the control. The nearby construction المروءة ومكارم الأخلاق ... بأضدادها establishes an analogous feminine-singular reference, not the antecedent here.",
+        "decision": "Control text and Russian translation unchanged; contextual and back-comparison review remain pending."
+      },
       "status": "pending_contextual_review",
       "control_pdf": "2019 source unchanged; enlarged p. 110 inspected again.",
       "control_reading": "وهذا من الفتوة والمروءة والتخلق، وضد من أضدادها.",
@@ -138,6 +147,15 @@
     },
     {
       "source_id": "v3-p436-05",
+      "printed_comparator_2026_12_16": {
+        "edition": "Muhammad al-Muʿtasim bi-Allah al-Baghdadi, Dar al-Kitab al-Arabi, 1423/2003",
+        "scan": "https://archive.org/download/WAQ140248/03_140246.pdf#page=55",
+        "pdf_sha256": "6214986d50e558d98f54e2cac3daa418f2b93be7e1d084a7b832a12d538292ee",
+        "page": 55,
+        "volume": 3,
+        "observation": "The Baghdadi print, not OCR, has القرب, لهُم after كُشِفَ, and both pronouns. The 1440/2019 first Shams print (IIFA scan, PDF 438 = printed 436) agrees with the 1441/2019 control: القرب, no لهُم, both pronouns. These are witnesses to the wording, not to the pronouns' intended antecedents. Qushayri's الموت is not a variant to import into the main translation.",
+        "decision": "Control text and Russian translation unchanged; contextual and back-comparison review remain pending."
+      },
       "status": "pending_contextual_review",
       "control_reading": "إن أهل الشوق إلى لقاء الله يتحسون حلاوة القرب عند وروده ... فهم في سكراته في أعظم لذة وحلاوة.",
       "control_pdf": "Actual436 and enlarged full paragraph/word inspected; يتحسّون one written س, القرب clear.",
