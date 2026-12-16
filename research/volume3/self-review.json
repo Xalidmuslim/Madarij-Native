@@ -15339,7 +15339,7 @@
       "citations_verification": "author_citations_preserved_external_verification_incomplete"
     },
     "v3-p291-04": {
-      "sha256": "7be6ff3511ac8c12fe4c40e52f249776f3aa3ae7174ded0cd4fd0de854fcb693",
+      "sha256": "bea1687b25d3a5fa7756b30fe67a480d7f8121f167de7129bd577ae8c09a48dd",
       "stages": {
         "semantic": "self_checked_against_print",
         "literary": "self_checked_russian_only",
@@ -15347,7 +15347,7 @@
       },
       "print_collation": "self_checked",
       "citations_verification": "author_citations_preserved_external_verification_incomplete",
-      "resolution": "Clarify repeated الغيب contrast: lower sciences separated from unseen, not ambiguous claim that higher knowledge is screened from lower sciences. Full proof-from-effect/proof-from-cause equivalence retained. Same-agent semantic/literary/back self-review, not external human editing; original stage flags retained."
+      "resolution": "Control p.291 distinguishes first الغيب and second العلوم. Russian now follows the latter, as printed also by Dar al-Sumayi p.2663 note 4. Marginal الغيوب is disclosed separately. Same-agent semantic, literary and back comparison; no external independent review."
     },
     "v3-p291-05": {
       "sha256": "72cb6f91dffffb9590aebb0b2965726222276a9454549747e22388c178ca299d",
