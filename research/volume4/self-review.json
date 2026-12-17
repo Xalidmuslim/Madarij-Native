@@ -8220,13 +8220,13 @@
         "v4-p133-02"
       ],
       "ar_sha256": "5dacc9a11be590cf39a34c62a335948b43ee5d8c8348a9f23d08b3bd4b996121",
-      "ru_sha256": "e2233b2217338e13c02de36e24c1bdd02f39f44e18018c98c8ffe718f67153ee",
+      "ru_sha256": "f7a17ef6fb4ce7be86553a027bf5a96241da6f36c5abbc895edcc88ac0ce6daa",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p133-03-ru",
@@ -8234,28 +8234,28 @@
         "v4-p133-03",
         "v4-p134-01"
       ],
-      "ar_sha256": "63c9a84d0de757e9b2131550522009bfb3e4395cbaee8a586bbf041d5c7c8bc2",
-      "ru_sha256": "9ee5008d6465779c19999052e8f2f9acb90efe56383fb5410c23d137a2a557d4",
+      "ar_sha256": "3807746e5512be0cd8173b1b74e5202ed072c14c2ab0ed85f33dc196db0695c9",
+      "ru_sha256": "26bff6e7f863517d8a2cfc38c55e3430f0ebe4ea0cb82ea610e185cc4497a940",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p134-02-ru",
       "source_ids": [
         "v4-p134-02"
       ],
-      "ar_sha256": "a4dee14199909062539581f5b2983aeda9960b561ed89be4b3386e144e77b28f",
-      "ru_sha256": "8448c58c34ec99e5081c57b763d22eca350b4e3cd87d8ec68bf64c424987b8c2",
+      "ar_sha256": "bea47555172568d26c856cb291974f6680359b5e7fbafe0cd07ce2af2cfd9c21",
+      "ru_sha256": "fa1e896fd19fd33cfd6525235a91f7548d499a448641f01a3da1a8276ae5142a",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p134-03-ru",
@@ -8263,13 +8263,13 @@
         "v4-p134-03"
       ],
       "ar_sha256": "c9f4e446ce6c3de9ed45d490689dc34dcd6f74450b8a85668786cd3a18e3a82a",
-      "ru_sha256": "2537717d4908a8d26631c112ec80ef30fd79cb22476a890e049968aab0ea4235",
+      "ru_sha256": "645e321dadabc8ea9ea9bebd35e4c4eba72358634984f8090fe2bd6ac2e97429",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p134-04-ru",
@@ -8277,13 +8277,13 @@
         "v4-p134-04"
       ],
       "ar_sha256": "17d43e29c94db59519e55bbca42a168fed5265a0d954f8e3a1a8c69bfc768de6",
-      "ru_sha256": "bb7aa5f47fdbad3edb6c137b64648659f5247b6a3952adc1c4ddf53ad78db570",
+      "ru_sha256": "7e5c58d563c2c1411b4c7d8f370664dfbbe2682df056ebe2ed23362fc9a6b7fa",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p134-05-ru",
@@ -8291,13 +8291,13 @@
         "v4-p134-05"
       ],
       "ar_sha256": "af2771c4c4121eede8c73b1443a34283944342eeadd1e1f34c52a4cb02a203c6",
-      "ru_sha256": "f4b6683f6533fbec2e961ce4475b690880359ca3b444dc82461ec6292d69f8db",
+      "ru_sha256": "8d78e713539607ef99695bfe304bee50d9a814b5394ca360f02937e42d44ef08",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p134-06-ru",
@@ -8306,27 +8306,27 @@
         "v4-p135-01"
       ],
       "ar_sha256": "62b9bb3a9bcb5689abc41fdf8a5e6e2599f2f4296eb6ae4eb5ca9048020f008a",
-      "ru_sha256": "1a88c50c917b11f2d2a22b1606617070dbe557e3f9ea602118b0b49d2ff70a54",
+      "ru_sha256": "7de7b87a137621c61beba1d70f510d6f18213462138376586e4b4b87ec950f77",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p135-02-ru",
       "source_ids": [
         "v4-p135-02"
       ],
-      "ar_sha256": "c14500ca0369129989354dcb2a1a82999ab177568d77e0d1acb4f3be971fa2f1",
-      "ru_sha256": "504b76b90371b8faa4e538ef36e8053cc8a8821a911b441bdf3c7b11bd6adf02",
+      "ar_sha256": "70342271666f8f85e1b96c4f8b35ef72a681a84abfb63d80d162d9ce027f6990",
+      "ru_sha256": "e41f7ed6dddc3bef0d50e95dbdb553d791c1ac2e585e1cedc85995ac583101c9",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p135-03-ru",
@@ -8361,14 +8361,14 @@
       "source_ids": [
         "v4-p135-05"
       ],
-      "ar_sha256": "1f1627ed85940f5f0a5471c67a9aa61126df16c66a0aa8ea548803e1fac3155d",
-      "ru_sha256": "211c7a04d55551f7540d86ad8d7b9f998c1d260882862603ea8569d543ef236e",
+      "ar_sha256": "12fa9c9cec962bc5c90175c8b45db211fe0e7357db0ddd5718307e98d7294c02",
+      "ru_sha256": "ab6a64085d18cc9cb5840bb32d9394802a783b608f3fac29eb56281b3cec9001",
       "semantic_comparison": "performed_by_Codex",
       "russian_only_reading": "performed_by_Codex",
       "final_back_comparison": "performed_by_Codex",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-27"
+      "review_date": "2026-12-17"
     },
     {
       "id": "v4-p136-01-ru",
