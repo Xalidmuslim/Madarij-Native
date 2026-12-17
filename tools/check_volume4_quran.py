@@ -81,6 +81,15 @@ def compare(path):
                 candidate = raw.replace('وهليجزيالاالكفور', 'وهلنجازيالاالكفور', 1)
                 variant = True
                 evidence = HUJJA_WITNESS + ('Sura34:17, lines6318–6324, between OpenITI markers PageV01P293/P294 explicitly attest passive ya/fatha and active nun/kasra. Actual enlarged control521 has يُجَٰزَى with dagger alif, retained as printed. Alignment to Tanzil active نجازي is comparison-only; no named reader attribution.')
+            if (u['id'] == 'v4-p306-03-ru'
+                    and raw == normalized('إني اصطفيتك على الناس برسالتي وبكلامي')):
+                candidate = raw.replace('برسالتي', 'برسالاتي', 1)
+                variant = True
+                evidence = ('Enlarged control leaf 306 prints singular برِسالتي at 7:144. '
+                            'Al-Qurtubi and al-Samin al-Halabi attest the singular in their commentaries on 7:144: '
+                            'https://quran.ksu.edu.sa/tafseer/qortobi/sura7-aya144.html and '
+                            'https://www.islamweb.net/ar/library/content/215/1001/. '
+                            'Comparison only to unchanged Tanzil plural; printed Arabic and singular Russian retained.')
             pos = whole.find(candidate)
             if m[2]:
                 sur = names.get(normalized(m[2]))

@@ -24,6 +24,7 @@ class QuranComparisonTests(unittest.TestCase):
             (4, 163): checker.normalized('إنا أوحينا إليك كما أوحينا إلى نوح والنبيين من بعده'),
             (4, 164): checker.normalized('وكلم الله موسى تكليما'),
             (6, 135): checker.normalized(self.repeated),
+            (7, 144): checker.normalized('قال يا موسى إني اصطفيتك على الناس برسالاتي وبكلامي فخذ ما آتيتك وكن من الشاكرين'),
             (10, 30): checker.normalized('هنالك تبلو كل نفس ما أسلفت وردوا إلى الله مولاهم الحق وضل عنهم ما كانوا يفترون'),
             (10, 45): checker.normalized('ويوم يحشرهم كأن لم يلبثوا إلا ساعة من النهار يتعارفون بينهم'),
             (16, 43): checker.normalized(self.nahl43.replace('يوحى', 'نوحي').removesuffix(' بالبينات والزبر')),
@@ -155,6 +156,20 @@ class QuranComparisonTests(unittest.TestCase):
         ('v4-p499-01-ru', anbiya25, 'الأنبياء: 25', [[21, 25], [21, 25]]),
         ('v4-p508-04-ru', zumar29, 'الزمر: 29', [[39, 29], [39, 29]]),
     )
+
+    araf_singular = 'إني اصطفيتك على الناس برسالتي وبكلامي'
+
+    def test_araf_printed_singular_kept_in_quotation(self):
+        r = self.compare('v4-p306-03-ru', self.araf_singular, 'الأعراف: 144')
+        self.assertEqual(r['status'], 'printed_reading_with_digital_scholarly_attestation')
+        self.assertEqual(r['reference_status'], 'full_span')
+        self.assertEqual(r['actual_span'], [[7, 144], [7, 144]])
+        self.assertEqual(r['quote'], self.araf_singular)
+
+    def test_araf_singular_does_not_mask_other_errors(self):
+        self.assertEqual(self.compare('other', self.araf_singular, 'الأعراف: 144')['status'], 'unmatched')
+        self.assertEqual(self.compare('v4-p306-03-ru', self.araf_singular + ' زائد', 'الأعراف: 144')['status'], 'unmatched')
+        self.assertEqual(self.compare('v4-p306-03-ru', self.araf_singular, 'الأعراف: 145')['reference_status'], 'unmatched')
 
     def test_saba_passive_reading_keeps_uthmani_spelling(self):
         quote = 'وهل يُجَٰزَى إلا الكفور'
