@@ -22826,13 +22826,13 @@
         "v4-p401-02"
       ],
       "ar_sha256": "eb2dc423ebe85729bbb088b235633234c88911ee27f54176f21eebbdef28e8f7",
-      "ru_sha256": "37d6270dfa691a064c51e371cf413129916fb17fbe65c54a7442d7f44cb6d757",
+      "ru_sha256": "1eb858f91181545d2cd940b0f405295941ec89ac0c9ce8e2642dc33d4afefee0",
       "semantic_comparison": "historically_performed_by_Codex; see recovered batch notes",
       "russian_only_reading": "historically_performed_by_Codex; no new review asserted",
       "final_back_comparison": "historically_performed_by_Codex; no new review asserted",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-30",
+      "review_date": "2026-12-18",
       "recovery_provenance": "historical_tool_inputs_replay; old Git object unavailable"
     },
     {
@@ -22841,13 +22841,13 @@
         "v4-p401-03"
       ],
       "ar_sha256": "c3bec581fe57e320ff4dcff07d5d019dc977be4e9c3d0cc8608b3cab2f54423b",
-      "ru_sha256": "6010c6905c19cd7df182f96e769f28dc7d617b8f8145a63c5ef34b266c33b808",
+      "ru_sha256": "44fd6450dd6a78a99272802073c65fc08b4c35e743bee95f62388b7a48cf4667",
       "semantic_comparison": "historically_performed_by_Codex; see recovered batch notes",
       "russian_only_reading": "historically_performed_by_Codex; no new review asserted",
       "final_back_comparison": "historically_performed_by_Codex; no new review asserted",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-30",
+      "review_date": "2026-12-18",
       "recovery_provenance": "historical_tool_inputs_replay; old Git object unavailable"
     },
     {
@@ -22857,13 +22857,13 @@
         "v4-p402-01"
       ],
       "ar_sha256": "f7c88da1a6792eadb1062a5ddd9421e74fb3e7e0a39890d2f42e003b8edebd0f",
-      "ru_sha256": "d0d13118654b734f49c7c52b27191abc647431382625f1d0ef5ed5313e0b280a",
+      "ru_sha256": "43f20e0adcc5ce1c899e695fe9e14f80114e852a51b52a446d7c45967a6b778f",
       "semantic_comparison": "historically_performed_by_Codex; see recovered batch notes",
       "russian_only_reading": "historically_performed_by_Codex; no new review asserted",
       "final_back_comparison": "historically_performed_by_Codex; no new review asserted",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-30",
+      "review_date": "2026-12-18",
       "recovery_provenance": "historical_tool_inputs_replay; old Git object unavailable"
     },
     {
@@ -22872,13 +22872,13 @@
         "v4-p402-02"
       ],
       "ar_sha256": "72f6b0cc914cde88187899568b9a36390a72603753b6f16de56aba84b22f77d7",
-      "ru_sha256": "2776a7479273e35375692f5167e44cfc5125e5232fab779eb600182a76316319",
+      "ru_sha256": "5d12ca73926ffd5f86d76d278f5c06b02d679d934c5e56d9d7469b1383d6b9c0",
       "semantic_comparison": "historically_performed_by_Codex; see recovered batch notes",
       "russian_only_reading": "historically_performed_by_Codex; no new review asserted",
       "final_back_comparison": "historically_performed_by_Codex; no new review asserted",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-30",
+      "review_date": "2026-12-18",
       "recovery_provenance": "historical_tool_inputs_replay; old Git object unavailable"
     },
     {
@@ -22888,13 +22888,13 @@
         "v4-p403-01"
       ],
       "ar_sha256": "62935913d61d667e3fd5e6e4bd46aac0d1ff7953a6943bdd2dad9a9462f0ecb7",
-      "ru_sha256": "fb8a03b2dbc205adee596677db515fdc5428345f7f472dafaaa5a2c4be5efa06",
+      "ru_sha256": "10cf441166aec1f8052a21c6b60f0f6368aa06b9bbd4fa845756233328c0f867",
       "semantic_comparison": "historically_performed_by_Codex; see recovered batch notes",
       "russian_only_reading": "historically_performed_by_Codex; no new review asserted",
       "final_back_comparison": "historically_performed_by_Codex; no new review asserted",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-30",
+      "review_date": "2026-12-18",
       "recovery_provenance": "historical_tool_inputs_replay; old Git object unavailable"
     },
     {
@@ -22902,14 +22902,14 @@
       "source_ids": [
         "v4-p403-02"
       ],
-      "ar_sha256": "12476e7dfd63ebbe1a5b664b6643e1430da458f9149422747ac6664ec484ad85",
-      "ru_sha256": "53c7ce770914903bf289570a9270a8269726ca3782dba672dd10d0baf28bde28",
+      "ar_sha256": "4036f7762778c0056611ffe3b8d9108c8bbbb355f2ef9f86b72332b292292a56",
+      "ru_sha256": "3e35e128c83d0cd18755972c5e18b0ce17df8079bdd66dcee04fe393d530806d",
       "semantic_comparison": "historically_performed_by_Codex; see recovered batch notes",
       "russian_only_reading": "historically_performed_by_Codex; no new review asserted",
       "final_back_comparison": "historically_performed_by_Codex; no new review asserted",
       "independent_human_review": false,
       "context_question_open": false,
-      "review_date": "2026-10-30",
+      "review_date": "2026-12-18",
       "recovery_provenance": "historical_tool_inputs_replay; old Git object unavailable"
     },
     {
