@@ -10738,13 +10738,13 @@
         "v4-p187-01"
       ],
       "ar_sha256": "9b1f6228fda93789526a5589a27ec7ab015536f0d8b8dea5a003364375e7c5a4",
-      "ru_sha256": "f6404ca4ebac1a3d352db39dd174448db07bec409af5f34d57e1dc1af7e843a9",
-      "semantic_comparison": "performed_by_Codex",
-      "russian_only_reading": "performed_by_Codex",
-      "final_back_comparison": "performed_by_Codex",
+      "ru_sha256": "cd7efea65b706ffc0dc16f7b3f3c6f08597001771c928de3c98e4cc47515af09",
+      "semantic_comparison": "performed_by_Dot",
+      "russian_only_reading": "performed_by_Dot",
+      "final_back_comparison": "performed_by_Dot",
       "independent_human_review": false,
       "context_question_open": true,
-      "review_date": "2026-12-17"
+      "review_date": "2026-12-18"
     },
     {
       "id": "v4-p187-02-ru",
