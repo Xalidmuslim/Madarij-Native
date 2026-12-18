@@ -17412,13 +17412,13 @@
         "v4-p302-01"
       ],
       "ar_sha256": "bbb762855595d1eb12c135a06f6a703c8ae56fd64afb01459d54714f98003300",
-      "ru_sha256": "52c6b64afb0d9090346b65ed73dedff5e7d180246cf5bf36f09340514fb4453e",
-      "semantic_comparison": "performed_by_Codex",
-      "russian_only_reading": "performed_by_Codex",
-      "final_back_comparison": "performed_by_Codex",
+      "ru_sha256": "76e92e644ee2179b70539246d0f398d1ff4f74058d029d3a7e53faf508d89c09",
+      "semantic_comparison": "performed_by_Dot",
+      "russian_only_reading": "performed_by_Dot",
+      "final_back_comparison": "performed_by_Dot",
       "independent_human_review": false,
       "context_question_open": true,
-      "review_date": "2026-12-17"
+      "review_date": "2026-12-18"
     },
     {
       "id": "v4-p302-02-ru",
@@ -31010,10 +31010,10 @@
         "v4-p552-01"
       ],
       "ar_sha256": "13cebf3e33c35d3de4747954b6c97dd0b082e2fbe2cb11d10bd7a096010656ed",
-      "ru_sha256": "ca2e7a155c6cd0d0ce5f693cd7e7a1517b6af3ce1bea84cdaf2e24744cf6b245",
-      "semantic_comparison": "historically_performed_by_Codex; see recovered batch notes",
-      "russian_only_reading": "historically_performed_by_Codex; no new review asserted",
-      "final_back_comparison": "historically_performed_by_Codex; no new review asserted",
+      "ru_sha256": "e38dadcf4bd9a6c917b47e00578e2608423e90904598fff934357a1885577621",
+      "semantic_comparison": "performed_by_Dot",
+      "russian_only_reading": "performed_by_Dot",
+      "final_back_comparison": "performed_by_Dot",
       "independent_human_review": false,
       "context_question_open": true,
       "review_date": "2026-12-18",
