@@ -40,4 +40,23 @@ class HomeContentsLayoutTest {
         assertTrue(bookRows.contains("TextButton(onClick = { open(chapter.chapterId, chapter.entryParagraphId) }"))
         assertTrue(bookRows.contains("open(chapter.chapterId, topic.paragraphId)"))
     }
+    @Test fun allVolumesUseOneBookishRowAndKeepTheExistingDividers() {
+        val bookRows = source.substringAfter("matching.forEach { group ->")
+            .substringBefore("private fun ContentsReadingProgress(")
+        assertFalse(bookRows.contains("CircleShape"))
+        assertFalse(bookRows.contains("↳"))
+        assertTrue(bookRows.contains("Text(\"Продолжение\""))
+        assertTrue(bookRows.contains("if (percent > 0) ContentsReadingProgress(percent)"))
+        assertTrue(bookRows.contains("HorizontalDivider("))
+        assertTrue(bookRows.contains("HeritageManuscriptNumber("))
+        assertTrue(bookRows.contains("volumeOrdinals[sectionStartId]"))
+    }
+
+    @Test fun progressHasAReadableLabelAndAVisibleTrack() {
+        val progress = source.substringAfter("private fun ContentsReadingProgress(")
+        assertTrue(progress.contains("Прочитано \$percent%"))
+        assertTrue(progress.contains(".height(4.dp)"))
+        assertTrue(progress.contains("heritageInk().copy(alpha = .14f)"))
+        assertTrue(progress.contains("fillMaxWidth(percent.coerceIn(0, 100) / 100f)"))
+    }
 }

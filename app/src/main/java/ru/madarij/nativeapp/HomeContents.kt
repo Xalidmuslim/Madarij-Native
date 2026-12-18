@@ -365,6 +365,12 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
 
     val fallback = if (groups.isNotEmpty()) groups else listOf(TocGroup("volume1", "Первый том", "editorial_navigation", chapters.map { TocChapter(it.id, it.title, "", emptyList()) }))
     val normalizedQuery = normalizedText(query).text
+    val volumeOrdinals = remember(chapters, selectedVolume) {
+        LogicalReadingSections.roots(chapters)
+            .filter { it.volume == selectedVolume }
+            .mapIndexed { index, root -> root.id to index + 1 }
+            .toMap()
+    }
     val selectedChapterIds = remember(chapters, selectedVolume) { chapters.filter { it.volume == selectedVolume }.map { it.id }.toSet() }
     val matching = fallback.map { group ->
         group.copy(items = group.items.filter { chapter ->
@@ -527,9 +533,8 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                     val readingMembers = LogicalReadingSections.members(chapters, chapter.chapterId)
                     val sectionStartId = readingMembers.firstOrNull()?.id ?: chapter.chapterId
                     val isPageContinuation = sectionStartId != chapter.chapterId && chapter.entryParagraphId == null
-                    val ordinal = LogicalReadingSections.roots(chapters).indexOfFirst { it.id == sectionStartId } + 1
-                    val light = true
-                    val ink = if (light) BookColors.ink else BookColors.text
+                    val ordinal = volumeOrdinals[sectionStartId]
+                    val ink = heritageInk()
                     Box(Modifier.fillMaxWidth().padding(start = 12.dp).animateItem(
                         fadeInSpec = tween(if (reducedMotion) 0 else 140),
                         placementSpec = tween(if (reducedMotion) 0 else 175),
@@ -537,14 +542,21 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                     )) {
                         Column {
                             Row(Modifier.fillMaxWidth().heightIn(min = 62.dp).padding(start = 10.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Box(Modifier.size(30.dp).clip(androidx.compose.foundation.shape.CircleShape).background(if(light) Color(0xFF9D713E) else BookColors.gold.copy(alpha = .22f)), contentAlignment = Alignment.Center) {
-                                    Text(if (isPageContinuation) "↳" else "$ordinal",
-                                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = BookSerif),
-                                        color = Color(0xFFFFF3DC))
+                                Box(Modifier.width(30.dp), contentAlignment = Alignment.CenterEnd) {
+                                    if (!isPageContinuation && ordinal != null) {
+                                        Text(
+                                            ordinal.toString(),
+                                            style = MaterialTheme.typography.bodyMedium.copy(fontFamily = BookSerif),
+                                            color = heritageMuted()
+                                        )
+                                    }
                                 }
                                 Column(Modifier.weight(1f).clickable { if (chapter.topics.isNotEmpty()) openedChapters = if(expanded) openedChapters - chapter.chapterId else openedChapters + chapter.chapterId else open(chapter.chapterId, chapter.entryParagraphId) }) {
-                                    if (isPageContinuation) Text("ПРОДОЛЖЕНИЕ ТЕКСТА", style = MaterialTheme.typography.labelSmall, color = BookColors.muted)
-                                    Text(chapter.title, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = BookSerif, fontSize = 15.sp, lineHeight = 19.sp), color = ink)
+                                    val titleInset = if (isPageContinuation) Modifier.padding(start = 8.dp) else Modifier
+                                    if (isPageContinuation) Text("Продолжение", modifier = titleInset,
+                                        style = MaterialTheme.typography.labelSmall, color = heritageMuted())
+                                    Text(chapter.title, modifier = titleInset,
+                                        style = MaterialTheme.typography.bodyMedium.copy(fontFamily = BookSerif, fontSize = 15.sp, lineHeight = 19.sp), color = ink)
                                     if(chapter.topics.isNotEmpty()) Text("${if(expanded) "⌄" else "›"} Содержание · ${chapter.topics.size}", style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = .7f))
                                 }
                                 TextButton(onClick = { open(chapter.chapterId, chapter.entryParagraphId) }, modifier = Modifier.semantics { contentDescription = "Читать" }) { Text("Читать", style = MaterialTheme.typography.labelMedium, color = BookColors.gold) }
@@ -555,7 +567,7 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                                     style = MaterialTheme.typography.labelSmall, color = BookColors.muted)
                             }
                             val percent = percents[chapter.chapterId] ?: 0
-                            if(percent > 0) LinearProgressIndicator(progress = {percent / 100f}, modifier = Modifier.fillMaxWidth().height(1.dp), color = BookColors.gold, trackColor = Color.Transparent)
+                            if (percent > 0) ContentsReadingProgress(percent)
                             HorizontalDivider(
                                 modifier = Modifier.padding(start = 42.dp, top = 5.dp),
                                 thickness = .7.dp,
@@ -595,6 +607,29 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ContentsReadingProgress(percent: Int) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(start = 52.dp, end = 12.dp, bottom = 5.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Text(
+            "Прочитано $percent%",
+            style = MaterialTheme.typography.labelSmall,
+            color = heritageMuted()
+        )
+        Box(
+            Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(percent = 50))
+                .background(heritageInk().copy(alpha = .14f))
+        ) {
+            Box(
+                Modifier.fillMaxWidth(percent.coerceIn(0, 100) / 100f).fillMaxHeight()
+                    .clip(RoundedCornerShape(percent = 50)).background(MaterialTheme.colorScheme.primary)
+            )
         }
     }
 }
