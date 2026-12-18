@@ -163,7 +163,13 @@
       "id": "V4-REPORTS-236-237",
       "source_id": "v4-p236-05",
       "status": "open_exact_report_witnesses",
-      "finding": "Control236–237 Dawud report and237-02 AbdAllahAhmad Sunna attribution retained. Actual Bayhaqi Bacth373 from MalikibnDinar supports base story, with سلبتنيه vs control أذهبته المعصية and سأرده...اليوم vs control أرده; exact full control variant not independently confirmed, no prophetic authenticity grade. Selected pinned SunnaShamela0000323 normalized targeted searches did not locate hearing-Quran formula; this is not proof of absence in other editions/transmissions. Need exact source witness/context before treating both units fully closed. Translation itself collated with control and three passes done."
+      "finding": "Dawud report: printed wording differs from Malik b. Dinar parallels in Hadi al-Arwah and Abu Awana; in particular سلبتنيه differs from أذهبته المعصية. The printed wording is preserved and its exact parallel is still open. The separate hearing report (v4-p237-02) is resolved as a source identification, not a verbatim match or grading. See evidence-2026-12-18-p236-p237.md."
+    },
+    {
+      "id": "V4-REPORT-SOURCE-237",
+      "source_id": "v4-p237-02",
+      "status": "resolved_source_identification",
+      "finding": "Al-Sunna of Abd Allah b. Ahmad, al-Qahtani ed. p.148 no.123, contains the report from Muhammad b. Ka‘b al-Qurazi. The 2019 edition cites a different numbering (104). Ibn al-Qayyim’s abridged text is preserved; transmission notes are external to the translation. No prophetic attribution or grade is assigned."
     },
     {
       "id": "V4-HADITH-280-283",
