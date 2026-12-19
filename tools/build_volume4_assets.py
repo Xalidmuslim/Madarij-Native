@@ -7,6 +7,11 @@ is edited. The draft is not certified for publication.
 """
 import hashlib
 import json
+
+try:
+    from tools.volume4_source_contents import contents_items, validate_contents
+except ModuleNotFoundError:
+    from volume4_source_contents import contents_items, validate_contents
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,7 +107,7 @@ def build():
     structure = {"groups": [{
         "id": "volume4-2019-working-draft", "title": "Том 4 · черновик",
         "provenance": "Рабочий перевод авторского текста. Группы по страницам — не авторские главы; независимая редактура не выполнена.",
-        "items": toc
+        "items": toc, "contentsItems": contents_items(chapters)
     }]}
     return bundle, structure
 
@@ -128,6 +133,7 @@ def validate(bundle, structure):
         ids = [item["entryParagraphId"]] + [t["paragraphId"] for t in item["topics"]]
         require(all(i in by_chapter[item["chapterId"]] for i in ids),
                 "Broken reader paragraph anchor")
+    validate_contents(bundle["chapters"], structure["groups"][0]["contentsItems"])
     # Guard the preservation contract for the first three volumes.
     protected = json.loads((DATA / "protected-volumes.json").read_text(encoding="utf-8"))
     for path, expected in protected["sha256"].items():

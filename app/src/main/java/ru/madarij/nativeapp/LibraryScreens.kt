@@ -24,9 +24,42 @@ import ru.madarij.nativeapp.data.*
 import java.text.DateFormat
 import java.util.Date
 
-internal data class TocTopic(val paragraphId: String, val title: String, val provenance: String, val startText: String? = null)
-internal data class TocChapter(val chapterId: String, val title: String, val subtitle: String, val topics: List<TocTopic>, val entryParagraphId: String? = null, val entryNote: String? = null)
-internal data class TocGroup(val id: String, val title: String, val provenance: String, val items: List<TocChapter>)
+internal data class TocTopic(
+    val paragraphId: String, val title: String, val provenance: String,
+    val startText: String? = null, val chapterId: String? = null
+)
+internal data class TocChapter(
+    val chapterId: String, val title: String, val subtitle: String, val topics: List<TocTopic>,
+    val entryParagraphId: String? = null, val entryNote: String? = null,
+    val readingSpans: List<ContentsSpan> = emptyList()
+) {
+    val rowKey: String get() = if (readingSpans.isEmpty()) chapterId else "$chapterId:$entryParagraphId"
+}
+internal data class TocGroup(
+    val id: String, val title: String, val provenance: String, val items: List<TocChapter>,
+    val contentsItems: List<TocChapter>? = null
+)
+private fun JSONObject.optionalText(key: String) = optString(key).takeIf { it.isNotBlank() }
+private fun JSONObject.tocItems(key: String): List<TocChapter>? = optJSONArray(key)?.let { items ->
+    (0 until items.length()).map { j ->
+        val c = items.getJSONObject(j)
+        val topics = c.optJSONArray("topics")
+        val spans = c.optJSONArray("readingSpans")
+        TocChapter(
+            c.getString("chapterId"), c.getString("title"), c.optString("subtitle"),
+            if (topics == null) emptyList() else (0 until topics.length()).map { k ->
+                val t = topics.getJSONObject(k)
+                TocTopic(t.getString("paragraphId"), t.getString("title"), t.optString("provenance"),
+                    t.optionalText("startText"), t.optionalText("chapterId"))
+            },
+            c.optionalText("entryParagraphId"), c.optionalText("entryNote"),
+            if (spans == null) emptyList() else (0 until spans.length()).map { k ->
+                val span = spans.getJSONObject(k)
+                ContentsSpan(span.getString("chapterId"), span.getInt("start"), span.getInt("end"))
+            }
+        )
+    }
+}
 internal suspend fun loadStructure(context: Context): List<TocGroup> = withContext(Dispatchers.IO) {
     runCatching {
         val a = JSONObject(context.assets.open("structure.json").bufferedReader().use { it.readText() }).getJSONArray("groups")
@@ -36,10 +69,10 @@ internal suspend fun loadStructure(context: Context): List<TocGroup> = withConte
             }.getOrNull()
             if (additional != null) for (index in 0 until additional.length()) a.put(additional.getJSONObject(index))
         }
-        (0 until a.length()).map { i -> val g = a.getJSONObject(i); val items = g.getJSONArray("items")
-            TocGroup(g.getString("id"),g.getString("title"),g.optString("provenance"),(0 until items.length()).map { j -> val c=items.getJSONObject(j);val topics=c.optJSONArray("topics")
-                TocChapter(c.getString("chapterId"),c.getString("title"),c.optString("subtitle"),if(topics==null) emptyList() else (0 until topics.length()).map { k -> val t=topics.getJSONObject(k);TocTopic(t.getString("paragraphId"),t.getString("title"),t.optString("provenance"),t.optString("startText").takeIf { it.isNotBlank() }) },c.optString("entryParagraphId").takeIf { it.isNotBlank() },c.optString("entryNote").takeIf { it.isNotBlank() })
-            })
+        (0 until a.length()).map { i ->
+            val g = a.getJSONObject(i)
+            TocGroup(g.getString("id"), g.getString("title"), g.optString("provenance"),
+                requireNotNull(g.tocItems("items")), g.tocItems("contentsItems"))
         }
     }.getOrElse { emptyList() }
 }

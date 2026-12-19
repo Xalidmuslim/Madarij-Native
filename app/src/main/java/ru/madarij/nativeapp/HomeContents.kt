@@ -325,21 +325,33 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
     var openedGroups by rememberSaveable { mutableStateOf(listOf<String>()) }
     var openedChapters by rememberSaveable { mutableStateOf(listOf<String>()) }
     var percents by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    var paragraphOrdinals by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    val bookmarkTargets = remember(bookmarks) { bookmarks.map { it.chapterId to it.paragraphId }.toSet() }
     val readIds = remember(read) { read.map { it.chapterId }.toSet() }
     val savedIds = remember(bookmarks) { bookmarks.map { it.chapterId }.toSet() }
 
-    LaunchedEffect(positions, read) {
-        percents = withContext(Dispatchers.IO) {
+    LaunchedEffect(positions, read, bookmarkTargets) {
+        val (newPercents, newOrdinals) = withContext(Dispatchers.IO) {
             val result = mutableMapOf<String, Int>()
-            positions.forEach { p ->
-                val paragraphs = vm.repository.dao.paragraphs(p.chapterId)
-                val ordinal = paragraphs.indexOfFirst { it.id == p.paragraphId }
-                result[p.chapterId] = if (paragraphs.isEmpty()) 0 else
-                    ((ordinal + 1) * 100 / paragraphs.size).coerceIn(0, 99)
+            val ordinals = mutableMapOf<String, Int>()
+            val positionByChapter = positions.associateBy { it.chapterId }
+            val bookmarkTargetsByChapter = bookmarkTargets.groupBy({ it.first }, { it.second })
+            (positionByChapter.keys + bookmarkTargetsByChapter.keys).forEach { chapterId ->
+                val paragraphs = vm.repository.dao.paragraphs(chapterId)
+                val targets = bookmarkTargetsByChapter[chapterId].orEmpty().filterNotNull().toSet() +
+                    listOfNotNull(positionByChapter[chapterId]?.paragraphId)
+                paragraphs.forEachIndexed { index, p -> if (p.id in targets) ordinals[p.id] = index }
+                positionByChapter[chapterId]?.let { p ->
+                    val ordinal = ordinals[p.paragraphId] ?: -1
+                    result[chapterId] = if (paragraphs.isEmpty()) 0 else
+                        ((ordinal + 1) * 100 / paragraphs.size).coerceIn(0, 99)
+                }
             }
             read.forEach { result[it.chapterId] = 100 }
-            result
+            result to ordinals
         }
+        percents = newPercents
+        paragraphOrdinals = newOrdinals
     }
     LaunchedEffect(groups, last?.chapterId) {
         if (groups.isNotEmpty() && !initialized) {
@@ -364,6 +376,22 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
     }
 
     val fallback = if (groups.isNotEmpty()) groups else listOf(TocGroup("volume1", "Первый том", "editorial_navigation", chapters.map { TocChapter(it.id, it.title, "", emptyList()) }))
+    val positionsByChapter = remember(positions) { positions.associate { it.chapterId to it.paragraphId } }
+    val bookmarksByChapter = remember(bookmarks) { bookmarks.groupBy { it.chapterId } }
+    fun sectionPercent(chapter: TocChapter): Int = if (chapter.readingSpans.isEmpty()) {
+        percents[chapter.chapterId] ?: 0
+    } else contentsProgress(chapter.readingSpans, readIds) { chunk ->
+        positionsByChapter[chunk]?.let(paragraphOrdinals::get)
+    }
+    fun sectionRead(chapter: TocChapter): Boolean =
+        if (chapter.readingSpans.isEmpty()) chapter.chapterId in readIds else sectionPercent(chapter) == 100
+    fun sectionSaved(chapter: TocChapter): Boolean =
+        if (chapter.readingSpans.isEmpty()) chapter.chapterId in savedIds else chapter.readingSpans.any { span ->
+            bookmarksByChapter[span.chapterId].orEmpty().any { bookmark ->
+                val ordinal = if (bookmark.paragraphId == null) 0 else paragraphOrdinals[bookmark.paragraphId]
+                ordinal != null && ordinal in span.start until span.end
+            }
+        }
     val normalizedQuery = normalizedText(query).text
     val volumeOrdinals = remember(chapters, selectedVolume) {
         LogicalReadingSections.roots(chapters)
@@ -372,11 +400,15 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
             .toMap()
     }
     val selectedChapterIds = remember(chapters, selectedVolume) { chapters.filter { it.volume == selectedVolume }.map { it.id }.toSet() }
-    val matching = fallback.map { group ->
+    val visibleGroups = fallback.map { group -> group.copy(items = group.contentsItems ?: group.items) }
+    val semanticOrdinals = visibleGroups.flatMap { it.items }.filter {
+        it.readingSpans.isNotEmpty() && it.chapterId in selectedChapterIds
+    }.mapIndexed { index, chapter -> chapter.rowKey to index + 1 }.toMap()
+    val matching = visibleGroups.map { group ->
         group.copy(items = group.items.filter { chapter ->
-            chapter.chapterId in selectedChapterIds && (query.isBlank() || normalizedText("${chapter.title} ${chapter.subtitle} ${chapter.topics.joinToString { it.title }}").text.contains(normalizedQuery)) && when (filter) {
-                "read" -> chapter.chapterId in readIds
-                "saved" -> chapter.chapterId in savedIds
+            chapter.chapterId in selectedChapterIds && (query.isBlank() || normalizedText("${chapter.title} ${chapter.subtitle} ${chapter.topics.joinToString { contentsTopicTitle(it.title) }}").text.contains(normalizedQuery)) && when (filter) {
+                "read" -> sectionRead(chapter)
+                "saved" -> sectionSaved(chapter)
                 else -> true
             }
         })
@@ -412,11 +444,10 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
         item {
             val sections=LogicalReadingSections.roots(chapters)
                 .count { it.volume==selectedVolume }
-            Text("Том $selectedVolume · $sections смысловых разделов · " +
-                    "${selectedChapterIds.size} фрагментов",
+            Text("Том $selectedVolume · ${semanticOrdinals.size.takeIf { it > 0 } ?: sections} разделов",
                 style=MaterialTheme.typography.bodySmall,color=heritageMuted())
-            if(selectedVolume==2) Text(
-                "Тематические группы страниц. Сверка издания и научная проверка источников не завершены.",
+            if (selectedVolume in 1..2) Text(
+                "Часть названий добавлена для навигации по тексту.",
                 style=MaterialTheme.typography.bodySmall,color=heritageMuted())
         }
         if (last != null && last!!.chapterId in selectedChapterIds) {
@@ -472,13 +503,13 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
         }
         item {
             HeritageSectionHeading("Разделы книги",
-                trailing="${matching.sumOf { it.items.size }} фрагментов")
+                trailing="${matching.sumOf { it.items.size }}")
         }
         if (matching.isEmpty()) item { InfoCard("Ничего не найдено", "Измените запрос или фильтр.") }
         matching.forEach { group ->
             item(key = "group:${group.id}") {
                 val expanded = group.id in openedGroups || query.isNotBlank()
-                val count = group.items.count { it.chapterId in readIds }
+                val count = group.items.count(::sectionRead)
                 Column(
                     modifier = Modifier.fillMaxWidth().animateItem(
                         fadeInSpec = tween(if (reducedMotion) 0 else 140),
@@ -528,12 +559,12 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                 }
             }
             if (group.id in openedGroups || query.isNotBlank()) group.items.forEach { chapter ->
-                item(key = "chapter:${chapter.chapterId}") {
-                    val expanded = chapter.chapterId in openedChapters || query.isNotBlank()
+                item(key = "chapter:${chapter.rowKey}") {
+                    val expanded = chapter.rowKey in openedChapters || query.isNotBlank()
                     val readingMembers = LogicalReadingSections.members(chapters, chapter.chapterId)
                     val sectionStartId = readingMembers.firstOrNull()?.id ?: chapter.chapterId
                     val isPageContinuation = sectionStartId != chapter.chapterId && chapter.entryParagraphId == null
-                    val ordinal = volumeOrdinals[sectionStartId]
+                    val ordinal = semanticOrdinals[chapter.rowKey] ?: volumeOrdinals[sectionStartId]
                     val ink = heritageInk()
                     Box(Modifier.fillMaxWidth().padding(start = 12.dp).animateItem(
                         fadeInSpec = tween(if (reducedMotion) 0 else 140),
@@ -551,7 +582,7 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                                         )
                                     }
                                 }
-                                Column(Modifier.weight(1f).clickable { if (chapter.topics.isNotEmpty()) openedChapters = if(expanded) openedChapters - chapter.chapterId else openedChapters + chapter.chapterId else open(chapter.chapterId, chapter.entryParagraphId) }) {
+                                Column(Modifier.weight(1f).clickable { if (chapter.topics.isNotEmpty()) openedChapters = if(expanded) openedChapters - chapter.rowKey else openedChapters + chapter.rowKey else open(chapter.chapterId, chapter.entryParagraphId) }) {
                                     val titleInset = if (isPageContinuation) Modifier.padding(start = 8.dp) else Modifier
                                     if (isPageContinuation) Text("Продолжение", modifier = titleInset,
                                         style = MaterialTheme.typography.labelSmall, color = heritageMuted())
@@ -566,7 +597,7 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                                     textAlign = androidx.compose.ui.text.style.TextAlign.End,
                                     style = MaterialTheme.typography.labelSmall, color = BookColors.muted)
                             }
-                            val percent = percents[chapter.chapterId] ?: 0
+                            val percent = sectionPercent(chapter)
                             if (percent > 0) ContentsReadingProgress(percent)
                             HorizontalDivider(
                                 modifier = Modifier.padding(start = 42.dp, top = 5.dp),
@@ -577,7 +608,7 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                     }
                 }
 
-                if (chapter.chapterId in openedChapters || query.isNotBlank()) items(chapter.topics, key = { "topic:${chapter.chapterId}:${it.paragraphId}:${it.title}" }) { topic ->
+                if (chapter.rowKey in openedChapters || query.isNotBlank()) items(chapter.topics, key = { "topic:${chapter.rowKey}:${it.paragraphId}:${it.title}" }) { topic ->
                     Column(
                         Modifier.fillMaxWidth().animateItem(
                             fadeInSpec = tween(if (reducedMotion) 0 else 140),
@@ -585,16 +616,18 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
                             fadeOutSpec = tween(if (reducedMotion) 0 else 105)
                         )
                             .padding(start = 32.dp)
-                            .clickable { open(chapter.chapterId, topic.paragraphId) }
+                            .clickable { open(topic.chapterId ?: chapter.chapterId, topic.paragraphId) }
                             .padding(horizontal = 11.dp, vertical = 9.dp),
                         verticalArrangement = Arrangement.spacedBy(3.dp)
                     ) {
-                        Text(
-                            if (topic.provenance == "source_heading") "ТЕМА КНИГИ" else "ТЕМА",
+                        val title = contentsTopicTitle(topic.title)
+                        if (title != "Подраздел") Text(
+                            if (topic.provenance == "source_heading" ||
+                                topic.provenance.startsWith("Авторское деление")) "ТЕМА КНИГИ" else "НАВИГАЦИЯ",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary
                         )
-                        Text(topic.title, style = MaterialTheme.typography.bodyMedium, color = heritageInk())
+                        Text(title, style = MaterialTheme.typography.bodyMedium, color = heritageInk())
                         tocPage(topic.paragraphId)?.let { page ->
                             Text("стр. $page", modifier = Modifier.fillMaxWidth(),
                                 textAlign = androidx.compose.ui.text.style.TextAlign.End,

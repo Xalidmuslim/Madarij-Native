@@ -38,7 +38,7 @@ class HomeContentsLayoutTest {
         assertTrue(bookRows.contains("HorizontalDivider("))
         assertTrue(bookRows.contains("HeritageManuscriptNumber("))
         assertTrue(bookRows.contains("TextButton(onClick = { open(chapter.chapterId, chapter.entryParagraphId) }"))
-        assertTrue(bookRows.contains("open(chapter.chapterId, topic.paragraphId)"))
+        assertTrue(bookRows.contains("open(topic.chapterId ?: chapter.chapterId, topic.paragraphId)"))
     }
     @Test fun allVolumesUseOneBookishRowAndKeepTheExistingDividers() {
         val bookRows = source.substringAfter("matching.forEach { group ->")
