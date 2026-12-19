@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from tools.volume3_source_contents import contents_items
+from tools.volume3_source_contents import LABELS, contents_items
 
 
 class Volume3SourceContentsTest(unittest.TestCase):
@@ -31,11 +31,29 @@ class Volume3SourceContentsTest(unittest.TestCase):
         topics = [t for i in self.group["contentsItems"] for t in i["topics"]]
         titled = [t for t in topics if t["provenance"] == "source_heading"]
         self.assertEqual([(t["paragraphId"], t["title"]) for t in titled],
-                         [("v3-p036-03-ru", "Чрезвычайно полезный раздел")])
-        self.assertTrue(all(t["title"] == "Подраздел" for t in topics if t not in titled))
+                         [("v3-p036-03-ru", "Чрезвычайно полезный раздел"),
+                          ("v3-p396-01-ru", "Степени любви")])
+        navigation = [t for t in topics if t["provenance"] == "editorial_navigation"]
+        self.assertEqual({t["paragraphId"] for t in navigation}, set(LABELS) - {"v3-p396-01-ru"})
+        self.assertEqual(len(navigation), 93)
+        retired = [t for t in topics if t["provenance"] == "untitled_section"]
+        self.assertEqual(len(retired), 59)
+        self.assertTrue(all(t["title"] == "Подраздел" for t in retired))
+        by_id = {t["paragraphId"]: t["title"] for t in navigation}
+        self.assertEqual(by_id["v3-p006-01-ru"], "Десять степеней щедрости")
+        self.assertEqual(by_id["v3-p016-02-ru"], "Что помогает предпочитать других себе")
+        self.assertEqual(by_id["v3-p016-08-ru"], "Предпочесть довольство Аллаха")
 
     def test_mismatch_with_the_printed_heading_fails_closed(self):
         chapters = copy.deepcopy(self.chapters)
         chapters[0]["paragraphs"][1]["ar"] = "منزلة الحب"
         with self.assertRaisesRegex(ValueError, "Unverified introduction"):
+            contents_items(chapters, self.group["items"])
+
+    def test_incorrect_anchor_is_not_silently_named(self):
+        chapters = copy.deepcopy(self.chapters)
+        ps = chapters[0]["paragraphs"]
+        index = next(i for i, p in enumerate(ps) if p["id"] == "v3-p006-01-ru")
+        ps[index + 1]["ar"] = "وهو الكلام على الحلم"
+        with self.assertRaisesRegex(ValueError, "Navigation cue missing at v3-p006-01-ru"):
             contents_items(chapters, self.group["items"])
