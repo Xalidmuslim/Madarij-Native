@@ -1,6 +1,11 @@
 """Visible navigation for volume 4; independent of the stable storage chunks."""
 import re
 
+if __package__:
+    from .volume4_navigation_labels import LABELS
+else:
+    from volume4_navigation_labels import LABELS
+
 # Checked on the 1441/2019 second edition, vol. 4 (printed page = PDF page);
 # SHA-256 450628e497dbfcbc5dd9cb13c6ca9e83b2b95121299c2f36c671352e56e0b758.
 # Labels are from the author's introduction or the chapter title he cites from
@@ -26,6 +31,40 @@ HEADINGS = (
 
 def plain(text):
     return re.sub(r"[\u064b-\u065f\u0670]", "", text).strip()
+
+
+def words(text):
+    return " ".join(re.sub(r"[^\w\s]", "", plain(text)).split())
+
+
+def apply_navigation_labels(chapters, items):
+    """Change only the title and provenance of eligible visible topics."""
+    records = [p for c in chapters for p in c["paragraphs"]]
+    ordinals = {p["id"]: i for i, p in enumerate(records)}
+    matched = set()
+    for item in items:
+        for topic in item["topics"]:
+            key = topic["paragraphId"]
+            if key not in LABELS:
+                continue
+            at = ordinals.get(key)
+            if (at is None or plain(records[at]["ar"]) != "فصل" or key in matched
+                    or topic["provenance"] != "untitled_section"):
+                raise ValueError(f"Navigation label would override a heading or invalid anchor: {key}")
+            cue, title = LABELS[key]
+            following = []
+            for p in records[at + 1:at + 5]:
+                if plain(p["ar"]).startswith("فصل") and len(plain(p["ar"])) < 80:
+                    break
+                following.append(words(p["ar"]))
+            phrase = f" {words(cue)} "
+            if not words(cue) or not any(phrase in f" {line} " for line in following):
+                raise ValueError(f"No matching navigation cue immediately after {key}")
+            topic.update(title=title, provenance="editorial_navigation")
+            matched.add(key)
+    if matched != set(LABELS):
+        raise ValueError("Unmapped volume 4 navigation labels")
+    return items
 
 
 def contents_items(chapters):
@@ -74,7 +113,7 @@ def contents_items(chapters):
             if ending else "Название из начала главы в арабском оригинале.",
             "readingSpans": spans, "topics": topics,
         })
-    return items
+    return apply_navigation_labels(chapters, items)
 
 
 def validate_contents(chapters, items):
