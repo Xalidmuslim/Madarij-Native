@@ -26,3 +26,13 @@ internal fun contentsProgress(
 private val duplicateContentsPage = Regex("""\s*·\s*с\.\s*\d+\s*$""")
 internal fun contentsTopicTitle(title: String): String =
     title.replace(duplicateContentsPage, "").trim().let { if (it == "Раздел") "Подраздел" else it }
+
+/** Only the visible list is filtered; reader pages and their anchors stay intact. */
+internal fun TocGroup.forContentsDisplay(): TocGroup = copy(
+    items = (contentsItems ?: items).map { chapter ->
+        chapter.copy(topics = chapter.topics.filter { topic ->
+            val title = contentsTopicTitle(topic.title)
+            topic.provenance != "untitled_section" && title.isNotBlank() && title != "Подраздел"
+        })
+    }
+)

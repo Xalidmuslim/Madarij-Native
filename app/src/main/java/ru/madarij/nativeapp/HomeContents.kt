@@ -400,7 +400,7 @@ internal fun ContentsScreen(vm: BookViewModel, open: (String, String?) -> Unit, 
             .toMap()
     }
     val selectedChapterIds = remember(chapters, selectedVolume) { chapters.filter { it.volume == selectedVolume }.map { it.id }.toSet() }
-    val visibleGroups = fallback.map { group -> group.copy(items = group.contentsItems ?: group.items) }
+    val visibleGroups = remember(fallback) { fallback.map { it.forContentsDisplay() } }
     val semanticOrdinals = visibleGroups.flatMap { it.items }.filter {
         it.readingSpans.isNotEmpty() && it.chapterId in selectedChapterIds
     }.mapIndexed { index, chapter -> chapter.rowKey to index + 1 }.toMap()
