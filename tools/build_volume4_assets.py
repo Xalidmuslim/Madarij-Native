@@ -137,7 +137,23 @@ def validate(bundle, structure):
     # Guard the preservation contract for the first three volumes.
     protected = json.loads((DATA / "protected-volumes.json").read_text(encoding="utf-8"))
     for path, expected in protected["sha256"].items():
-        actual = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+        preserved = (ROOT / path).read_bytes()
+        if path == "app/src/main/assets/volume3-structure.json":
+            # Volume 3 may add a separately validated navigation projection.
+            # Continue pinning all original reader records and legacy anchors.
+            if __package__:
+                from .volume3_source_contents import contents_items as volume3_contents
+            else:
+                from volume3_source_contents import contents_items as volume3_contents
+            previous = json.loads(preserved)
+            group, = previous["groups"]
+            projection = group.pop("contentsItems", None)
+            if projection is not None:
+                chapters = json.loads((ASSETS / "volume3-draft.json").read_bytes())["chapters"]
+                require(projection == volume3_contents(chapters, group["items"]),
+                        "Invalid volume 3 visible contents")
+                preserved = (json.dumps(previous, ensure_ascii=False, indent=2) + "\n").encode()
+        actual = hashlib.sha256(preserved).hexdigest()
         require(actual == expected, f"Earlier volume altered: {path}")
     return {
         "volume": 4, "author_pages": 554, "author_paragraphs": len(paragraphs),

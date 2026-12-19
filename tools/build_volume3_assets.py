@@ -7,6 +7,11 @@ Unnumbered fasl headings remain in the text and become subordinate TOC links.
 import json
 from pathlib import Path
 import re
+if __package__:
+    from .volume3_source_contents import contents_items
+else:
+    from volume3_source_contents import contents_items
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "research/volume3"
@@ -124,7 +129,7 @@ def build():
               "expected_chapter_ids": [c["id"] for c in chapters], "chapters": chapters}
     structure = {"groups": [{"id": "volume3-2019", "title": "Том 3",
                               "provenance": "Авторские главы и подразделы из контрольного PDF 2019 года; названия переведены. Современное издательское оглавление не воспроизводится.",
-                              "items": items}]}
+                              "items": items, "contentsItems": contents_items(chapters, items)}]}
     return bundle, structure
 
 
